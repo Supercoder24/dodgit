@@ -41,6 +41,7 @@ COLORS = {
     "range": "\033[0m",
     "status": "\033[2m",     # dim
     "burst": "\033[2m",      # dim
+    "raw": "\033[1;35m",    # bold magenta: start / end of a raw capture dump
     "other": "\033[0m",
 }
 RESET = "\033[0m"
@@ -57,6 +58,8 @@ def classify(line):
         return "status"
     if line.startswith("RANGE"):
         return "range"
+    if line.startswith("RAW") and (" begin " in line or line.rstrip().endswith(" end")):
+        return "raw"  # a raw capture dump starts / is complete (its data lines stay "burst")
     if line.startswith(("BURST", "RAW", "FEAT")):
         return "burst"  # raw / feature samples: dim
     if line.startswith("ACCEL stalled"):
@@ -125,7 +128,11 @@ async def monitor(args):
                         category = classify(line)
                         writer.writerow([datetime.now(timezone.utc).isoformat(), category, line])
                         f.flush()
-                        if not (args.no_status and category == "status"):
+                        if args.only is not None:
+                            show = category in args.only
+                        else:
+                            show = not (args.no_status and category == "status")
+                        if show:
                             print(render(line, not args.no_color), flush=True)
 
                 async with BleakClient(device, timeout=remaining(20)) as client:
@@ -158,6 +165,10 @@ def main():
     parser.add_argument("--once", action="store_true", help="exit instead of reconnecting")
     parser.add_argument("--no-status", action="store_true",
                         help="do not print the 4-per-second STATUS lines (still saved to the CSV)")
+    parser.add_argument("--only", type=lambda v: set(v.split(",")), metavar="CATEGORIES",
+                        help="print only these categories, comma-separated (state,status,impact,hit,warn,"
+                             "member,accel,range,burst,raw,other); everything is still saved to the CSV. "
+                             "Example: --only status,state,hit")
     parser.add_argument("--no-color", action="store_true", help="plain text output")
     args = parser.parse_args()
     if args.duration is not None and args.duration <= 0:

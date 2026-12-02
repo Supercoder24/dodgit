@@ -59,6 +59,7 @@ enum accel_shape
 struct accel_features
 {
   int32_t mean_mg;
+  int32_t fast_mean_mg; /* mean of the short window (ACCEL_FAST_WINDOW_MS): what free fall / plateaus are judged on */
   int32_t trend_mg; /* |mean of the newer half - mean of the older half|: slow drift, noise averaged out */
   int32_t masd_mg;  /* mean absolute difference of consecutive samples: roughness, ignores slow drift */
   uint16_t samples; /* samples in the window */
@@ -100,7 +101,7 @@ struct accel_class
   enum accel_level level;
   uint32_t level_since;
   struct accel_features feat;
-  struct accel_run calm, notcalm, smooth, fly; /* how long each shape has lasted */
+  struct accel_run calm, notcalm, freefall, plateau, fly; /* how long each shape has lasted */
   uint32_t last_alive_t; /* last sample that showed a flying or landing ball: smooth, calm, or an impact */
   bool gate;             /* hit hysteresis: |a| has been below 3/4 of IMPACT_MG since the last crossing */
   bool crossed;          /* at least one crossing since the reset (last_cross_t is valid) */

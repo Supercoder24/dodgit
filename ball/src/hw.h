@@ -15,7 +15,7 @@ bool hw_init(void);
  * the GPIOs when the mask changes. */
 void leds_show(uint8_t mask);
 
-/* Button, polled every main-loop pass with a small debounce.
+/* Button, debounced 20 ms; button_poll() is called every main-loop pass.
  *   BTN_SHORT - released before BUTTON_HOLD_MS
  *   BTN_HOLD  - fired once when BUTTON_HOLD_MS is reached while still pressed; the following
  *               release is swallowed (no BTN_SHORT). */
@@ -27,6 +27,12 @@ enum btn_event
   BTN_HOLD,
 };
 enum btn_event button_poll(void);
+
+/* Sample the button (call every few ms from one thread; the accelerometer thread does it). After the
+ * first call to button_scan_in_background() button_poll() no longer samples by itself and only reports
+ * what the scans found, so a press is never lost between two main-loop passes. */
+void button_scan(void);
+void button_scan_in_background(void);
 
 /* Self-test results. Pass: green blinks 3 times. Fail: both reds blink forever, `what` and rc go to
  * the console. */

@@ -1,0 +1,977 @@
+host_utc,category,line
+2026-11-30T20:27:13.470393+00:00,range,RANGE 19390 slot=0 uid=0xef10bc7f distance=253 mm lives=3
+2026-11-30T20:27:13.500727+00:00,burst,FEAT up=19406 level=REST shape=CALM mean=945 trend=41 masd=24 samples=15
+2026-11-30T20:27:13.588914+00:00,burst,FEAT up=19508 level=REST shape=CALM mean=941 trend=18 masd=18 samples=16
+2026-11-30T20:27:13.618359+00:00,status,STATUS 19537 state=Unheld pouches=1 peak=989 mg min=883 mg level=REST level_ms=1777 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:13.677938+00:00,range,RANGE 19603 slot=0 uid=0xef10bc7f distance=234 mm lives=3
+2026-11-30T20:27:13.707954+00:00,burst,FEAT up=19608 level=REST shape=CALM mean=916 trend=28 masd=24 samples=15
+2026-11-30T20:27:13.813150+00:00,burst,FEAT up=19708 level=REST shape=MIXED mean=935 trend=65 masd=27 samples=18
+2026-11-30T20:27:13.903698+00:00,range,RANGE 19804 slot=0 uid=0xef10bc7f distance=220 mm lives=3
+2026-11-30T20:27:13.903792+00:00,status,STATUS 19810 state=Unheld pouches=1 peak=1038 mg min=850 mg level=REST level_ms=2050 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:13.919202+00:00,burst,FEAT up=19826 level=REST shape=CALM mean=966 trend=45 masd=24 samples=14
+2026-11-30T20:27:14.023073+00:00,burst,FEAT up=19926 level=REST shape=CALM mean=934 trend=5 masd=24 samples=18
+2026-11-30T20:27:14.113031+00:00,range,RANGE 20017 slot=0 uid=0xef10bc7f distance=254 mm lives=3
+2026-11-30T20:27:14.129381+00:00,burst,FEAT up=20027 level=REST shape=CALM mean=937 trend=19 masd=34 samples=15
+2026-11-30T20:27:14.158524+00:00,status,STATUS 20065 state=Unheld pouches=1 peak=1013 mg min=890 mg level=REST level_ms=2305 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:14.248181+00:00,burst,FEAT up=20128 level=REST shape=CALM mean=952 trend=2 masd=22 samples=15
+2026-11-30T20:27:14.322545+00:00,range,RANGE 20231 slot=0 uid=0xef10bc7f distance=272 mm lives=3
+2026-11-30T20:27:14.338617+00:00,burst,FEAT up=20229 level=REST shape=CALM mean=935 trend=41 masd=30 samples=16
+2026-11-30T20:27:14.398165+00:00,status,STATUS 20316 state=Unheld pouches=1 peak=990 mg min=869 mg level=REST level_ms=2556 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:14.427518+00:00,burst,FEAT up=20332 level=REST shape=CALM mean=915 trend=0 masd=20 samples=13
+2026-11-30T20:27:14.532887+00:00,range,RANGE 20443 slot=0 uid=0xef10bc7f distance=214 mm lives=3
+2026-11-30T20:27:14.534330+00:00,burst,FEAT up=20434 level=REST shape=CALM mean=936 trend=5 masd=14 samples=16
+2026-11-30T20:27:14.622570+00:00,burst,FEAT up=20534 level=REST shape=CALM mean=953 trend=5 masd=26 samples=16
+2026-11-30T20:27:14.652848+00:00,status,STATUS 20572 state=Unheld pouches=1 peak=994 mg min=908 mg level=REST level_ms=2812 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:14.727606+00:00,burst,FEAT up=20636 level=REST shape=CALM mean=937 trend=34 masd=21 samples=14
+2026-11-30T20:27:14.743565+00:00,range,RANGE 20663 slot=0 uid=0xef10bc7f distance=187 mm lives=3
+2026-11-30T20:27:14.817695+00:00,burst,FEAT up=20737 level=REST shape=CALM mean=925 trend=25 masd=22 samples=16
+2026-11-30T20:27:14.922783+00:00,status,STATUS 20839 state=Unheld pouches=1 peak=969 mg min=880 mg level=REST level_ms=3079 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:14.952591+00:00,range,RANGE 20869 slot=0 uid=0xef10bc7f distance=278 mm lives=3
+2026-11-30T20:27:14.968471+00:00,burst,FEAT up=20851 level=REST shape=CALM mean=909 trend=14 masd=17 samples=16
+2026-11-30T20:27:15.042569+00:00,burst,FEAT up=20952 level=REST shape=CALM mean=920 trend=21 masd=11 samples=15
+2026-11-30T20:27:15.162734+00:00,range,RANGE 21070 slot=0 uid=0xef10bc7f distance=332 mm lives=3
+2026-11-30T20:27:15.163636+00:00,burst,FEAT up=21054 level=REST shape=MIXED mean=991 trend=73 masd=29 samples=17
+2026-11-30T20:27:15.223544+00:00,status,STATUS 21101 state=Unheld pouches=1 peak=1086 mg min=886 mg level=REST level_ms=3341 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:15.254986+00:00,burst,FEAT up=21155 level=REST shape=CALM mean=922 trend=34 masd=32 samples=14
+2026-11-30T20:27:15.343550+00:00,burst,FEAT up=21259 level=REST shape=MIXED mean=999 trend=99 masd=23 samples=17
+2026-11-30T20:27:15.372601+00:00,range,RANGE 21292 slot=0 uid=0xef10bc7f distance=362 mm lives=3
+2026-11-30T20:27:15.432787+00:00,status,STATUS 21352 state=Unheld pouches=1 peak=1125 mg min=885 mg level=REST level_ms=3592 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:15.463075+00:00,burst,FEAT up=21368 level=REST shape=CALM mean=1053 trend=40 masd=28 samples=13
+2026-11-30T20:27:15.568543+00:00,burst,FEAT up=21471 level=REST shape=MIXED mean=995 trend=62 masd=49 samples=16
+2026-11-30T20:27:15.584116+00:00,range,RANGE 21505 slot=0 uid=0xef10bc7f distance=282 mm lives=3
+2026-11-30T20:27:15.673610+00:00,burst,FEAT up=21574 level=REST shape=MIXED mean=913 trend=153 masd=67 samples=16
+2026-11-30T20:27:15.688640+00:00,status,STATUS 21608 state=Unheld pouches=1 peak=1131 mg min=657 mg level=REST level_ms=3848 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:15.778817+00:00,burst,FEAT up=21676 level=REST shape=MIXED mean=901 trend=89 masd=51 samples=15
+2026-11-30T20:27:15.822463+00:00,range,RANGE 21718 slot=0 uid=0xef10bc7f distance=365 mm lives=3
+2026-11-30T20:27:15.867653+00:00,burst,FEAT up=21776 level=REST shape=CALM mean=981 trend=27 masd=42 samples=16
+2026-11-30T20:27:15.942803+00:00,status,STATUS 21858 state=Unheld pouches=1 peak=1047 mg min=806 mg level=REST level_ms=4098 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:15.972684+00:00,burst,FEAT up=21881 level=REST shape=CALM mean=1000 trend=24 masd=14 samples=15
+2026-11-30T20:27:16.017617+00:00,range,RANGE 21931 slot=0 uid=0xef10bc7f distance=195 mm lives=3
+2026-11-30T20:27:16.077610+00:00,burst,FEAT up=21982 level=REST shape=MIXED mean=981 trend=86 masd=48 samples=15
+2026-11-30T20:27:16.167659+00:00,burst,FEAT up=22085 level=REST shape=MIXED mean=905 trend=65 masd=21 samples=17
+2026-11-30T20:27:16.197767+00:00,status,STATUS 22116 state=Unheld pouches=1 peak=1072 mg min=767 mg level=REST level_ms=4356 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:16.227590+00:00,range,RANGE 22146 slot=0 uid=0xef10bc7f distance=211 mm lives=3
+2026-11-30T20:27:16.288513+00:00,burst,FEAT up=22187 level=REST shape=MIXED mean=899 trend=91 masd=19 samples=13
+2026-11-30T20:27:16.422921+00:00,burst,FEAT up=22292 level=REST shape=CALM mean=969 trend=43 masd=33 samples=16
+2026-11-30T20:27:16.423796+00:00,range,RANGE 22348 slot=0 uid=0xef10bc7f distance=197 mm lives=3
+2026-11-30T20:27:16.452679+00:00,status,STATUS 22372 state=Unheld pouches=1 peak=1053 mg min=820 mg level=REST level_ms=4612 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:16.482702+00:00,burst,FEAT up=22394 level=REST shape=CALM mean=870 trend=23 masd=23 samples=14
+2026-11-30T20:27:16.587755+00:00,burst,FEAT up=22496 level=REST shape=MIXED mean=912 trend=75 masd=28 samples=16
+2026-11-30T20:27:16.647559+00:00,range,RANGE 22561 slot=0 uid=0xef10bc7f distance=187 mm lives=3
+2026-11-30T20:27:16.722556+00:00,burst,FEAT up=22601 level=REST shape=DRIFT mean=991 trend=139 masd=31 samples=16
+2026-11-30T20:27:16.723492+00:00,status,STATUS 22629 state=Unheld pouches=1 peak=1160 mg min=815 mg level=REST level_ms=4869 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:16.798560+00:00,burst,FEAT up=22703 level=REST shape=CALM mean=864 trend=41 masd=33 samples=15
+2026-11-30T20:27:16.857710+00:00,range,RANGE 22774 slot=0 uid=0xef10bc7f distance=203 mm lives=3
+2026-11-30T20:27:16.902659+00:00,burst,FEAT up=22803 level=REST shape=CALM mean=887 trend=9 masd=21 samples=16
+2026-11-30T20:27:16.978265+00:00,status,STATUS 22896 state=Unheld pouches=1 peak=916 mg min=798 mg level=REST level_ms=5136 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:17.037628+00:00,burst,FEAT up=22907 level=REST shape=CALM mean=880 trend=18 masd=20 samples=15
+2026-11-30T20:27:17.067375+00:00,range,RANGE 22987 slot=0 uid=0xef10bc7f distance=185 mm lives=3
+2026-11-30T20:27:17.112621+00:00,burst,FEAT up=23009 level=REST shape=MIXED mean=820 trend=91 masd=26 samples=15
+2026-11-30T20:27:17.202713+00:00,burst,FEAT up=23113 level=REST shape=DRIFT mean=979 trend=218 masd=30 samples=16
+2026-11-30T20:27:17.232753+00:00,status,STATUS 23152 state=Unheld pouches=1 peak=1139 mg min=720 mg level=REST level_ms=5392 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:17.277538+00:00,range,RANGE 23201 slot=0 uid=0xef10bc7f distance=399 mm lives=3
+2026-11-30T20:27:17.323583+00:00,burst,FEAT up=23217 level=REST shape=MIXED mean=1029 trend=81 masd=27 samples=15
+2026-11-30T20:27:17.412706+00:00,burst,FEAT up=23321 level=REST shape=CALM mean=959 trend=46 masd=27 samples=16
+2026-11-30T20:27:17.502630+00:00,range,RANGE 23403 slot=0 uid=0xef10bc7f distance=366 mm lives=3
+2026-11-30T20:27:17.503547+00:00,status,STATUS 23409 state=Unheld pouches=1 peak=1065 mg min=891 mg level=REST level_ms=5649 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:17.518505+00:00,burst,FEAT up=23426 level=REST shape=CALM mean=933 trend=8 masd=25 samples=14
+2026-11-30T20:27:17.623578+00:00,burst,FEAT up=23528 level=REST shape=CALM mean=1029 trend=35 masd=44 samples=17
+2026-11-30T20:27:17.697525+00:00,range,RANGE 23617 slot=0 uid=0xef10bc7f distance=359 mm lives=3
+2026-11-30T20:27:17.727512+00:00,burst,FEAT up=23633 level=REST shape=CALM mean=1031 trend=11 masd=23 samples=16
+2026-11-30T20:27:17.758065+00:00,status,STATUS 23666 state=Unheld pouches=1 peak=1150 mg min=842 mg level=REST level_ms=5906 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:17.832760+00:00,burst,FEAT up=23734 level=REST shape=CALM mean=1017 trend=38 masd=25 samples=14
+2026-11-30T20:27:17.925031+00:00,range,RANGE 23829 slot=0 uid=0xef10bc7f distance=364 mm lives=3
+2026-11-30T20:27:17.938594+00:00,burst,FEAT up=23835 level=REST shape=CALM mean=978 trend=12 masd=17 samples=16
+2026-11-30T20:27:18.012779+00:00,status,STATUS 23933 state=Unheld pouches=1 peak=1065 mg min=632 mg level=REST level_ms=6173 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:18.042683+00:00,burst,FEAT up=23950 level=REST shape=ROUGH mean=942 trend=90 masd=105 samples=14
+2026-11-30T20:27:18.117664+00:00,range,RANGE 24042 slot=0 uid=0xef10bc7f distance=365 mm lives=3
+2026-11-30T20:27:18.162596+00:00,burst,FEAT up=24053 level=REST shape=MIXED mean=960 trend=81 masd=21 samples=16
+2026-11-30T20:27:18.253940+00:00,burst,FEAT up=24155 level=REST shape=MIXED mean=990 trend=104 masd=54 samples=16
+2026-11-30T20:27:18.297802+00:00,status,STATUS 24190 state=Unheld pouches=1 peak=1141 mg min=710 mg level=REST level_ms=6430 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:18.343431+00:00,range,RANGE 24256 slot=0 uid=0xef10bc7f distance=360 mm lives=3
+2026-11-30T20:27:18.387621+00:00,burst,FEAT up=24266 level=REST shape=DRIFT mean=844 trend=148 masd=24 samples=15
+2026-11-30T20:27:18.477644+00:00,burst,FEAT up=24370 level=REST shape=CALM mean=964 trend=9 masd=42 samples=17
+2026-11-30T20:27:18.567822+00:00,range,RANGE 24457 slot=0 uid=0xef10bc7f distance=406 mm lives=3
+2026-11-30T20:27:18.568694+00:00,status,STATUS 24462 state=Unheld pouches=1 peak=1078 mg min=797 mg level=REST level_ms=6702 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:18.569830+00:00,burst,FEAT up=24473 level=REST shape=CALM mean=1004 trend=35 masd=16 samples=14
+2026-11-30T20:27:18.702808+00:00,burst,FEAT up=24577 level=REST shape=CALM mean=913 trend=56 masd=24 samples=16
+2026-11-30T20:27:18.793402+00:00,range,RANGE 24670 slot=0 uid=0xef10bc7f distance=409 mm lives=3
+2026-11-30T20:27:18.794243+00:00,burst,FEAT up=24680 level=REST shape=MIXED mean=960 trend=74 masd=44 samples=15
+2026-11-30T20:27:18.838501+00:00,status,STATUS 24718 state=Unheld pouches=1 peak=1046 mg min=864 mg level=REST level_ms=6958 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:18.883500+00:00,burst,FEAT up=24783 level=REST shape=CALM mean=966 trend=24 masd=22 samples=14
+2026-11-30T20:27:18.972632+00:00,range,RANGE 24882 slot=0 uid=0xef10bc7f distance=379 mm lives=3
+2026-11-30T20:27:19.017620+00:00,burst,FEAT up=24893 level=REST shape=CALM mean=971 trend=9 masd=33 samples=15
+2026-11-30T20:27:19.107868+00:00,status,STATUS 24986 state=Unheld pouches=1 peak=1039 mg min=878 mg level=REST level_ms=7226 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:19.108869+00:00,burst,FEAT up=25002 level=REST shape=CALM mean=938 trend=26 masd=23 samples=15
+2026-11-30T20:27:19.198170+00:00,range,RANGE 25095 slot=0 uid=0xef10bc7f distance=354 mm lives=3
+2026-11-30T20:27:19.199596+00:00,burst,FEAT up=25106 level=REST shape=CALM mean=974 trend=37 masd=26 samples=16
+2026-11-30T20:27:19.377708+00:00,burst,FEAT up=25207 level=REST shape=CALM mean=944 trend=29 masd=32 samples=16
+2026-11-30T20:27:19.422900+00:00,status,STATUS 25242 state=Unheld pouches=1 peak=1045 mg min=909 mg level=REST level_ms=7482 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:19.423853+00:00,range,RANGE 25308 slot=0 uid=0xef10bc7f distance=331 mm lives=3
+2026-11-30T20:27:19.423919+00:00,burst,FEAT up=25314 level=REST shape=CALM mean=931 trend=21 masd=22 samples=15
+2026-11-30T20:27:19.512981+00:00,burst,FEAT up=25417 level=REST shape=CALM mean=942 trend=14 masd=24 samples=16
+2026-11-30T20:27:19.603087+00:00,status,STATUS 25492 state=Unheld pouches=1 peak=998 mg min=881 mg level=REST level_ms=7732 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:19.603940+00:00,range,RANGE 25521 slot=0 uid=0xef10bc7f distance=369 mm lives=3
+2026-11-30T20:27:19.692791+00:00,burst,FEAT up=25520 level=REST shape=CALM mean=937 trend=2 masd=16 samples=14
+2026-11-30T20:27:19.737599+00:00,burst,FEAT up=25623 level=REST shape=CALM mean=915 trend=6 masd=12 samples=16
+2026-11-30T20:27:19.827657+00:00,range,RANGE 25722 slot=0 uid=0xef10bc7f distance=394 mm lives=3
+2026-11-30T20:27:19.872614+00:00,burst,FEAT up=25733 level=REST shape=CALM mean=932 trend=56 masd=20 samples=15
+2026-11-30T20:27:19.873542+00:00,status,STATUS 25752 state=Unheld pouches=1 peak=1006 mg min=891 mg level=REST level_ms=7992 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:19.962716+00:00,burst,FEAT up=25835 level=REST shape=CALM mean=933 trend=10 masd=14 samples=14
+2026-11-30T20:27:20.007517+00:00,range,RANGE 25934 slot=0 uid=0xef10bc7f distance=468 mm lives=3
+2026-11-30T20:27:20.052546+00:00,burst,FEAT up=25940 level=REST shape=CALM mean=918 trend=1 masd=18 samples=17
+2026-11-30T20:27:20.142837+00:00,status,STATUS 26019 state=Unheld pouches=1 peak=1017 mg min=860 mg level=REST level_ms=8259 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:20.143800+00:00,burst,FEAT up=26041 level=REST shape=CALM mean=992 trend=43 masd=22 samples=14
+2026-11-30T20:27:20.277813+00:00,range,RANGE 26146 slot=0 uid=0xef10bc7f distance=525 mm lives=3
+2026-11-30T20:27:20.278737+00:00,burst,FEAT up=26145 level=REST shape=CALM mean=957 trend=21 masd=15 samples=16
+2026-11-30T20:27:20.367665+00:00,burst,FEAT up=26249 level=REST shape=CALM mean=952 trend=17 masd=18 samples=15
+2026-11-30T20:27:20.368581+00:00,status,STATUS 26276 state=Unheld pouches=1 peak=1083 mg min=925 mg level=REST level_ms=8516 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:20.457904+00:00,range,RANGE 26359 slot=0 uid=0xef10bc7f distance=533 mm lives=3
+2026-11-30T20:27:20.458803+00:00,burst,FEAT up=26349 level=REST shape=CALM mean=979 trend=36 masd=20 samples=15
+2026-11-30T20:27:20.593520+00:00,burst,FEAT up=26450 level=REST shape=CALM mean=955 trend=5 masd=12 samples=15
+2026-11-30T20:27:20.637834+00:00,status,STATUS 26542 state=Unheld pouches=1 peak=1043 mg min=920 mg level=REST level_ms=8782 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:20.682560+00:00,range,RANGE 26571 slot=0 uid=0xef10bc7f distance=538 mm lives=3
+2026-11-30T20:27:20.683594+00:00,burst,FEAT up=26558 level=REST shape=CALM mean=945 trend=2 masd=17 samples=14
+2026-11-30T20:27:20.817655+00:00,burst,FEAT up=26658 level=REST shape=CALM mean=989 trend=48 masd=18 samples=16
+2026-11-30T20:27:20.863931+00:00,range,RANGE 26772 slot=0 uid=0xef10bc7f distance=449 mm lives=3
+2026-11-30T20:27:20.864015+00:00,burst,FEAT up=26759 level=REST shape=CALM mean=1071 trend=45 masd=22 samples=16
+2026-11-30T20:27:20.907772+00:00,status,STATUS 26803 state=Unheld pouches=1 peak=1164 mg min=929 mg level=REST level_ms=9043 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:20.952730+00:00,burst,FEAT up=26861 level=REST shape=CALM mean=1122 trend=21 masd=18 samples=13
+2026-11-30T20:27:21.087896+00:00,range,RANGE 26985 slot=0 uid=0xef10bc7f distance=358 mm lives=3
+2026-11-30T20:27:21.088766+00:00,burst,FEAT up=26966 level=REST shape=DRIFT mean=1028 trend=121 masd=25 samples=16
+2026-11-30T20:27:21.177841+00:00,status,STATUS 27071 state=Unheld pouches=1 peak=1142 mg min=800 mg level=REST level_ms=9311 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:21.179015+00:00,burst,FEAT up=27069 level=REST shape=CALM mean=884 trend=52 masd=18 samples=15
+2026-11-30T20:27:21.267747+00:00,burst,FEAT up=27171 level=REST shape=MIXED mean=888 trend=94 masd=30 samples=14
+2026-11-30T20:27:21.312660+00:00,range,RANGE 27204 slot=0 uid=0xef10bc7f distance=408 mm lives=3
+2026-11-30T20:27:21.402703+00:00,burst,FEAT up=27271 level=REST shape=CALM mean=999 trend=2 masd=27 samples=16
+2026-11-30T20:27:21.492816+00:00,status,STATUS 27326 state=Unheld pouches=1 peak=1052 mg min=794 mg level=REST level_ms=9566 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:21.493851+00:00,burst,FEAT up=27373 level=REST shape=MIXED mean=964 trend=96 masd=18 samples=14
+2026-11-30T20:27:21.495500+00:00,range,RANGE 27417 slot=0 uid=0xef10bc7f distance=230 mm lives=3
+2026-11-30T20:27:21.582737+00:00,burst,FEAT up=27476 level=REST shape=CALM mean=893 trend=4 masd=23 samples=15
+2026-11-30T20:27:21.718383+00:00,burst,FEAT up=27581 level=REST shape=CALM mean=890 trend=24 masd=29 samples=16
+2026-11-30T20:27:21.762921+00:00,status,STATUS 27600 state=Unheld pouches=1 peak=1001 mg min=849 mg level=REST level_ms=9840 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:21.763888+00:00,range,RANGE 27630 slot=0 uid=0xef10bc7f distance=260 mm lives=3
+2026-11-30T20:27:21.807705+00:00,burst,FEAT up=27686 level=REST shape=CALM mean=909 trend=6 masd=31 samples=14
+2026-11-30T20:27:21.898600+00:00,burst,FEAT up=27786 level=REST shape=CALM mean=921 trend=10 masd=31 samples=17
+2026-11-30T20:27:21.943437+00:00,range,RANGE 27831 slot=0 uid=0xef10bc7f distance=201 mm lives=3
+2026-11-30T20:27:21.944695+00:00,status,STATUS 27855 state=Unheld pouches=1 peak=990 mg min=878 mg level=REST level_ms=10095 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:21.988537+00:00,burst,FEAT up=27889 level=REST shape=CALM mean=945 trend=2 masd=26 samples=14
+2026-11-30T20:27:22.077645+00:00,burst,FEAT up=27993 level=REST shape=CALM mean=961 trend=25 masd=21 samples=16
+2026-11-30T20:27:22.122632+00:00,range,RANGE 28043 slot=0 uid=0xef10bc7f distance=230 mm lives=3
+2026-11-30T20:27:22.212679+00:00,burst,FEAT up=28096 level=REST shape=CALM mean=932 trend=28 masd=29 samples=15
+2026-11-30T20:27:22.213569+00:00,status,STATUS 28110 state=Unheld pouches=1 peak=997 mg min=844 mg level=REST level_ms=10350 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:22.302726+00:00,burst,FEAT up=28199 level=REST shape=CALM mean=959 trend=20 masd=25 samples=14
+2026-11-30T20:27:22.392884+00:00,range,RANGE 28257 slot=0 uid=0xef10bc7f distance=266 mm lives=3
+2026-11-30T20:27:22.393787+00:00,burst,FEAT up=28302 level=REST shape=CALM mean=971 trend=17 masd=31 samples=15
+2026-11-30T20:27:22.482821+00:00,status,STATUS 28360 state=Unheld pouches=1 peak=1013 mg min=916 mg level=REST level_ms=10600 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:22.528548+00:00,burst,FEAT up=28406 level=REST shape=CALM mean=957 trend=12 masd=28 samples=15
+2026-11-30T20:27:22.573326+00:00,range,RANGE 28469 slot=0 uid=0xef10bc7f distance=209 mm lives=3
+2026-11-30T20:27:22.617608+00:00,burst,FEAT up=28510 level=REST shape=CALM mean=967 trend=15 masd=34 samples=15
+2026-11-30T20:27:22.752746+00:00,burst,FEAT up=28611 level=REST shape=CALM mean=995 trend=9 masd=19 samples=17
+2026-11-30T20:27:22.753620+00:00,status,STATUS 28634 state=Unheld pouches=1 peak=1016 mg min=919 mg level=REST level_ms=10874 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:22.797615+00:00,range,RANGE 28681 slot=0 uid=0xef10bc7f distance=228 mm lives=3
+2026-11-30T20:27:22.842718+00:00,burst,FEAT up=28716 level=REST shape=CALM mean=968 trend=16 masd=22 samples=14
+2026-11-30T20:27:22.932714+00:00,burst,FEAT up=28820 level=REST shape=CALM mean=961 trend=24 masd=26 samples=16
+2026-11-30T20:27:22.977650+00:00,range,RANGE 28883 slot=0 uid=0xef10bc7f distance=251 mm lives=3
+2026-11-30T20:27:22.978552+00:00,status,STATUS 28888 state=Unheld pouches=1 peak=1013 mg min=902 mg level=REST level_ms=11128 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:23.022619+00:00,burst,FEAT up=28923 level=REST shape=CALM mean=969 trend=6 masd=21 samples=13
+2026-11-30T20:27:23.112711+00:00,burst,FEAT up=29023 level=REST shape=CALM mean=961 trend=1 masd=20 samples=17
+2026-11-30T20:27:23.247878+00:00,range,RANGE 29096 slot=0 uid=0xef10bc7f distance=207 mm lives=3
+2026-11-30T20:27:23.248891+00:00,burst,FEAT up=29124 level=REST shape=CALM mean=977 trend=18 masd=16 samples=16
+2026-11-30T20:27:23.248960+00:00,status,STATUS 29144 state=Unheld pouches=1 peak=1011 mg min=922 mg level=REST level_ms=11384 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:23.383011+00:00,burst,FEAT up=29227 level=REST shape=CALM mean=970 trend=20 masd=17 samples=15
+2026-11-30T20:27:23.383859+00:00,range,RANGE 29309 slot=0 uid=0xef10bc7f distance=215 mm lives=3
+2026-11-30T20:27:23.427581+00:00,burst,FEAT up=29331 level=REST shape=CALM mean=981 trend=0 masd=21 samples=17
+2026-11-30T20:27:23.472859+00:00,status,STATUS 29394 state=Unheld pouches=1 peak=1037 mg min=940 mg level=REST level_ms=11634 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:23.517776+00:00,burst,FEAT up=29434 level=REST shape=CALM mean=1003 trend=6 masd=28 samples=14
+2026-11-30T20:27:23.608496+00:00,range,RANGE 29521 slot=0 uid=0xef10bc7f distance=233 mm lives=3
+2026-11-30T20:27:23.697821+00:00,burst,FEAT up=29538 level=REST shape=CALM mean=1005 trend=31 masd=19 samples=15
+2026-11-30T20:27:23.832858+00:00,burst,FEAT up=29641 level=REST shape=CALM mean=973 trend=26 masd=17 samples=16
+2026-11-30T20:27:23.834318+00:00,status,STATUS 29668 state=Unheld pouches=1 peak=1039 mg min=926 mg level=REST level_ms=11908 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:23.877995+00:00,range,RANGE 29734 slot=0 uid=0xef10bc7f distance=191 mm lives=3
+2026-11-30T20:27:23.879254+00:00,burst,FEAT up=29745 level=REST shape=CALM mean=931 trend=11 masd=37 samples=13
+2026-11-30T20:27:23.967866+00:00,burst,FEAT up=29848 level=REST shape=CALM mean=966 trend=2 masd=39 samples=16
+2026-11-30T20:27:24.057779+00:00,range,RANGE 29936 slot=0 uid=0xef10bc7f distance=202 mm lives=3
+2026-11-30T20:27:24.058888+00:00,status,STATUS 29941 state=Unheld pouches=1 peak=1025 mg min=866 mg level=REST level_ms=12181 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:24.058969+00:00,burst,FEAT up=29958 level=REST shape=CALM mean=959 trend=3 masd=31 samples=13
+2026-11-30T20:27:24.148023+00:00,burst,FEAT up=30058 level=REST shape=CALM mean=889 trend=9 masd=19 samples=17
+2026-11-30T20:27:24.237742+00:00,range,RANGE 30148 slot=0 uid=0xef10bc7f distance=202 mm lives=3
+2026-11-30T20:27:24.282752+00:00,burst,FEAT up=30159 level=REST shape=CALM mean=1014 trend=25 masd=23 samples=16
+2026-11-30T20:27:24.283781+00:00,status,STATUS 30197 state=Unheld pouches=1 peak=1082 mg min=828 mg level=REST level_ms=12437 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:24.373667+00:00,burst,FEAT up=30262 level=REST shape=CALM mean=1071 trend=14 masd=38 samples=14
+2026-11-30T20:27:24.463479+00:00,range,RANGE 30362 slot=0 uid=0xef10bc7f distance=182 mm lives=3
+2026-11-30T20:27:24.463972+00:00,burst,FEAT up=30367 level=REST shape=CALM mean=1029 trend=19 masd=15 samples=17
+2026-11-30T20:27:24.599008+00:00,status,STATUS 30447 state=Unheld pouches=1 peak=1161 mg min=944 mg level=REST level_ms=12687 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:24.599618+00:00,burst,FEAT up=30469 level=REST shape=MIXED mean=989 trend=89 masd=27 samples=14
+2026-11-30T20:27:24.689530+00:00,range,RANGE 30575 slot=0 uid=0xef10bc7f distance=213 mm lives=3
+2026-11-30T20:27:24.690241+00:00,burst,FEAT up=30571 level=REST shape=MIXED mean=772 trend=63 masd=31 samples=16
+2026-11-30T20:27:24.824568+00:00,burst,FEAT up=30677 level=REST shape=CALM mean=868 trend=53 masd=33 samples=16
+2026-11-30T20:27:24.825035+00:00,status,STATUS 30703 state=Unheld pouches=1 peak=995 mg min=707 mg level=REST level_ms=12943 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:24.868173+00:00,range,RANGE 30787 slot=0 uid=0xef10bc7f distance=182 mm lives=3
+2026-11-30T20:27:24.913539+00:00,burst,FEAT up=30779 level=REST shape=CALM mean=1023 trend=10 masd=33 samples=14
+2026-11-30T20:27:25.003769+00:00,burst,FEAT up=30881 level=REST shape=CALM mean=1151 trend=25 masd=60 samples=15
+2026-11-30T20:27:25.094028+00:00,status,STATUS 30970 state=Unheld pouches=1 peak=1382 mg min=662 mg level=REST level_ms=13210 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:25.094556+00:00,range,RANGE 31000 slot=0 uid=0xef10bc7f distance=128 mm lives=3
+2026-11-30T20:27:25.095803+00:00,burst,FEAT up=30987 level=REST shape=MIXED mean=849 trend=354 masd=66 samples=15
+2026-11-30T20:27:25.183867+00:00,burst,FEAT up=31090 level=REST shape=ROUGH mean=1070 trend=168 masd=108 samples=15
+2026-11-30T20:27:25.273450+00:00,accel,ACCEL level REST -> HELD up=31139 after=13379
+2026-11-30T20:27:25.274089+00:00,other,Pickup by slot 0 (173 mm)
+2026-11-30T20:27:25.274440+00:00,state,State: Unheld -> Ready (up=31172)
+2026-11-30T20:27:25.318111+00:00,range,RANGE 31203 slot=0 uid=0xef10bc7f distance=93 mm lives=3
+2026-11-30T20:27:25.318910+00:00,burst,FEAT up=31192 level=HELD shape=ROUGH mean=973 trend=154 masd=95 samples=14
+2026-11-30T20:27:25.320093+00:00,status,STATUS 31225 state=Ready pouches=1 peak=1518 mg min=516 mg level=HELD level_ms=86 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:25.407775+00:00,burst,FEAT up=31297 level=HELD shape=CALM mean=1040 trend=6 masd=34 samples=14
+2026-11-30T20:27:25.497980+00:00,range,RANGE 31409 slot=0 uid=0xef10bc7f distance=155 mm lives=3
+2026-11-30T20:27:25.498832+00:00,burst,FEAT up=31399 level=HELD shape=CALM mean=928 trend=17 masd=51 samples=16
+2026-11-30T20:27:25.588090+00:00,status,STATUS 31476 state=Ready pouches=1 peak=1130 mg min=798 mg level=HELD level_ms=337 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:25.589023+00:00,burst,FEAT up=31499 level=HELD shape=MIXED mean=1037 trend=216 masd=68 samples=14
+2026-11-30T20:27:25.723531+00:00,range,RANGE 31614 slot=0 uid=0xef10bc7f distance=66 mm lives=3
+2026-11-30T20:27:25.723997+00:00,burst,FEAT up=31603 level=HELD shape=MIXED mean=1172 trend=99 masd=29 samples=16
+2026-11-30T20:27:25.813549+00:00,burst,FEAT up=31705 level=HELD shape=ROUGH mean=857 trend=697 masd=85 samples=15
+2026-11-30T20:27:25.903780+00:00,status,STATUS 31734 state=Ready pouches=1 peak=1423 mg min=266 mg level=HELD level_ms=595 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:25.904217+00:00,burst,FEAT up=31806 level=HELD shape=MIXED mean=553 trend=168 masd=60 samples=14
+2026-11-30T20:27:25.905690+00:00,range,RANGE 31826 slot=0 uid=0xef10bc7f distance=196 mm lives=3
+2026-11-30T20:27:25.994381+00:00,burst,FEAT up=31910 level=HELD shape=ROUGH mean=1122 trend=295 masd=110 samples=16
+2026-11-30T20:27:26.084029+00:00,status,STATUS 31986 state=Ready pouches=1 peak=1837 mg min=547 mg level=HELD level_ms=847 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:26.173832+00:00,burst,FEAT up=32014 level=HELD shape=DRIFT mean=981 trend=203 masd=32 samples=15
+2026-11-30T20:27:26.174257+00:00,range,RANGE 32041 slot=0 uid=0xef10bc7f distance=194 mm lives=3
+2026-11-30T20:27:26.218608+00:00,burst,FEAT up=32119 level=HELD shape=MIXED mean=951 trend=95 masd=27 samples=16
+2026-11-30T20:27:26.307835+00:00,burst,FEAT up=32220 level=HELD shape=MIXED mean=1134 trend=182 masd=50 samples=16
+2026-11-30T20:27:26.353207+00:00,range,RANGE 32244 slot=0 uid=0xef10bc7f distance=148 mm lives=3
+2026-11-30T20:27:26.353794+00:00,status,STATUS 32249 state=Ready pouches=1 peak=1371 mg min=837 mg level=HELD level_ms=1110 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:26.487951+00:00,burst,FEAT up=32322 level=HELD shape=MIXED mean=840 trend=79 masd=48 samples=13
+2026-11-30T20:27:26.533006+00:00,burst,FEAT up=32423 level=HELD shape=MIXED mean=883 trend=64 masd=23 samples=16
+2026-11-30T20:27:26.533955+00:00,range,RANGE 32450 slot=0 uid=0xef10bc7f distance=176 mm lives=3
+2026-11-30T20:27:26.623064+00:00,status,STATUS 32501 state=Ready pouches=1 peak=958 mg min=722 mg level=HELD level_ms=1362 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:26.624017+00:00,burst,FEAT up=32524 level=HELD shape=CALM mean=769 trend=25 masd=16 samples=14
+2026-11-30T20:27:26.713031+00:00,burst,FEAT up=32625 level=HELD shape=CALM mean=863 trend=30 masd=27 samples=16
+2026-11-30T20:27:26.848638+00:00,range,RANGE 32651 slot=0 uid=0xef10bc7f distance=112 mm lives=3
+2026-11-30T20:27:26.849287+00:00,burst,FEAT up=32729 level=HELD shape=DRIFT mean=918 trend=108 masd=29 samples=16
+2026-11-30T20:27:26.849597+00:00,status,STATUS 32755 state=Ready pouches=1 peak=1200 mg min=751 mg level=HELD level_ms=1616 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:26.939088+00:00,burst,FEAT up=32833 level=HELD shape=CALM mean=1145 trend=44 masd=42 samples=15
+2026-11-30T20:27:26.939580+00:00,range,RANGE 32856 slot=0 uid=0xef10bc7f distance=49 mm lives=3
+2026-11-30T20:27:27.074640+00:00,burst,FEAT up=32934 level=HELD shape=MIXED mean=853 trend=67 masd=58 samples=15
+2026-11-30T20:27:27.119721+00:00,status,STATUS 33007 state=Ready pouches=1 peak=1234 mg min=719 mg level=HELD level_ms=1868 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:27.209668+00:00,burst,FEAT up=33035 level=HELD shape=MIXED mean=1023 trend=300 masd=49 samples=14
+2026-11-30T20:27:27.210177+00:00,range,RANGE 33062 slot=0 uid=0xef10bc7f distance=109 mm lives=3
+2026-11-30T20:27:27.253860+00:00,burst,FEAT up=33139 level=HELD shape=CALM mean=785 trend=49 masd=22 samples=16
+2026-11-30T20:27:27.389103+00:00,burst,FEAT up=33242 level=HELD shape=CALM mean=889 trend=21 masd=41 samples=16
+2026-11-30T20:27:27.389658+00:00,range,RANGE 33264 slot=0 uid=0xef10bc7f distance=94 mm lives=3
+2026-11-30T20:27:27.389796+00:00,status,STATUS 33271 state=Ready pouches=1 peak=979 mg min=714 mg level=HELD level_ms=2132 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:27.433680+00:00,burst,FEAT up=33342 level=HELD shape=MIXED mean=996 trend=78 masd=18 samples=14
+2026-11-30T20:27:27.613573+00:00,burst,FEAT up=33443 level=HELD shape=DRIFT mean=1121 trend=121 masd=36 samples=16
+2026-11-30T20:27:27.613980+00:00,range,RANGE 33470 slot=0 uid=0xef10bc7f distance=57 mm lives=3
+2026-11-30T20:27:27.614181+00:00,accel,ACCEL level HELD -> REST up=33475 after=2336
+2026-11-30T20:27:27.615422+00:00,status,STATUS 33525 state=Ready pouches=1 peak=1276 mg min=731 mg level=REST level_ms=50 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:27.703671+00:00,burst,FEAT up=33548 level=REST shape=MIXED mean=932 trend=214 masd=54 samples=14
+2026-11-30T20:27:27.748681+00:00,burst,FEAT up=33652 level=REST shape=MIXED mean=1007 trend=289 masd=45 samples=16
+2026-11-30T20:27:27.793693+00:00,range,RANGE 33679 slot=0 uid=0xef10bc7f distance=93 mm lives=3
+2026-11-30T20:27:27.883717+00:00,burst,FEAT up=33756 level=REST shape=MIXED mean=697 trend=68 masd=31 samples=16
+2026-11-30T20:27:27.884231+00:00,status,STATUS 33783 state=Ready pouches=1 peak=1223 mg min=641 mg level=REST level_ms=308 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:27.973341+00:00,burst,FEAT up=33861 level=REST shape=CALM mean=871 trend=11 masd=23 samples=15
+2026-11-30T20:27:27.973938+00:00,range,RANGE 33884 slot=0 uid=0xef10bc7f distance=85 mm lives=3
+2026-11-30T20:27:28.063129+00:00,burst,FEAT up=33963 level=REST shape=MIXED mean=985 trend=166 masd=47 samples=15
+2026-11-30T20:27:28.153010+00:00,status,STATUS 34034 state=Ready pouches=1 peak=1306 mg min=848 mg level=REST level_ms=559 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:28.154085+00:00,burst,FEAT up=34063 level=REST shape=DRIFT mean=1232 trend=124 masd=25 samples=15
+2026-11-30T20:27:28.198999+00:00,range,RANGE 34089 slot=0 uid=0xef10bc7f distance=84 mm lives=3
+2026-11-30T20:27:28.288573+00:00,burst,FEAT up=34167 level=REST shape=MIXED mean=1095 trend=95 masd=28 samples=16
+2026-11-30T20:27:28.377843+00:00,burst,FEAT up=34269 level=REST shape=DRIFT mean=699 trend=161 masd=35 samples=16
+2026-11-30T20:27:28.378995+00:00,status,STATUS 34284 state=Ready pouches=1 peak=1311 mg min=596 mg level=REST level_ms=809 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:28.379093+00:00,range,RANGE 34304 slot=0 uid=0xef10bc7f distance=65 mm lives=3
+2026-11-30T20:27:28.467928+00:00,burst,FEAT up=34371 level=REST shape=DRIFT mean=789 trend=138 masd=32 samples=14
+2026-11-30T20:27:28.604701+00:00,burst,FEAT up=34473 level=REST shape=CALM mean=922 trend=26 masd=18 samples=16
+2026-11-30T20:27:28.604933+00:00,range,RANGE 34508 slot=0 uid=0xef10bc7f distance=94 mm lives=3
+2026-11-30T20:27:28.648584+00:00,status,STATUS 34541 state=Ready pouches=1 peak=1002 mg min=703 mg level=REST level_ms=1066 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:28.693558+00:00,burst,FEAT up=34576 level=REST shape=CALM mean=966 trend=42 masd=30 samples=14
+2026-11-30T20:27:28.783762+00:00,burst,FEAT up=34677 level=REST shape=MIXED mean=1326 trend=15 masd=62 samples=16
+2026-11-30T20:27:28.874423+00:00,range,RANGE 34712 slot=0 uid=0xef10bc7f distance=35 mm lives=3
+2026-11-30T20:27:28.874886+00:00,burst,FEAT up=34779 level=REST shape=MIXED mean=976 trend=274 masd=48 samples=15
+2026-11-30T20:27:28.918831+00:00,status,STATUS 34799 state=Ready pouches=1 peak=1511 mg min=767 mg level=REST level_ms=1324 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:29.008364+00:00,burst,FEAT up=34882 level=REST shape=MIXED mean=764 trend=338 masd=50 samples=15
+2026-11-30T20:27:29.009423+00:00,range,RANGE 34918 slot=0 uid=0xef10bc7f distance=51 mm lives=3
+2026-11-30T20:27:29.098824+00:00,burst,FEAT up=34984 level=REST shape=DRIFT mean=783 trend=200 masd=25 samples=15
+2026-11-30T20:27:29.143921+00:00,status,STATUS 35050 state=Ready pouches=1 peak=1066 mg min=577 mg level=REST level_ms=1575 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:29.189529+00:00,burst,FEAT up=35085 level=REST shape=CALM mean=1032 trend=9 masd=16 samples=14
+2026-11-30T20:27:29.234037+00:00,range,RANGE 35123 slot=0 uid=0xef10bc7f distance=45 mm lives=3
+2026-11-30T20:27:29.278246+00:00,burst,FEAT up=35189 level=REST shape=CALM mean=1019 trend=33 masd=31 samples=16
+2026-11-30T20:27:29.368373+00:00,burst,FEAT up=35290 level=REST shape=DRIFT mean=1096 trend=119 masd=33 samples=16
+2026-11-30T20:27:29.413914+00:00,status,STATUS 35308 state=Ready pouches=1 peak=1197 mg min=957 mg level=REST level_ms=1833 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:29.457980+00:00,range,RANGE 35328 slot=0 uid=0xef10bc7f distance=12 mm lives=3
+2026-11-30T20:27:29.503659+00:00,burst,FEAT up=35394 level=REST shape=MIXED mean=1005 trend=85 masd=28 samples=15
+2026-11-30T20:27:29.593511+00:00,burst,FEAT up=35495 level=REST shape=DRIFT mean=814 trend=193 masd=32 samples=16
+2026-11-30T20:27:29.683575+00:00,range,RANGE 35531 slot=0 uid=0xef10bc7f distance=23 mm lives=3
+2026-11-30T20:27:29.684408+00:00,status,STATUS 35564 state=Ready pouches=1 peak=1062 mg min=683 mg level=REST level_ms=2089 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:29.684870+00:00,burst,FEAT up=35599 level=REST shape=DRIFT mean=832 trend=160 masd=23 samples=14
+2026-11-30T20:27:29.819252+00:00,burst,FEAT up=35700 level=REST shape=CALM mean=1015 trend=1 masd=17 samples=16
+2026-11-30T20:27:29.819758+00:00,range,RANGE 35735 slot=0 uid=0xef10bc7f distance=41 mm lives=3
+2026-11-30T20:27:29.909746+00:00,burst,FEAT up=35801 level=REST shape=CALM mean=1043 trend=29 masd=25 samples=15
+2026-11-30T20:27:29.910550+00:00,status,STATUS 35821 state=Ready pouches=1 peak=1136 mg min=889 mg level=REST level_ms=2346 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:29.998861+00:00,burst,FEAT up=35904 level=REST shape=MIXED mean=1133 trend=61 masd=39 samples=15
+2026-11-30T20:27:30.044787+00:00,range,RANGE 35940 slot=0 uid=0xef10bc7f distance=16 mm lives=3
+2026-11-30T20:27:30.088883+00:00,burst,FEAT up=36006 level=REST shape=MIXED mean=893 trend=388 masd=42 samples=15
+2026-11-30T20:27:30.178989+00:00,status,STATUS 36072 state=Ready pouches=1 peak=1203 mg min=578 mg level=REST level_ms=2597 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:30.269213+00:00,burst,FEAT up=36107 level=REST shape=MIXED mean=894 trend=309 masd=49 samples=14
+2026-11-30T20:27:30.269681+00:00,range,RANGE 36145 slot=0 uid=0xef10bc7f distance=23 mm lives=3
+2026-11-30T20:27:30.313903+00:00,burst,FEAT up=36211 level=REST shape=CALM mean=880 trend=55 masd=25 samples=16
+2026-11-30T20:27:30.448447+00:00,burst,FEAT up=36314 level=REST shape=CALM mean=806 trend=28 masd=22 samples=16
+2026-11-30T20:27:30.449058+00:00,status,STATUS 36331 state=Ready pouches=1 peak=1121 mg min=768 mg level=REST level_ms=2856 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:30.450222+00:00,range,RANGE 36351 slot=0 uid=0xef10bc7f distance=29 mm lives=3
+2026-11-30T20:27:30.583699+00:00,burst,FEAT up=36417 level=REST shape=MIXED mean=915 trend=75 masd=32 samples=14
+2026-11-30T20:27:30.628753+00:00,burst,FEAT up=36519 level=REST shape=SMOOTH mean=1390 trend=314 masd=46 samples=16
+2026-11-30T20:27:30.629292+00:00,range,RANGE 36554 slot=0 uid=0xef10bc7f distance=105 mm lives=3
+2026-11-30T20:27:30.673401+00:00,accel,ACCEL level REST -> SPINNING up=36565 after=3090
+2026-11-30T20:27:30.673971+00:00,status,STATUS 36583 state=Ready pouches=1 peak=1674 mg min=849 mg level=SPINNING level_ms=18 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:30.718509+00:00,burst,FEAT up=36624 level=SPINNING shape=ROUGH mean=1366 trend=392 masd=83 samples=14
+2026-11-30T20:27:30.899105+00:00,burst,FEAT up=36729 level=SPINNING shape=MIXED mean=819 trend=207 masd=54 samples=16
+2026-11-30T20:27:30.899606+00:00,range,RANGE 36756 slot=0 uid=0xef10bc7f distance=194 mm lives=3
+2026-11-30T20:27:30.943294+00:00,status,STATUS 36834 state=Ready pouches=1 peak=1421 mg min=597 mg level=SPINNING level_ms=269 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:30.944281+00:00,burst,FEAT up=36833 level=SPINNING shape=MIXED mean=1173 trend=127 masd=42 samples=16
+2026-11-30T20:27:31.033812+00:00,burst,FEAT up=36935 level=SPINNING shape=DRIFT mean=1052 trend=116 masd=32 samples=14
+2026-11-30T20:27:31.079430+00:00,range,RANGE 36962 slot=0 uid=0xef10bc7f distance=176 mm lives=3
+2026-11-30T20:27:31.168770+00:00,burst,FEAT up=37039 level=SPINNING shape=MIXED mean=1072 trend=278 masd=79 samples=16
+2026-11-30T20:27:31.169288+00:00,impact,ACCEL hit up=37057 mg=2775 level=SPINNING
+2026-11-30T20:27:31.169554+00:00,status,STATUS 37088 state=Ready pouches=1 peak=4600 mg min=672 mg level=SPINNING level_ms=523 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:31.259069+00:00,burst,FEAT up=37142 level=SPINNING shape=ROUGH mean=1537 trend=1429 masd=774 samples=14
+2026-11-30T20:27:31.259561+00:00,range,RANGE 37163 slot=0 uid=0xef10bc7f distance=178 mm lives=3
+2026-11-30T20:27:31.348770+00:00,burst,FEAT up=37247 level=SPINNING shape=MIXED mean=1229 trend=631 masd=61 samples=16
+2026-11-30T20:27:31.484369+00:00,status,STATUS 37342 state=Ready pouches=1 peak=1664 mg min=367 mg level=SPINNING level_ms=777 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:31.485181+00:00,burst,FEAT up=37353 level=SPINNING shape=MIXED mean=1361 trend=99 masd=31 samples=15
+2026-11-30T20:27:31.485330+00:00,range,RANGE 37379 slot=0 uid=0xef10bc7f distance=313 mm lives=3
+2026-11-30T20:27:31.573242+00:00,burst,FEAT up=37456 level=SPINNING shape=DRIFT mean=810 trend=182 masd=33 samples=16
+2026-11-30T20:27:31.617753+00:00,impact,ACCEL hit up=37504 mg=2597 level=SPINNING
+2026-11-30T20:27:31.663045+00:00,burst,FEAT up=37558 level=SPINNING shape=ROUGH mean=1581 trend=508 masd=484 samples=16
+2026-11-30T20:27:31.708361+00:00,range,RANGE 37587 slot=0 uid=0xef10bc7f distance=292 mm lives=3
+2026-11-30T20:27:31.708909+00:00,status,STATUS 37592 state=Ready pouches=1 peak=3343 mg min=695 mg level=SPINNING level_ms=1027 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:31.798686+00:00,burst,FEAT up=37658 level=SPINNING shape=SMOOTH mean=1549 trend=2 masd=111 samples=14
+2026-11-30T20:27:31.843309+00:00,burst,FEAT up=37760 level=SPINNING shape=DRIFT mean=1127 trend=122 masd=29 samples=16
+2026-11-30T20:27:31.888379+00:00,range,RANGE 37793 slot=0 uid=0xef10bc7f distance=316 mm lives=3
+2026-11-30T20:27:31.933943+00:00,status,STATUS 37845 state=Ready pouches=1 peak=1766 mg min=1009 mg level=SPINNING level_ms=1280 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:31.979538+00:00,burst,FEAT up=37862 level=SPINNING shape=CALM mean=1115 trend=38 masd=29 samples=13
+2026-11-30T20:27:32.068882+00:00,burst,FEAT up=37964 level=SPINNING shape=DRIFT mean=1296 trend=103 masd=33 samples=16
+2026-11-30T20:27:32.113580+00:00,range,RANGE 38000 slot=0 uid=0xef10bc7f distance=222 mm lives=3
+2026-11-30T20:27:32.159588+00:00,burst,FEAT up=38066 level=SPINNING shape=DRIFT mean=1279 trend=150 masd=24 samples=15
+2026-11-30T20:27:32.203633+00:00,status,STATUS 38096 state=Ready pouches=1 peak=1417 mg min=991 mg level=SPINNING level_ms=1531 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:32.248789+00:00,burst,FEAT up=38168 level=SPINNING shape=CALM mean=1007 trend=18 masd=36 samples=15
+2026-11-30T20:27:32.384123+00:00,range,RANGE 38206 slot=0 uid=0xef10bc7f distance=254 mm lives=3
+2026-11-30T20:27:32.384625+00:00,burst,FEAT up=38272 level=SPINNING shape=CALM mean=1007 trend=20 masd=32 samples=16
+2026-11-30T20:27:32.428245+00:00,status,STATUS 38348 state=Ready pouches=1 peak=1318 mg min=919 mg level=SPINNING level_ms=1783 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:32.473695+00:00,burst,FEAT up=38377 level=SPINNING shape=DRIFT mean=1257 trend=193 masd=34 samples=15
+2026-11-30T20:27:32.518203+00:00,range,RANGE 38413 slot=0 uid=0xef10bc7f distance=251 mm lives=3
+2026-11-30T20:27:32.563738+00:00,burst,FEAT up=38479 level=SPINNING shape=SMOOTH mean=1744 trend=170 masd=34 samples=15
+2026-11-30T20:27:32.608651+00:00,other,Ready: the ball was not Held for 5000 ms (put down or dropped) -> Unheld
+2026-11-30T20:27:32.609060+00:00,state,State: Ready -> Unheld (up=38506)
+2026-11-30T20:27:32.699066+00:00,burst,FEAT up=38579 level=SPINNING shape=MIXED mean=1426 trend=380 masd=47 samples=16
+2026-11-30T20:27:32.699596+00:00,status,STATUS 38608 state=Unheld pouches=1 peak=1858 mg min=945 mg level=SPINNING level_ms=2043 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:32.743416+00:00,range,RANGE 38637 slot=0 uid=0xef10bc7f distance=422 mm lives=3
+2026-11-30T20:27:32.788118+00:00,burst,FEAT up=38685 level=SPINNING shape=DRIFT mean=800 trend=211 masd=37 samples=14
+2026-11-30T20:27:32.924015+00:00,burst,FEAT up=38785 level=SPINNING shape=CALM mean=657 trend=18 masd=16 samples=17
+2026-11-30T20:27:32.924523+00:00,range,RANGE 38839 slot=0 uid=0xef10bc7f distance=296 mm lives=3
+2026-11-30T20:27:32.968543+00:00,status,STATUS 38863 state=Unheld pouches=1 peak=1074 mg min=603 mg level=SPINNING level_ms=2298 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:32.969278+00:00,burst,FEAT up=38886 level=SPINNING shape=DRIFT mean=933 trend=190 masd=36 samples=14
+2026-11-30T20:27:33.102943+00:00,burst,FEAT up=38987 level=SPINNING shape=MIXED mean=1330 trend=329 masd=41 samples=16
+2026-11-30T20:27:33.147886+00:00,range,RANGE 39053 slot=0 uid=0xef10bc7f distance=362 mm lives=3
+2026-11-30T20:27:33.238556+00:00,burst,FEAT up=39087 level=SPINNING shape=SMOOTH mean=1555 trend=65 masd=29 samples=17
+2026-11-30T20:27:33.283239+00:00,status,STATUS 39120 state=Unheld pouches=1 peak=1631 mg min=1016 mg level=SPINNING level_ms=2555 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:33.284355+00:00,burst,FEAT up=39191 level=SPINNING shape=DRIFT mean=1146 trend=218 masd=34 samples=14
+2026-11-30T20:27:33.373794+00:00,range,RANGE 39267 slot=0 uid=0xef10bc7f distance=378 mm lives=3
+2026-11-30T20:27:33.419411+00:00,burst,FEAT up=39295 level=SPINNING shape=MIXED mean=831 trend=85 masd=26 samples=16
+2026-11-30T20:27:33.464416+00:00,status,STATUS 39371 state=Unheld pouches=1 peak=1270 mg min=750 mg level=SPINNING level_ms=2806 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:33.508925+00:00,burst,FEAT up=39399 level=SPINNING shape=DRIFT mean=823 trend=103 masd=18 samples=15
+2026-11-30T20:27:33.599143+00:00,range,RANGE 39481 slot=0 uid=0xef10bc7f distance=351 mm lives=3
+2026-11-30T20:27:33.599671+00:00,burst,FEAT up=39504 level=SPINNING shape=MIXED mean=1052 trend=68 masd=14 samples=17
+2026-11-30T20:27:33.734033+00:00,burst,FEAT up=39606 level=SPINNING shape=CALM mean=1098 trend=3 masd=11 samples=16
+2026-11-30T20:27:33.734543+00:00,status,STATUS 39628 state=Unheld pouches=1 peak=1115 mg min=907 mg level=SPINNING level_ms=3063 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:33.823943+00:00,range,RANGE 39695 slot=0 uid=0xef10bc7f distance=351 mm lives=3
+2026-11-30T20:27:33.824426+00:00,burst,FEAT up=39711 level=SPINNING shape=MIXED mean=1003 trend=66 masd=27 samples=14
+2026-11-30T20:27:33.913549+00:00,burst,FEAT up=39813 level=SPINNING shape=CALM mean=888 trend=1 masd=26 samples=16
+2026-11-30T20:27:33.958635+00:00,status,STATUS 39878 state=Unheld pouches=1 peak=1073 mg min=806 mg level=SPINNING level_ms=3313 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:34.003597+00:00,range,RANGE 39908 slot=0 uid=0xef10bc7f distance=270 mm lives=3
+2026-11-30T20:27:34.048773+00:00,burst,FEAT up=39918 level=SPINNING shape=CALM mean=941 trend=28 masd=14 samples=14
+2026-11-30T20:27:34.184071+00:00,burst,FEAT up=40019 level=SPINNING shape=CALM mean=1006 trend=30 masd=32 samples=16
+2026-11-30T20:27:34.184586+00:00,range,RANGE 40110 slot=0 uid=0xef10bc7f distance=297 mm lives=3
+2026-11-30T20:27:34.228322+00:00,burst,FEAT up=40121 level=SPINNING shape=CALM mean=997 trend=7 masd=16 samples=16
+2026-11-30T20:27:34.229057+00:00,status,STATUS 40140 state=Unheld pouches=1 peak=1113 mg min=939 mg level=SPINNING level_ms=3575 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:34.318774+00:00,burst,FEAT up=40222 level=SPINNING shape=CALM mean=952 trend=39 masd=17 samples=14
+2026-11-30T20:27:34.408853+00:00,range,RANGE 40323 slot=0 uid=0xef10bc7f distance=349 mm lives=3
+2026-11-30T20:27:34.453295+00:00,burst,FEAT up=40329 level=SPINNING shape=CALM mean=912 trend=7 masd=17 samples=17
+2026-11-30T20:27:34.498942+00:00,status,STATUS 40391 state=Unheld pouches=1 peak=992 mg min=802 mg level=SPINNING level_ms=3826 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:34.543547+00:00,burst,FEAT up=40431 level=SPINNING shape=MIXED mean=966 trend=162 masd=47 samples=15
+2026-11-30T20:27:34.633769+00:00,range,RANGE 40537 slot=0 uid=0xef10bc7f distance=324 mm lives=3
+2026-11-30T20:27:34.634261+00:00,burst,FEAT up=40533 level=SPINNING shape=MIXED mean=1033 trend=63 masd=27 samples=16
+2026-11-30T20:27:34.768703+00:00,burst,FEAT up=40638 level=SPINNING shape=CALM mean=961 trend=48 masd=34 samples=16
+2026-11-30T20:27:34.769207+00:00,status,STATUS 40648 state=Unheld pouches=1 peak=1110 mg min=902 mg level=SPINNING level_ms=4083 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:34.903940+00:00,range,RANGE 40750 slot=0 uid=0xef10bc7f distance=292 mm lives=3
+2026-11-30T20:27:34.904520+00:00,burst,FEAT up=40742 level=SPINNING shape=CALM mean=938 trend=54 masd=31 samples=15
+2026-11-30T20:27:34.904657+00:00,accel,ACCEL level SPINNING -> REST up=40804 after=4239
+2026-11-30T20:27:34.948810+00:00,burst,FEAT up=40844 level=REST shape=CALM mean=952 trend=2 masd=19 samples=15
+2026-11-30T20:27:35.039075+00:00,status,STATUS 40902 state=Unheld pouches=1 peak=1005 mg min=853 mg level=REST level_ms=98 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:35.083793+00:00,range,RANGE 40967 slot=0 uid=0xef10bc7f distance=323 mm lives=3
+2026-11-30T20:27:35.085531+00:00,burst,FEAT up=40948 level=REST shape=CALM mean=960 trend=8 masd=13 samples=16
+2026-11-30T20:27:35.128305+00:00,burst,FEAT up=41051 level=REST shape=CALM mean=967 trend=3 masd=25 samples=16
+2026-11-30T20:27:35.264928+00:00,range,RANGE 41169 slot=0 uid=0xef10bc7f distance=342 mm lives=3
+2026-11-30T20:27:35.308286+00:00,burst,FEAT up=41153 level=REST shape=CALM mean=979 trend=0 masd=19 samples=17
+2026-11-30T20:27:35.308788+00:00,status,STATUS 41181 state=Unheld pouches=1 peak=1017 mg min=914 mg level=REST level_ms=377 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:35.353262+00:00,burst,FEAT up=41256 level=REST shape=CALM mean=975 trend=9 masd=22 samples=14
+2026-11-30T20:27:35.444617+00:00,burst,FEAT up=41360 level=REST shape=CALM mean=973 trend=23 masd=24 samples=17
+2026-11-30T20:27:35.488414+00:00,range,RANGE 41388 slot=0 uid=0xef10bc7f distance=319 mm lives=3
+2026-11-30T20:27:35.535034+00:00,status,STATUS 41448 state=Unheld pouches=1 peak=1033 mg min=933 mg level=REST level_ms=644 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:35.624872+00:00,burst,FEAT up=41464 level=REST shape=CALM mean=976 trend=22 masd=18 samples=14
+2026-11-30T20:27:35.668683+00:00,burst,FEAT up=41566 level=REST shape=CALM mean=953 trend=15 masd=20 samples=17
+2026-11-30T20:27:35.713816+00:00,range,RANGE 41600 slot=0 uid=0xef10bc7f distance=311 mm lives=3
+2026-11-30T20:27:35.758340+00:00,burst,FEAT up=41670 level=REST shape=CALM mean=967 trend=1 masd=18 samples=16
+2026-11-30T20:27:35.803501+00:00,status,STATUS 41703 state=Unheld pouches=1 peak=1003 mg min=918 mg level=REST level_ms=899 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:35.938809+00:00,burst,FEAT up=41774 level=REST shape=CALM mean=968 trend=24 masd=22 samples=15
+2026-11-30T20:27:35.939216+00:00,range,RANGE 41812 slot=0 uid=0xef10bc7f distance=349 mm lives=3
+2026-11-30T20:27:35.983523+00:00,burst,FEAT up=41878 level=REST shape=CALM mean=961 trend=12 masd=24 samples=16
+2026-11-30T20:27:36.074024+00:00,status,STATUS 41970 state=Unheld pouches=1 peak=1004 mg min=916 mg level=REST level_ms=1166 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:36.118854+00:00,burst,FEAT up=41981 level=REST shape=CALM mean=962 trend=12 masd=22 samples=15
+2026-11-30T20:27:36.119663+00:00,range,RANGE 42024 slot=0 uid=0xef10bc7f distance=332 mm lives=3
+2026-11-30T20:27:36.209274+00:00,burst,FEAT up=42083 level=REST shape=CALM mean=967 trend=2 masd=19 samples=15
+2026-11-30T20:27:36.344430+00:00,burst,FEAT up=42187 level=REST shape=CALM mean=952 trend=3 masd=21 samples=17
+2026-11-30T20:27:36.344933+00:00,range,RANGE 42225 slot=0 uid=0xef10bc7f distance=319 mm lives=3
+2026-11-30T20:27:36.388625+00:00,status,STATUS 42230 state=Unheld pouches=1 peak=996 mg min=909 mg level=REST level_ms=1426 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:36.389359+00:00,burst,FEAT up=42292 level=REST shape=CALM mean=982 trend=25 masd=21 samples=14
+2026-11-30T20:27:36.524052+00:00,burst,FEAT up=42392 level=REST shape=CALM mean=967 trend=7 masd=19 samples=17
+2026-11-30T20:27:36.525282+00:00,range,RANGE 42438 slot=0 uid=0xef10bc7f distance=325 mm lives=3
+2026-11-30T20:27:36.569191+00:00,status,STATUS 42480 state=Unheld pouches=1 peak=1020 mg min=929 mg level=REST level_ms=1676 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:36.613516+00:00,burst,FEAT up=42496 level=REST shape=CALM mean=982 trend=14 masd=24 samples=15
+2026-11-30T20:27:36.703629+00:00,burst,FEAT up=42599 level=REST shape=MIXED mean=954 trend=126 masd=51 samples=16
+2026-11-30T20:27:36.748262+00:00,range,RANGE 42650 slot=0 uid=0xef10bc7f distance=309 mm lives=3
+2026-11-30T20:27:36.839568+00:00,burst,FEAT up=42701 level=REST shape=DRIFT mean=988 trend=225 masd=37 samples=16
+2026-11-30T20:27:36.840650+00:00,status,STATUS 42735 state=Unheld pouches=1 peak=1176 mg min=730 mg level=REST level_ms=1931 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:36.928976+00:00,burst,FEAT up=42806 level=REST shape=CALM mean=1085 trend=19 masd=38 samples=15
+2026-11-30T20:27:36.973636+00:00,range,RANGE 42862 slot=0 uid=0xef10bc7f distance=320 mm lives=3
+2026-11-30T20:27:37.018683+00:00,burst,FEAT up=42909 level=REST shape=MIXED mean=993 trend=61 masd=45 samples=16
+2026-11-30T20:27:37.108907+00:00,status,STATUS 43002 state=Unheld pouches=1 peak=1174 mg min=826 mg level=REST level_ms=2198 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:37.109710+00:00,burst,FEAT up=43013 level=REST shape=CALM mean=897 trend=4 masd=44 samples=15
+2026-11-30T20:27:37.153182+00:00,range,RANGE 43074 slot=0 uid=0xef10bc7f distance=537 mm lives=3
+2026-11-30T20:27:37.244835+00:00,burst,FEAT up=43114 level=REST shape=CALM mean=900 trend=1 masd=12 samples=15
+2026-11-30T20:27:37.333556+00:00,burst,FEAT up=43219 level=REST shape=CALM mean=921 trend=4 masd=25 samples=17
+2026-11-30T20:27:37.469299+00:00,status,STATUS 43257 state=Unheld pouches=1 peak=965 mg min=856 mg level=REST level_ms=2453 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:37.469908+00:00,range,RANGE 43286 slot=0 uid=0xef10bc7f distance=393 mm lives=3
+2026-11-30T20:27:37.470035+00:00,burst,FEAT up=43319 level=REST shape=CALM mean=904 trend=9 masd=19 samples=15
+2026-11-30T20:27:37.514494+00:00,burst,FEAT up=43423 level=REST shape=CALM mean=973 trend=56 masd=31 samples=17
+2026-11-30T20:27:37.603782+00:00,range,RANGE 43488 slot=0 uid=0xef10bc7f distance=342 mm lives=3
+2026-11-30T20:27:37.604257+00:00,status,STATUS 43512 state=Unheld pouches=1 peak=1046 mg min=767 mg level=REST level_ms=2708 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:37.648857+00:00,burst,FEAT up=43528 level=REST shape=MIXED mean=968 trend=77 masd=67 samples=15
+2026-11-30T20:27:37.738929+00:00,burst,FEAT up=43628 level=REST shape=MIXED mean=960 trend=64 masd=41 samples=18
+2026-11-30T20:27:37.783820+00:00,range,RANGE 43701 slot=0 uid=0xef10bc7f distance=504 mm lives=3
+2026-11-30T20:27:37.828359+00:00,burst,FEAT up=43729 level=REST shape=CALM mean=957 trend=20 masd=31 samples=15
+2026-11-30T20:27:37.874064+00:00,status,STATUS 43768 state=Unheld pouches=1 peak=1066 mg min=746 mg level=REST level_ms=2964 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:37.963601+00:00,burst,FEAT up=43832 level=REST shape=CALM mean=949 trend=56 masd=23 samples=15
+2026-11-30T20:27:38.008120+00:00,range,RANGE 43913 slot=0 uid=0xef10bc7f distance=522 mm lives=3
+2026-11-30T20:27:38.053216+00:00,burst,FEAT up=43935 level=REST shape=MIXED mean=931 trend=63 masd=39 samples=17
+2026-11-30T20:27:38.143164+00:00,status,STATUS 44034 state=Unheld pouches=1 peak=1165 mg min=807 mg level=REST level_ms=3230 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:38.144262+00:00,burst,FEAT up=44046 level=REST shape=CALM mean=1029 trend=14 masd=51 samples=15
+2026-11-30T20:27:38.233571+00:00,range,RANGE 44125 slot=0 uid=0xef10bc7f distance=344 mm lives=3
+2026-11-30T20:27:38.323579+00:00,burst,FEAT up=44147 level=REST shape=CALM mean=934 trend=29 masd=38 samples=16
+2026-11-30T20:27:38.368376+00:00,burst,FEAT up=44251 level=REST shape=CALM mean=984 trend=8 masd=26 samples=17
+2026-11-30T20:27:38.368897+00:00,status,STATUS 44289 state=Unheld pouches=1 peak=1046 mg min=831 mg level=REST level_ms=3485 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:38.414390+00:00,range,RANGE 44337 slot=0 uid=0xef10bc7f distance=319 mm lives=3
+2026-11-30T20:27:38.458611+00:00,burst,FEAT up=44353 level=REST shape=CALM mean=984 trend=22 masd=16 samples=14
+2026-11-30T20:27:38.549036+00:00,burst,FEAT up=44457 level=REST shape=CALM mean=981 trend=3 masd=25 samples=16
+2026-11-30T20:27:38.639851+00:00,range,RANGE 44539 slot=0 uid=0xef10bc7f distance=242 mm lives=3
+2026-11-30T20:27:38.640492+00:00,status,STATUS 44544 state=Unheld pouches=1 peak=1016 mg min=939 mg level=REST level_ms=3740 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:38.774076+00:00,burst,FEAT up=44561 level=REST shape=CALM mean=983 trend=18 masd=9 samples=15
+2026-11-30T20:27:38.774569+00:00,burst,FEAT up=44668 level=REST shape=CALM mean=948 trend=0 masd=21 samples=16
+2026-11-30T20:27:38.863874+00:00,range,RANGE 44751 slot=0 uid=0xef10bc7f distance=247 mm lives=3
+2026-11-30T20:27:38.908412+00:00,burst,FEAT up=44773 level=REST shape=CALM mean=975 trend=2 masd=21 samples=17
+2026-11-30T20:27:38.909030+00:00,status,STATUS 44799 state=Unheld pouches=1 peak=1002 mg min=916 mg level=REST level_ms=3995 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:38.998909+00:00,burst,FEAT up=44873 level=REST shape=CALM mean=972 trend=1 masd=24 samples=15
+2026-11-30T20:27:39.088998+00:00,range,RANGE 44963 slot=0 uid=0xef10bc7f distance=158 mm lives=3
+2026-11-30T20:27:39.089509+00:00,burst,FEAT up=44974 level=REST shape=CALM mean=964 trend=2 masd=24 samples=15
+2026-11-30T20:27:39.179026+00:00,status,STATUS 45066 state=Unheld pouches=1 peak=1016 mg min=929 mg level=REST level_ms=4262 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:39.179632+00:00,burst,FEAT up=45078 level=REST shape=CALM mean=967 trend=15 masd=21 samples=15
+2026-11-30T20:27:39.279141+00:00,range,RANGE 45176 slot=0 uid=0xef10bc7f distance=259 mm lives=3
+2026-11-30T20:27:39.313394+00:00,burst,FEAT up=45186 level=REST shape=CALM mean=957 trend=10 masd=23 samples=15
+2026-11-30T20:27:39.403178+00:00,burst,FEAT up=45288 level=REST shape=CALM mean=960 trend=7 masd=22 samples=17
+2026-11-30T20:27:39.404014+00:00,status,STATUS 45322 state=Unheld pouches=1 peak=1025 mg min=926 mg level=REST level_ms=4518 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:39.494559+00:00,range,RANGE 45387 slot=0 uid=0xef10bc7f distance=256 mm lives=3
+2026-11-30T20:27:39.495042+00:00,burst,FEAT up=45393 level=REST shape=CALM mean=961 trend=5 masd=22 samples=15
+2026-11-30T20:27:39.676093+00:00,burst,FEAT up=45494 level=REST shape=CALM mean=988 trend=15 masd=21 samples=16
+2026-11-30T20:27:39.676310+00:00,range,RANGE 45589 slot=0 uid=0xef10bc7f distance=271 mm lives=3
+2026-11-30T20:27:39.718690+00:00,status,STATUS 45594 state=Unheld pouches=1 peak=1033 mg min=895 mg level=REST level_ms=4790 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:39.719446+00:00,burst,FEAT up=45605 level=REST shape=CALM mean=970 trend=11 masd=45 samples=15
+2026-11-30T20:27:39.808624+00:00,burst,FEAT up=45708 level=REST shape=CALM mean=970 trend=15 masd=29 samples=16
+2026-11-30T20:27:39.898895+00:00,range,RANGE 45801 slot=0 uid=0xef10bc7f distance=303 mm lives=3
+2026-11-30T20:27:39.988595+00:00,burst,FEAT up=45812 level=REST shape=CALM mean=976 trend=2 masd=24 samples=16
+2026-11-30T20:27:39.989032+00:00,status,STATUS 45850 state=Unheld pouches=1 peak=1020 mg min=920 mg level=REST level_ms=5046 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:40.033594+00:00,burst,FEAT up=45913 level=REST shape=CALM mean=964 trend=1 masd=29 samples=14
+2026-11-30T20:27:40.124203+00:00,range,RANGE 46013 slot=0 uid=0xef10bc7f distance=339 mm lives=3
+2026-11-30T20:27:40.124888+00:00,burst,FEAT up=46019 level=REST shape=CALM mean=992 trend=31 masd=22 samples=17
+2026-11-30T20:27:40.213734+00:00,status,STATUS 46117 state=Unheld pouches=1 peak=1042 mg min=907 mg level=REST level_ms=5313 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:40.258844+00:00,burst,FEAT up=46128 level=REST shape=CALM mean=981 trend=0 masd=30 samples=15
+2026-11-30T20:27:40.303609+00:00,range,RANGE 46226 slot=0 uid=0xef10bc7f distance=286 mm lives=3
+2026-11-30T20:27:40.348848+00:00,burst,FEAT up=46236 level=REST shape=CALM mean=986 trend=3 masd=27 samples=15
+2026-11-30T20:27:40.483738+00:00,burst,FEAT up=46338 level=REST shape=CALM mean=996 trend=28 masd=21 samples=16
+2026-11-30T20:27:40.484126+00:00,status,STATUS 46372 state=Unheld pouches=1 peak=1042 mg min=942 mg level=REST level_ms=5568 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:40.574494+00:00,range,RANGE 46439 slot=0 uid=0xef10bc7f distance=260 mm lives=3
+2026-11-30T20:27:40.574927+00:00,burst,FEAT up=46444 level=REST shape=CALM mean=961 trend=46 masd=32 samples=15
+2026-11-30T20:27:40.664868+00:00,burst,FEAT up=46547 level=REST shape=CALM mean=952 trend=9 masd=17 samples=16
+2026-11-30T20:27:40.753825+00:00,range,RANGE 46639 slot=0 uid=0xef10bc7f distance=352 mm lives=3
+2026-11-30T20:27:40.754318+00:00,status,STATUS 46645 state=Unheld pouches=1 peak=1021 mg min=893 mg level=REST level_ms=5841 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:40.798703+00:00,burst,FEAT up=46656 level=REST shape=CALM mean=967 trend=23 masd=37 samples=15
+2026-11-30T20:27:40.889039+00:00,burst,FEAT up=46756 level=REST shape=CALM mean=959 trend=22 masd=28 samples=17
+2026-11-30T20:27:40.933186+00:00,range,RANGE 46851 slot=0 uid=0xef10bc7f distance=348 mm lives=3
+2026-11-30T20:27:40.978375+00:00,burst,FEAT up=46857 level=REST shape=CALM mean=972 trend=13 masd=30 samples=16
+2026-11-30T20:27:40.979034+00:00,status,STATUS 46900 state=Unheld pouches=1 peak=1051 mg min=907 mg level=REST level_ms=6096 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:41.069021+00:00,burst,FEAT up=46958 level=REST shape=CALM mean=975 trend=12 masd=28 samples=14
+2026-11-30T20:27:41.159206+00:00,range,RANGE 47063 slot=0 uid=0xef10bc7f distance=290 mm lives=3
+2026-11-30T20:27:41.203926+00:00,burst,FEAT up=47061 level=REST shape=CALM mean=953 trend=19 masd=23 samples=16
+2026-11-30T20:27:41.339007+00:00,status,STATUS 47166 state=Unheld pouches=1 peak=1004 mg min=909 mg level=REST level_ms=6362 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:41.339697+00:00,burst,FEAT up=47164 level=REST shape=CALM mean=966 trend=1 masd=28 samples=15
+2026-11-30T20:27:41.384081+00:00,range,RANGE 47274 slot=0 uid=0xef10bc7f distance=312 mm lives=3
+2026-11-30T20:27:41.384491+00:00,burst,FEAT up=47265 level=REST shape=CALM mean=940 trend=5 masd=31 samples=14
+2026-11-30T20:27:41.473960+00:00,burst,FEAT up=47365 level=REST shape=CALM mean=952 trend=12 masd=27 samples=16
+2026-11-30T20:27:41.518871+00:00,status,STATUS 47421 state=Unheld pouches=1 peak=1013 mg min=886 mg level=REST level_ms=6617 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:41.609397+00:00,range,RANGE 47487 slot=0 uid=0xef10bc7f distance=327 mm lives=3
+2026-11-30T20:27:41.609947+00:00,burst,FEAT up=47468 level=REST shape=CALM mean=969 trend=14 masd=20 samples=15
+2026-11-30T20:27:41.653579+00:00,burst,FEAT up=47570 level=REST shape=CALM mean=1000 trend=45 masd=40 samples=15
+2026-11-30T20:27:41.789234+00:00,range,RANGE 47688 slot=0 uid=0xef10bc7f distance=320 mm lives=3
+2026-11-30T20:27:41.789764+00:00,burst,FEAT up=47675 level=REST shape=CALM mean=970 trend=11 masd=20 samples=17
+2026-11-30T20:27:41.833561+00:00,status,STATUS 47700 state=Unheld pouches=1 peak=1070 mg min=929 mg level=REST level_ms=6896 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:41.878735+00:00,burst,FEAT up=47776 level=REST shape=MIXED mean=1069 trend=89 masd=28 samples=14
+2026-11-30T20:27:41.969095+00:00,burst,FEAT up=47879 level=REST shape=DRIFT mean=1122 trend=139 masd=28 samples=17
+2026-11-30T20:27:42.013609+00:00,range,RANGE 47907 slot=0 uid=0xef10bc7f distance=265 mm lives=3
+2026-11-30T20:27:42.059068+00:00,status,STATUS 47967 state=Unheld pouches=1 peak=1284 mg min=955 mg level=REST level_ms=7163 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:42.104234+00:00,burst,FEAT up=47984 level=REST shape=CALM mean=1016 trend=14 masd=20 samples=15
+2026-11-30T20:27:42.194254+00:00,burst,FEAT up=48085 level=REST shape=CALM mean=1041 trend=9 masd=17 samples=17
+2026-11-30T20:27:42.194723+00:00,range,RANGE 48120 slot=0 uid=0xef10bc7f distance=239 mm lives=3
+2026-11-30T20:27:42.284015+00:00,burst,FEAT up=48189 level=REST shape=DRIFT mean=928 trend=106 masd=21 samples=16
+2026-11-30T20:27:42.374082+00:00,status,STATUS 48223 state=Unheld pouches=1 peak=1070 mg min=840 mg level=REST level_ms=7419 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:42.418501+00:00,burst,FEAT up=48294 level=REST shape=DRIFT mean=912 trend=111 masd=27 samples=15
+2026-11-30T20:27:42.419162+00:00,range,RANGE 48332 slot=0 uid=0xef10bc7f distance=254 mm lives=3
+2026-11-30T20:27:42.509561+00:00,burst,FEAT up=48396 level=REST shape=CALM mean=913 trend=31 masd=25 samples=15
+2026-11-30T20:27:42.553885+00:00,status,STATUS 48473 state=Unheld pouches=1 peak=1033 mg min=851 mg level=REST level_ms=7669 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:42.598711+00:00,burst,FEAT up=48500 level=REST shape=CALM mean=909 trend=41 masd=29 samples=15
+2026-11-30T20:27:42.688906+00:00,range,RANGE 48545 slot=0 uid=0xef10bc7f distance=201 mm lives=3
+2026-11-30T20:27:42.733778+00:00,burst,FEAT up=48603 level=REST shape=CALM mean=883 trend=16 masd=13 samples=16
+2026-11-30T20:27:42.823986+00:00,burst,FEAT up=48704 level=REST shape=CALM mean=917 trend=4 masd=28 samples=16
+2026-11-30T20:27:42.824483+00:00,status,STATUS 48727 state=Unheld pouches=1 peak=978 mg min=854 mg level=REST level_ms=7923 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:42.868568+00:00,range,RANGE 48757 slot=0 uid=0xef10bc7f distance=219 mm lives=3
+2026-11-30T20:27:42.958964+00:00,burst,FEAT up=48804 level=REST shape=CALM mean=955 trend=21 masd=15 samples=15
+2026-11-30T20:27:43.002979+00:00,burst,FEAT up=48906 level=REST shape=CALM mean=913 trend=2 masd=16 samples=16
+2026-11-30T20:27:43.047942+00:00,range,RANGE 48958 slot=0 uid=0xef10bc7f distance=179 mm lives=3
+2026-11-30T20:27:43.093262+00:00,status,STATUS 48981 state=Unheld pouches=1 peak=1028 mg min=869 mg level=REST level_ms=8177 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:43.094229+00:00,burst,FEAT up=49010 level=REST shape=CALM mean=973 trend=0 masd=24 samples=14
+2026-11-30T20:27:43.228921+00:00,burst,FEAT up=49111 level=REST shape=ROUGH mean=812 trend=120 masd=121 samples=17
+2026-11-30T20:27:43.273825+00:00,range,RANGE 49170 slot=0 uid=0xef10bc7f distance=116 mm lives=3
+2026-11-30T20:27:43.318367+00:00,burst,FEAT up=49211 level=REST shape=DRIFT mean=1010 trend=169 masd=40 samples=16
+2026-11-30T20:27:43.319232+00:00,status,STATUS 49238 state=Unheld pouches=1 peak=1171 mg min=470 mg level=REST level_ms=8434 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:43.409063+00:00,burst,FEAT up=49314 level=REST shape=MIXED mean=942 trend=81 masd=25 samples=15
+2026-11-30T20:27:43.544336+00:00,range,RANGE 49383 slot=0 uid=0xef10bc7f distance=153 mm lives=3
+2026-11-30T20:27:43.544816+00:00,burst,FEAT up=49418 level=REST shape=CALM mean=962 trend=25 masd=26 samples=16
+2026-11-30T20:27:43.634101+00:00,status,STATUS 49505 state=Unheld pouches=1 peak=1064 mg min=489 mg level=REST level_ms=8701 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:43.634697+00:00,burst,FEAT up=49522 level=REST shape=ROUGH mean=954 trend=113 masd=88 samples=16
+2026-11-30T20:27:43.679735+00:00,range,RANGE 49596 slot=0 uid=0xef10bc7f distance=137 mm lives=3
+2026-11-30T20:27:43.723437+00:00,burst,FEAT up=49625 level=REST shape=CALM mean=953 trend=3 masd=21 samples=15
+2026-11-30T20:27:43.858821+00:00,burst,FEAT up=49725 level=REST shape=CALM mean=984 trend=10 masd=24 samples=17
+2026-11-30T20:27:43.859301+00:00,status,STATUS 49761 state=Unheld pouches=1 peak=1037 mg min=901 mg level=REST level_ms=8957 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:43.903237+00:00,range,RANGE 49809 slot=0 uid=0xef10bc7f distance=133 mm lives=3
+2026-11-30T20:27:43.948375+00:00,burst,FEAT up=49825 level=REST shape=CALM mean=985 trend=19 masd=34 samples=14
+2026-11-30T20:27:44.039105+00:00,burst,FEAT up=49926 level=REST shape=CALM mean=935 trend=35 masd=16 samples=16
+2026-11-30T20:27:44.130272+00:00,range,RANGE 50010 slot=0 uid=0xef10bc7f distance=157 mm lives=3
+2026-11-30T20:27:44.130773+00:00,status,STATUS 50015 state=Unheld pouches=1 peak=1072 mg min=874 mg level=REST level_ms=9211 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:44.131085+00:00,burst,FEAT up=50026 level=REST shape=MIXED mean=955 trend=69 masd=30 samples=15
+2026-11-30T20:27:44.219172+00:00,burst,FEAT up=50127 level=REST shape=CALM mean=971 trend=47 masd=22 samples=16
+2026-11-30T20:27:44.309315+00:00,range,RANGE 50223 slot=0 uid=0xef10bc7f distance=128 mm lives=3
+2026-11-30T20:27:44.353762+00:00,burst,FEAT up=50234 level=REST shape=CALM mean=957 trend=13 masd=18 samples=15
+2026-11-30T20:27:44.354390+00:00,status,STATUS 50272 state=Unheld pouches=1 peak=1064 mg min=914 mg level=REST level_ms=9468 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:44.443883+00:00,burst,FEAT up=50334 level=REST shape=CALM mean=974 trend=16 masd=22 samples=16
+2026-11-30T20:27:44.534063+00:00,range,RANGE 50436 slot=0 uid=0xef10bc7f distance=144 mm lives=3
+2026-11-30T20:27:44.579422+00:00,burst,FEAT up=50442 level=REST shape=CALM mean=939 trend=17 masd=23 samples=17
+2026-11-30T20:27:44.669053+00:00,status,STATUS 50522 state=Unheld pouches=1 peak=985 mg min=883 mg level=REST level_ms=9718 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:44.669772+00:00,burst,FEAT up=50544 level=REST shape=CALM mean=926 trend=7 masd=17 samples=15
+2026-11-30T20:27:44.759186+00:00,range,RANGE 50648 slot=0 uid=0xef10bc7f distance=165 mm lives=3
+2026-11-30T20:27:44.759680+00:00,burst,FEAT up=50645 level=REST shape=CALM mean=971 trend=2 masd=38 samples=16
+2026-11-30T20:27:44.849710+00:00,burst,FEAT up=50747 level=REST shape=CALM mean=884 trend=15 masd=22 samples=16
+2026-11-30T20:27:44.893813+00:00,status,STATUS 50777 state=Unheld pouches=1 peak=1018 mg min=839 mg level=REST level_ms=9973 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:45.029028+00:00,range,RANGE 50861 slot=0 uid=0xef10bc7f distance=154 mm lives=3
+2026-11-30T20:27:45.029433+00:00,burst,FEAT up=50848 level=REST shape=MIXED mean=975 trend=16 masd=66 samples=14
+2026-11-30T20:27:45.074166+00:00,burst,FEAT up=50948 level=REST shape=CALM mean=962 trend=57 masd=20 samples=17
+2026-11-30T20:27:45.164205+00:00,status,STATUS 51044 state=Unheld pouches=1 peak=1319 mg min=793 mg level=REST level_ms=10240 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:45.164736+00:00,range,RANGE 51074 slot=0 uid=0xef10bc7f distance=150 mm lives=3
+2026-11-30T20:27:45.165580+00:00,burst,FEAT up=51061 level=REST shape=MIXED mean=997 trend=148 masd=77 samples=14
+2026-11-30T20:27:45.254025+00:00,burst,FEAT up=51161 level=REST shape=DRIFT mean=1008 trend=107 masd=40 samples=17
+2026-11-30T20:27:45.389020+00:00,range,RANGE 51275 slot=0 uid=0xef10bc7f distance=168 mm lives=3
+2026-11-30T20:27:45.433625+00:00,burst,FEAT up=51262 level=REST shape=MIXED mean=890 trend=140 masd=48 samples=16
+2026-11-30T20:27:45.434223+00:00,status,STATUS 51306 state=Unheld pouches=1 peak=1110 mg min=707 mg level=REST level_ms=10502 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:45.478910+00:00,burst,FEAT up=51365 level=REST shape=DRIFT mean=845 trend=131 masd=37 samples=14
+2026-11-30T20:27:45.616050+00:00,burst,FEAT up=51469 level=REST shape=MIXED mean=1097 trend=49 masd=72 samples=17
+2026-11-30T20:27:45.616532+00:00,range,RANGE 51496 slot=0 uid=0xef10bc7f distance=105 mm lives=3
+2026-11-30T20:27:45.705690+00:00,status,STATUS 51556 state=Unheld pouches=1 peak=1382 mg min=700 mg level=REST level_ms=10752 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:45.706191+00:00,burst,FEAT up=51572 level=REST shape=MIXED mean=893 trend=206 masd=60 samples=14
+2026-11-30T20:27:45.748582+00:00,accel,ACCEL level REST -> HELD up=51598 after=10794
+2026-11-30T20:27:45.749164+00:00,other,Pickup by slot 0 (175 mm)
+2026-11-30T20:27:45.749328+00:00,state,State: Unheld -> Ready (up=51635)
+2026-11-30T20:27:45.793656+00:00,burst,FEAT up=51674 level=HELD shape=MIXED mean=849 trend=167 masd=51 samples=15
+2026-11-30T20:27:45.794372+00:00,range,RANGE 51701 slot=0 uid=0xef10bc7f distance=141 mm lives=3
+2026-11-30T20:27:45.883887+00:00,burst,FEAT up=51778 level=HELD shape=CALM mean=676 trend=38 masd=59 samples=16
+2026-11-30T20:27:45.928886+00:00,status,STATUS 51814 state=Ready pouches=1 peak=1015 mg min=419 mg level=HELD level_ms=216 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:46.018974+00:00,burst,FEAT up=51879 level=HELD shape=ROUGH mean=777 trend=92 masd=123 samples=14
+2026-11-30T20:27:46.019430+00:00,range,RANGE 51906 slot=0 uid=0xef10bc7f distance=189 mm lives=3
+2026-11-30T20:27:46.108938+00:00,burst,FEAT up=51983 level=HELD shape=ROUGH mean=1300 trend=96 masd=131 samples=16
+2026-11-30T20:27:46.153469+00:00,status,STATUS 52065 state=Ready pouches=1 peak=1795 mg min=530 mg level=HELD level_ms=467 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:46.199024+00:00,burst,FEAT up=52088 level=HELD shape=MIXED mean=1384 trend=85 masd=39 samples=15
+2026-11-30T20:27:46.199410+00:00,range,RANGE 52111 slot=0 uid=0xef10bc7f distance=246 mm lives=3
+2026-11-30T20:27:46.243354+00:00,accel,ACCEL level HELD -> SPINNING up=52152 after=554
+2026-11-30T20:27:46.289737+00:00,burst,FEAT up=52191 level=SPINNING shape=SMOOTH mean=1930 trend=370 masd=59 samples=15
+2026-11-30T20:27:46.333193+00:00,impact,ACCEL hit up=52219 mg=2541 level=SPINNING
+2026-11-30T20:27:46.424221+00:00,burst,FEAT up=52294 level=SPINNING shape=ROUGH mean=2895 trend=707 masd=87 samples=16
+2026-11-30T20:27:46.424769+00:00,range,RANGE 52314 slot=0 uid=0xef10bc7f distance=373 mm lives=3
+2026-11-30T20:27:46.424908+00:00,status,STATUS 52320 state=Ready pouches=1 peak=4047 mg min=1438 mg level=SPINNING level_ms=168 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:46.513966+00:00,burst,FEAT up=52397 level=SPINNING shape=ROUGH mean=4100 trend=491 masd=218 samples=14
+2026-11-30T20:27:46.603955+00:00,burst,FEAT up=52497 level=SPINNING shape=SMOOTH mean=543 trend=606 masd=200 samples=16
+2026-11-30T20:27:46.604436+00:00,range,RANGE 52521 slot=0 uid=0xef10bc7f distance=793 mm lives=3
+2026-11-30T20:27:46.693233+00:00,status,STATUS 52573 state=Ready pouches=1 peak=4572 mg min=165 mg level=SPINNING level_ms=421 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:46.694230+00:00,burst,FEAT up=52601 level=SPINNING shape=SMOOTH mean=189 trend=28 masd=30 samples=14
+2026-11-30T20:27:46.829605+00:00,burst,FEAT up=52704 level=SPINNING shape=SMOOTH mean=159 trend=37 masd=45 samples=16
+2026-11-30T20:27:46.830080+00:00,range,RANGE 52727 slot=0 uid=0xef10bc7f distance=1363 mm lives=3
+2026-11-30T20:27:46.918943+00:00,burst,FEAT up=52805 level=SPINNING shape=SMOOTH mean=160 trend=2 masd=19 samples=15
+2026-11-30T20:27:46.919395+00:00,status,STATUS 52823 state=Ready pouches=1 peak=218 mg min=95 mg level=SPINNING level_ms=671 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:47.009101+00:00,burst,FEAT up=52906 level=SPINNING shape=SMOOTH mean=162 trend=26 masd=30 samples=14
+2026-11-30T20:27:47.009499+00:00,range,RANGE 52933 slot=0 uid=0xef10bc7f distance=1513 mm lives=3
+2026-11-30T20:27:47.098868+00:00,burst,FEAT up=53011 level=SPINNING shape=SMOOTH mean=158 trend=0 masd=25 samples=16
+2026-11-30T20:27:47.189590+00:00,status,STATUS 53075 state=Ready pouches=1 peak=210 mg min=89 mg level=SPINNING level_ms=923 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:47.235311+00:00,burst,FEAT up=53115 level=SPINNING shape=SMOOTH mean=150 trend=3 masd=28 samples=15
+2026-11-30T20:27:47.236745+00:00,range,RANGE 53139 slot=0 uid=0xef10bc7f distance=1362 mm lives=3
+2026-11-30T20:27:47.324110+00:00,burst,FEAT up=53217 level=SPINNING shape=SMOOTH mean=119 trend=18 masd=34 samples=16
+2026-11-30T20:27:47.414095+00:00,burst,FEAT up=53320 level=SPINNING shape=SMOOTH mean=117 trend=20 masd=27 samples=16
+2026-11-30T20:27:47.504272+00:00,status,STATUS 53334 state=Ready pouches=1 peak=197 mg min=47 mg level=SPINNING level_ms=1182 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:47.504867+00:00,range,RANGE 53354 slot=0 uid=0xef10bc7f distance=666 mm lives=3
+2026-11-30T20:27:47.505037+00:00,impact,ACCEL hit up=53413 mg=6950 level=SPINNING
+2026-11-30T20:27:47.548367+00:00,burst,FEAT up=53420 level=SPINNING shape=ROUGH mean=1941 trend=3603 masd=1407 samples=14
+2026-11-30T20:27:47.639405+00:00,burst,FEAT up=53525 level=SPINNING shape=ROUGH mean=2868 trend=2933 masd=871 samples=16
+2026-11-30T20:27:47.639936+00:00,range,RANGE 53555 slot=0 uid=0xef10bc7f distance=337 mm lives=3
+2026-11-30T20:27:47.683569+00:00,status,STATUS 53588 state=Ready pouches=1 peak=18249 mg min=106 mg level=SPINNING level_ms=1436 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:47.729896+00:00,burst,FEAT up=53629 level=SPINNING shape=ROUGH mean=1766 trend=391 masd=85 samples=14
+2026-11-30T20:27:47.819287+00:00,burst,FEAT up=53729 level=SPINNING shape=ROUGH mean=2254 trend=407 masd=88 samples=16
+2026-11-30T20:27:47.864363+00:00,range,RANGE 53762 slot=0 uid=0xef10bc7f distance=286 mm lives=3
+2026-11-30T20:27:47.954072+00:00,burst,FEAT up=53834 level=SPINNING shape=ROUGH mean=1874 trend=409 masd=91 samples=16
+2026-11-30T20:27:47.954539+00:00,status,STATUS 53848 state=Ready pouches=1 peak=2619 mg min=1526 mg level=SPINNING level_ms=1696 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:48.133589+00:00,burst,FEAT up=53938 level=SPINNING shape=MIXED mean=1535 trend=313 masd=75 samples=14
+2026-11-30T20:27:48.134423+00:00,range,RANGE 53968 slot=0 uid=0xef10bc7f distance=252 mm lives=3
+2026-11-30T20:27:48.135655+00:00,burst,FEAT up=54039 level=SPINNING shape=SMOOTH mean=1919 trend=502 masd=57 samples=15
+2026-11-30T20:27:48.135775+00:00,impact,ACCEL hit up=54059 mg=2577 level=SPINNING
+2026-11-30T20:27:48.223488+00:00,status,STATUS 54104 state=Ready pouches=1 peak=3442 mg min=1316 mg level=SPINNING level_ms=1952 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:48.224308+00:00,burst,FEAT up=54139 level=SPINNING shape=ROUGH mean=3326 trend=1246 masd=165 samples=14
+2026-11-30T20:27:48.268363+00:00,range,RANGE 54169 slot=0 uid=0xef10bc7f distance=268 mm lives=3
+2026-11-30T20:27:48.404949+00:00,burst,FEAT up=54241 level=SPINNING shape=ROUGH mean=2766 trend=2342 masd=334 samples=15
+2026-11-30T20:27:48.448746+00:00,burst,FEAT up=54341 level=SPINNING shape=SMOOTH mean=229 trend=38 masd=21 samples=16
+2026-11-30T20:27:48.449301+00:00,status,STATUS 54355 state=Ready pouches=1 peak=4286 mg min=132 mg level=SPINNING level_ms=2203 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:48.450787+00:00,range,RANGE 54376 slot=0 uid=0xef10bc7f distance=836 mm lives=3
+2026-11-30T20:27:48.539106+00:00,burst,FEAT up=54442 level=SPINNING shape=SMOOTH mean=230 trend=3 masd=24 samples=13
+2026-11-30T20:27:48.765520+00:00,burst,FEAT up=54544 level=SPINNING shape=SMOOTH mean=256 trend=0 masd=12 samples=16
+2026-11-30T20:27:48.766101+00:00,range,RANGE 54580 slot=0 uid=0xef10bc7f distance=1383 mm lives=3
+2026-11-30T20:27:48.766230+00:00,status,STATUS 54613 state=Ready pouches=1 peak=288 mg min=189 mg level=SPINNING level_ms=2461 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:48.766433+00:00,burst,FEAT up=54648 level=SPINNING shape=SMOOTH mean=250 trend=2 masd=16 samples=14
+2026-11-30T20:27:48.854078+00:00,burst,FEAT up=54750 level=SPINNING shape=SMOOTH mean=254 trend=20 masd=23 samples=16
+2026-11-30T20:27:48.900390+00:00,range,RANGE 54786 slot=0 uid=0xef10bc7f distance=1164 mm lives=3
+2026-11-30T20:27:48.943400+00:00,burst,FEAT up=54852 level=SPINNING shape=SMOOTH mean=272 trend=2 masd=19 samples=15
+2026-11-30T20:27:48.989341+00:00,status,STATUS 54863 state=Ready pouches=1 peak=297 mg min=226 mg level=SPINNING level_ms=2711 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:49.079129+00:00,burst,FEAT up=54954 level=SPINNING shape=SMOOTH mean=270 trend=5 masd=22 samples=14
+2026-11-30T20:27:49.079505+00:00,range,RANGE 54992 slot=0 uid=0xef10bc7f distance=1133 mm lives=3
+2026-11-30T20:27:49.169048+00:00,burst,FEAT up=55058 level=SPINNING shape=SMOOTH mean=255 trend=31 masd=19 samples=16
+2026-11-30T20:27:49.214073+00:00,status,STATUS 55115 state=Ready pouches=1 peak=290 mg min=188 mg level=SPINNING level_ms=2963 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:49.304742+00:00,burst,FEAT up=55162 level=SPINNING shape=SMOOTH mean=242 trend=58 masd=23 samples=15
+2026-11-30T20:27:49.305129+00:00,range,RANGE 55198 slot=0 uid=0xef10bc7f distance=573 mm lives=3
+2026-11-30T20:27:49.305202+00:00,impact,ACCEL hit up=55197 mg=14936 level=SPINNING
+2026-11-30T20:27:49.394079+00:00,burst,FEAT up=55265 level=SPINNING shape=ROUGH mean=4190 trend=4152 masd=2181 samples=15
+2026-11-30T20:27:49.484247+00:00,status,STATUS 55371 state=Ready pouches=1 peak=14936 mg min=247 mg level=SPINNING level_ms=3219 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:49.529161+00:00,burst,FEAT up=55370 level=SPINNING shape=ROUGH mean=2050 trend=867 masd=191 samples=16
+2026-11-30T20:27:49.529524+00:00,range,RANGE 55408 slot=0 uid=0xef10bc7f distance=352 mm lives=3
+2026-11-30T20:27:49.574021+00:00,burst,FEAT up=55474 level=SPINNING shape=ROUGH mean=3237 trend=329 masd=269 samples=14
+2026-11-30T20:27:49.664057+00:00,burst,FEAT up=55577 level=SPINNING shape=ROUGH mean=2821 trend=1199 masd=263 samples=16
+2026-11-30T20:27:49.708688+00:00,range,RANGE 55613 slot=0 uid=0xef10bc7f distance=234 mm lives=3
+2026-11-30T20:27:49.709205+00:00,status,STATUS 55628 state=Ready pouches=1 peak=4247 mg min=1427 mg level=SPINNING level_ms=3476 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:49.798787+00:00,burst,FEAT up=55682 level=SPINNING shape=SMOOTH mean=1911 trend=141 masd=91 samples=14
+2026-11-30T20:27:49.888987+00:00,burst,FEAT up=55783 level=SPINNING shape=SMOOTH mean=1989 trend=126 masd=32 samples=16
+2026-11-30T20:27:49.979124+00:00,range,RANGE 55820 slot=0 uid=0xef10bc7f distance=189 mm lives=3
+2026-11-30T20:27:49.979680+00:00,impact,ACCEL hit up=55816 mg=2565 level=SPINNING
+2026-11-30T20:27:49.979805+00:00,status,STATUS 55885 state=Ready pouches=1 peak=3636 mg min=1763 mg level=SPINNING level_ms=3733 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:50.024043+00:00,burst,FEAT up=55883 level=SPINNING shape=ROUGH mean=2967 trend=932 masd=134 samples=16
+2026-11-30T20:27:50.114218+00:00,burst,FEAT up=55986 level=SPINNING shape=ROUGH mean=3401 trend=2044 masd=311 samples=14
+2026-11-30T20:27:50.114692+00:00,range,RANGE 56022 slot=0 uid=0xef10bc7f distance=595 mm lives=3
+2026-11-30T20:27:50.294143+00:00,burst,FEAT up=56088 level=SPINNING shape=SMOOTH mean=1542 trend=35 masd=29 samples=15
+2026-11-30T20:27:50.294604+00:00,status,STATUS 56136 state=Ready pouches=1 peak=4609 mg min=1300 mg level=SPINNING level_ms=3984 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:50.295927+00:00,burst,FEAT up=56190 level=SPINNING shape=SMOOTH mean=1552 trend=12 masd=23 samples=14
+2026-11-30T20:27:50.338412+00:00,range,RANGE 56229 slot=0 uid=0xef10bc7f distance=1141 mm lives=3
+2026-11-30T20:27:50.384468+00:00,burst,FEAT up=56295 level=SPINNING shape=SMOOTH mean=1567 trend=22 masd=15 samples=16
+2026-11-30T20:27:50.474307+00:00,status,STATUS 56389 state=Ready pouches=1 peak=1599 mg min=1497 mg level=SPINNING level_ms=4237 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:50.518703+00:00,burst,FEAT up=56401 level=SPINNING shape=SMOOTH mean=1550 trend=15 masd=34 samples=15
+2026-11-30T20:27:50.519340+00:00,range,RANGE 56435 slot=0 uid=0xef10bc7f distance=1525 mm lives=3
+2026-11-30T20:27:50.609110+00:00,burst,FEAT up=56502 level=SPINNING shape=SMOOTH mean=1549 trend=22 masd=20 samples=15
+2026-11-30T20:27:50.699094+00:00,burst,FEAT up=56603 level=SPINNING shape=SMOOTH mean=1556 trend=36 masd=19 samples=16
+2026-11-30T20:27:50.743640+00:00,range,RANGE 56640 slot=0 uid=0xef10bc7f distance=1443 mm lives=3
+2026-11-30T20:27:50.744337+00:00,status,STATUS 56645 state=Ready pouches=1 peak=1612 mg min=1507 mg level=SPINNING level_ms=4493 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:50.788432+00:00,burst,FEAT up=56705 level=SPINNING shape=SMOOTH mean=1564 trend=37 masd=17 samples=13
+2026-11-30T20:27:50.969357+00:00,burst,FEAT up=56810 level=SPINNING shape=SMOOTH mean=1554 trend=31 masd=28 samples=16
+2026-11-30T20:27:50.969781+00:00,range,RANGE 56846 slot=0 uid=0xef10bc7f distance=892 mm lives=3
+2026-11-30T20:27:51.014028+00:00,status,STATUS 56897 state=Ready pouches=1 peak=1619 mg min=1487 mg level=SPINNING level_ms=4745 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:51.014525+00:00,burst,FEAT up=56915 level=SPINNING shape=SMOOTH mean=1543 trend=57 masd=24 samples=14
+2026-11-30T20:27:51.058798+00:00,impact,ACCEL hit up=56950 mg=4504 level=SPINNING
+2026-11-30T20:27:51.103824+00:00,burst,FEAT up=57018 level=SPINNING shape=ROUGH mean=6191 trend=1798 masd=3644 samples=16
+2026-11-30T20:27:51.194105+00:00,range,RANGE 57047 slot=0 uid=0xef10bc7f distance=451 mm lives=3
+2026-11-30T20:27:51.238438+00:00,burst,FEAT up=57119 level=SPINNING shape=ROUGH mean=967 trend=26 masd=140 samples=15
+2026-11-30T20:27:51.239312+00:00,status,STATUS 57152 state=Ready pouches=1 peak=21817 mg min=397 mg level=SPINNING level_ms=5000 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:51.283911+00:00,other,Ready: the ball was not Held for 5000 ms (put down or dropped) -> Unheld
+2026-11-30T20:27:51.284239+00:00,state,State: Ready -> Unheld (up=57180)
+2026-11-30T20:27:51.328921+00:00,burst,FEAT up=57225 level=SPINNING shape=SMOOTH mean=2457 trend=493 masd=138 samples=13
+2026-11-30T20:27:51.373471+00:00,range,RANGE 57263 slot=0 uid=0xef10bc7f distance=358 mm lives=3
+2026-11-30T20:27:51.418895+00:00,burst,FEAT up=57328 level=SPINNING shape=SMOOTH mean=1985 trend=796 masd=86 samples=15
+2026-11-30T20:27:51.509333+00:00,status,STATUS 57403 state=Unheld pouches=1 peak=2786 mg min=1105 mg level=SPINNING level_ms=5251 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:51.553674+00:00,burst,FEAT up=57432 level=SPINNING shape=MIXED mean=1280 trend=408 masd=49 samples=15
+2026-11-30T20:27:51.554478+00:00,range,RANGE 57477 slot=0 uid=0xef10bc7f distance=237 mm lives=3
+2026-11-30T20:27:51.644118+00:00,burst,FEAT up=57534 level=SPINNING shape=DRIFT mean=1073 trend=172 masd=36 samples=15
+2026-11-30T20:27:51.778992+00:00,burst,FEAT up=57635 level=SPINNING shape=CALM mean=906 trend=4 masd=13 samples=16
+2026-11-30T20:27:51.779481+00:00,status,STATUS 57661 state=Unheld pouches=1 peak=1227 mg min=866 mg level=SPINNING level_ms=5509 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:51.780775+00:00,range,RANGE 57691 slot=0 uid=0xef10bc7f distance=286 mm lives=3
+2026-11-30T20:27:51.869093+00:00,burst,FEAT up=57738 level=SPINNING shape=CALM mean=884 trend=56 masd=20 samples=14
+2026-11-30T20:27:51.959112+00:00,burst,FEAT up=57842 level=SPINNING shape=CALM mean=1030 trend=34 masd=15 samples=16
+2026-11-30T20:27:52.003901+00:00,range,RANGE 57893 slot=0 uid=0xef10bc7f distance=286 mm lives=3
+2026-11-30T20:27:52.004371+00:00,status,STATUS 57917 state=Unheld pouches=1 peak=1066 mg min=820 mg level=SPINNING level_ms=5765 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:52.093782+00:00,burst,FEAT up=57945 level=SPINNING shape=DRIFT mean=953 trend=130 masd=23 samples=15
+2026-11-30T20:27:52.138779+00:00,burst,FEAT up=58048 level=SPINNING shape=MIXED mean=1028 trend=73 masd=20 samples=17
+2026-11-30T20:27:52.228861+00:00,range,RANGE 58106 slot=0 uid=0xef10bc7f distance=267 mm lives=3
+2026-11-30T20:27:52.273894+00:00,burst,FEAT up=58153 level=SPINNING shape=DRIFT mean=956 trend=136 masd=19 samples=16
+2026-11-30T20:27:52.274343+00:00,status,STATUS 58173 state=Unheld pouches=1 peak=1081 mg min=843 mg level=SPINNING level_ms=6021 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:52.363969+00:00,burst,FEAT up=58254 level=SPINNING shape=MIXED mean=917 trend=65 masd=24 samples=14
+2026-11-30T20:27:52.408443+00:00,range,RANGE 58319 slot=0 uid=0xef10bc7f distance=196 mm lives=3
+2026-11-30T20:27:52.453434+00:00,burst,FEAT up=58354 level=SPINNING shape=CALM mean=947 trend=27 masd=12 samples=16
+2026-11-30T20:27:52.543796+00:00,status,STATUS 58423 state=Unheld pouches=1 peak=996 mg min=841 mg level=SPINNING level_ms=6271 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:52.588566+00:00,burst,FEAT up=58458 level=SPINNING shape=CALM mean=927 trend=57 masd=30 samples=14
+2026-11-30T20:27:52.679375+00:00,range,RANGE 58534 slot=0 uid=0xef10bc7f distance=280 mm lives=3
+2026-11-30T20:27:52.679884+00:00,burst,FEAT up=58562 level=SPINNING shape=CALM mean=991 trend=17 masd=17 samples=15
+2026-11-30T20:27:52.814077+00:00,burst,FEAT up=58665 level=SPINNING shape=CALM mean=1044 trend=21 masd=16 samples=17
+2026-11-30T20:27:52.814549+00:00,status,STATUS 58681 state=Unheld pouches=1 peak=1081 mg min=952 mg level=SPINNING level_ms=6529 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:52.859012+00:00,range,RANGE 58747 slot=0 uid=0xef10bc7f distance=224 mm lives=3
+2026-11-30T20:27:52.859440+00:00,burst,FEAT up=58769 level=SPINNING shape=CALM mean=938 trend=54 masd=33 samples=14
+2026-11-30T20:27:52.993595+00:00,burst,FEAT up=58874 level=SPINNING shape=CALM mean=889 trend=22 masd=19 samples=17
+2026-11-30T20:27:53.038900+00:00,status,STATUS 58931 state=Unheld pouches=1 peak=1032 mg min=854 mg level=SPINNING level_ms=6779 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:53.039439+00:00,range,RANGE 58960 slot=0 uid=0xef10bc7f distance=515 mm lives=3
+2026-11-30T20:27:53.083218+00:00,accel,ACCEL level SPINNING -> REST up=58976 after=6824
+2026-11-30T20:27:53.084082+00:00,burst,FEAT up=58976 level=REST shape=CALM mean=917 trend=56 masd=18 samples=14
+2026-11-30T20:27:53.218658+00:00,burst,FEAT up=59077 level=REST shape=CALM mean=959 trend=12 masd=18 samples=16
+2026-11-30T20:27:53.263621+00:00,range,RANGE 59166 slot=0 uid=0xef10bc7f distance=541 mm lives=3
+2026-11-30T20:27:53.308429+00:00,burst,FEAT up=59182 level=REST shape=CALM mean=915 trend=13 masd=26 samples=16
+2026-11-30T20:27:53.353905+00:00,status,STATUS 59196 state=Unheld pouches=1 peak=995 mg min=878 mg level=REST level_ms=220 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:53.399655+00:00,burst,FEAT up=59282 level=REST shape=CALM mean=888 trend=7 masd=26 samples=15
+2026-11-30T20:27:53.534619+00:00,range,RANGE 59378 none answered
+2026-11-30T20:27:53.535153+00:00,burst,FEAT up=59382 level=REST shape=CALM mean=925 trend=17 masd=27 samples=17
+2026-11-30T20:27:53.578974+00:00,status,STATUS 59460 state=Unheld pouches=1 peak=1033 mg min=844 mg level=REST level_ms=484 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:53.579613+00:00,burst,FEAT up=59482 level=REST shape=CALM mean=962 trend=15 masd=27 samples=15
+2026-11-30T20:27:53.668915+00:00,range,RANGE 59588 slot=0 uid=0xef10bc7f distance=667 mm lives=3
+2026-11-30T20:27:53.713705+00:00,burst,FEAT up=59584 level=REST shape=CALM mean=946 trend=34 masd=29 samples=16
+2026-11-30T20:27:53.805095+00:00,burst,FEAT up=59684 level=REST shape=CALM mean=958 trend=3 masd=21 samples=16
+2026-11-30T20:27:53.805663+00:00,status,STATUS 59716 state=Unheld pouches=1 peak=1024 mg min=900 mg level=REST level_ms=740 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:53.894078+00:00,range,RANGE 59800 slot=0 uid=0xef10bc7f distance=476 mm lives=3
+2026-11-30T20:27:53.894681+00:00,burst,FEAT up=59787 level=REST shape=CALM mean=936 trend=8 masd=26 samples=14
+2026-11-30T20:27:53.984853+00:00,burst,FEAT up=59887 level=REST shape=CALM mean=940 trend=13 masd=27 samples=16
+2026-11-30T20:27:54.119246+00:00,status,STATUS 59983 state=Unheld pouches=1 peak=987 mg min=865 mg level=REST level_ms=1007 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:54.119764+00:00,range,RANGE 60012 slot=0 uid=0xef10bc7f distance=513 mm lives=3
+2026-11-30T20:27:54.119887+00:00,burst,FEAT up=59994 level=REST shape=CALM mean=940 trend=30 masd=25 samples=15
+2026-11-30T20:27:54.208375+00:00,burst,FEAT up=60096 level=REST shape=CALM mean=953 trend=4 masd=19 samples=15
+2026-11-30T20:27:54.298949+00:00,range,RANGE 60214 slot=0 uid=0xef10bc7f distance=426 mm lives=3
+2026-11-30T20:27:54.300290+00:00,burst,FEAT up=60198 level=REST shape=CALM mean=945 trend=7 masd=25 samples=17
+2026-11-30T20:27:54.343924+00:00,status,STATUS 60244 state=Unheld pouches=1 peak=987 mg min=900 mg level=REST level_ms=1268 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:54.434056+00:00,burst,FEAT up=60300 level=REST shape=CALM mean=932 trend=8 masd=19 samples=14
+2026-11-30T20:27:54.524804+00:00,burst,FEAT up=60404 level=REST shape=CALM mean=943 trend=8 masd=21 samples=17
+2026-11-30T20:27:54.525229+00:00,range,RANGE 60433 slot=0 uid=0xef10bc7f distance=349 mm lives=3
+2026-11-30T20:27:54.613984+00:00,burst,FEAT up=60507 level=REST shape=CALM mean=947 trend=9 masd=12 samples=16
+2026-11-30T20:27:54.614431+00:00,status,STATUS 60517 state=Unheld pouches=1 peak=976 mg min=902 mg level=REST level_ms=1541 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:54.705387+00:00,burst,FEAT up=60610 level=REST shape=CALM mean=947 trend=3 masd=17 samples=15
+2026-11-30T20:27:54.794079+00:00,range,RANGE 60645 slot=0 uid=0xef10bc7f distance=321 mm lives=3
+2026-11-30T20:27:54.838485+00:00,burst,FEAT up=60713 level=REST shape=CALM mean=943 trend=0 masd=20 samples=16
+2026-11-30T20:27:54.883889+00:00,status,STATUS 60767 state=Unheld pouches=1 peak=976 mg min=891 mg level=REST level_ms=1791 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:54.929063+00:00,burst,FEAT up=60813 level=REST shape=CALM mean=945 trend=8 masd=22 samples=15
+2026-11-30T20:27:55.018945+00:00,range,RANGE 60857 slot=0 uid=0xef10bc7f distance=302 mm lives=3
+2026-11-30T20:27:55.064890+00:00,burst,FEAT up=60916 level=REST shape=CALM mean=929 trend=1 masd=28 samples=15
+2026-11-30T20:27:55.153945+00:00,burst,FEAT up=61021 level=REST shape=CALM mean=940 trend=7 masd=26 samples=17
+2026-11-30T20:27:55.154555+00:00,status,STATUS 61040 state=Unheld pouches=1 peak=978 mg min=874 mg level=REST level_ms=2064 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:55.156224+00:00,range,RANGE 61069 slot=0 uid=0xef10bc7f distance=310 mm lives=3
+2026-11-30T20:27:55.244055+00:00,burst,FEAT up=61122 level=REST shape=CALM mean=944 trend=11 masd=12 samples=14
+2026-11-30T20:27:55.379380+00:00,burst,FEAT up=61224 level=REST shape=CALM mean=968 trend=23 masd=21 samples=16
+2026-11-30T20:27:55.379937+00:00,range,RANGE 61270 slot=0 uid=0xef10bc7f distance=199 mm lives=3
+2026-11-30T20:27:55.380066+00:00,status,STATUS 61294 state=Unheld pouches=1 peak=996 mg min=889 mg level=REST level_ms=2318 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:55.424070+00:00,burst,FEAT up=61327 level=REST shape=CALM mean=941 trend=10 masd=27 samples=14
+2026-11-30T20:27:55.514278+00:00,burst,FEAT up=61428 level=REST shape=CALM mean=919 trend=22 masd=28 samples=17
+2026-11-30T20:27:55.558903+00:00,range,RANGE 61482 slot=0 uid=0xef10bc7f distance=181 mm lives=3
+2026-11-30T20:27:55.649016+00:00,burst,FEAT up=61532 level=REST shape=CALM mean=933 trend=1 masd=19 samples=16
+2026-11-30T20:27:55.649509+00:00,status,STATUS 61549 state=Unheld pouches=1 peak=965 mg min=860 mg level=REST level_ms=2573 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:55.740003+00:00,burst,FEAT up=61636 level=REST shape=CALM mean=923 trend=22 masd=26 samples=15
+2026-11-30T20:27:55.783788+00:00,range,RANGE 61695 slot=0 uid=0xef10bc7f distance=224 mm lives=3
+2026-11-30T20:27:55.828620+00:00,burst,FEAT up=61736 level=REST shape=CALM mean=953 trend=32 masd=18 samples=16
+2026-11-30T20:27:55.919186+00:00,status,STATUS 61816 state=Unheld pouches=1 peak=1000 mg min=848 mg level=REST level_ms=2840 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:55.964156+00:00,burst,FEAT up=61838 level=REST shape=CALM mean=947 trend=15 masd=21 samples=14
+2026-11-30T20:27:56.009006+00:00,range,RANGE 61907 slot=0 uid=0xef10bc7f distance=273 mm lives=3
+2026-11-30T20:27:56.054328+00:00,burst,FEAT up=61941 level=REST shape=CALM mean=947 trend=22 masd=17 samples=15
+2026-11-30T20:27:56.144604+00:00,burst,FEAT up=62041 level=REST shape=CALM mean=941 trend=33 masd=25 samples=17
+2026-11-30T20:27:56.234276+00:00,status,STATUS 62072 state=Unheld pouches=1 peak=996 mg min=894 mg level=REST level_ms=3096 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:56.234797+00:00,range,RANGE 62119 slot=0 uid=0xef10bc7f distance=208 mm lives=3
+2026-11-30T20:27:56.278967+00:00,burst,FEAT up=62141 level=REST shape=CALM mean=939 trend=12 masd=23 samples=14
+2026-11-30T20:27:56.369227+00:00,burst,FEAT up=62246 level=REST shape=CALM mean=930 trend=8 masd=30 samples=16
+2026-11-30T20:27:56.413656+00:00,range,RANGE 62320 slot=0 uid=0xef10bc7f distance=215 mm lives=3
+2026-11-30T20:27:56.414292+00:00,status,STATUS 62325 state=Unheld pouches=1 peak=994 mg min=876 mg level=REST level_ms=3349 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:56.458954+00:00,burst,FEAT up=62347 level=REST shape=CALM mean=950 trend=8 masd=18 samples=13
+2026-11-30T20:27:56.549270+00:00,burst,FEAT up=62447 level=REST shape=CALM mean=945 trend=5 masd=22 samples=17
+2026-11-30T20:27:56.639331+00:00,range,RANGE 62532 slot=0 uid=0xef10bc7f distance=207 mm lives=3
+2026-11-30T20:27:56.639883+00:00,burst,FEAT up=62549 level=REST shape=CALM mean=933 trend=22 masd=25 samples=16
+2026-11-30T20:27:56.684175+00:00,status,STATUS 62581 state=Unheld pouches=1 peak=971 mg min=883 mg level=REST level_ms=3605 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:56.819309+00:00,burst,FEAT up=62651 level=REST shape=CALM mean=947 trend=4 masd=29 samples=15
+2026-11-30T20:27:56.819726+00:00,range,RANGE 62745 slot=0 uid=0xef10bc7f distance=214 mm lives=3
+2026-11-30T20:27:56.863171+00:00,burst,FEAT up=62755 level=REST shape=CALM mean=927 trend=20 masd=25 samples=16
+2026-11-30T20:27:56.953639+00:00,status,STATUS 62848 state=Unheld pouches=1 peak=1027 mg min=876 mg level=REST level_ms=3872 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:56.954602+00:00,burst,FEAT up=62859 level=REST shape=CALM mean=936 trend=4 masd=28 samples=15
+2026-11-30T20:27:57.043480+00:00,range,RANGE 62957 slot=0 uid=0xef10bc7f distance=161 mm lives=3
+2026-11-30T20:27:57.134143+00:00,burst,FEAT up=62962 level=REST shape=CALM mean=932 trend=4 masd=22 samples=16
+2026-11-30T20:27:57.178579+00:00,burst,FEAT up=63062 level=REST shape=CALM mean=948 trend=1 masd=20 samples=17
+2026-11-30T20:27:57.223658+00:00,status,STATUS 63103 state=Unheld pouches=1 peak=985 mg min=884 mg level=REST level_ms=4127 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:57.268888+00:00,range,RANGE 63169 slot=0 uid=0xef10bc7f distance=134 mm lives=3
+2026-11-30T20:27:57.269493+00:00,burst,FEAT up=63162 level=REST shape=CALM mean=933 trend=1 masd=24 samples=15
+2026-11-30T20:27:57.359176+00:00,burst,FEAT up=63265 level=REST shape=CALM mean=942 trend=8 masd=28 samples=15
+2026-11-30T20:27:57.494245+00:00,range,RANGE 63370 slot=0 uid=0xef10bc7f distance=166 mm lives=3
+2026-11-30T20:27:57.494691+00:00,burst,FEAT up=63365 level=REST shape=CALM mean=924 trend=39 masd=22 samples=17
+2026-11-30T20:27:57.495626+00:00,status,STATUS 63382 state=Unheld pouches=1 peak=980 mg min=866 mg level=REST level_ms=4406 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:57.584221+00:00,burst,FEAT up=63465 level=REST shape=CALM mean=928 trend=27 masd=29 samples=14
+2026-11-30T20:27:57.719913+00:00,range,RANGE 63583 slot=0 uid=0xef10bc7f distance=181 mm lives=3
+2026-11-30T20:27:57.720602+00:00,burst,FEAT up=63566 level=REST shape=CALM mean=947 trend=13 masd=17 samples=16
+2026-11-30T20:27:57.720742+00:00,status,STATUS 63632 state=Unheld pouches=1 peak=1010 mg min=856 mg level=REST level_ms=4656 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:57.764063+00:00,burst,FEAT up=63667 level=REST shape=CALM mean=920 trend=2 masd=25 samples=14
+2026-11-30T20:27:57.854492+00:00,burst,FEAT up=63768 level=REST shape=CALM mean=941 trend=5 masd=24 samples=16
+2026-11-30T20:27:57.944096+00:00,range,RANGE 63803 slot=0 uid=0xef10bc7f distance=207 mm lives=3
+2026-11-30T20:27:58.033621+00:00,burst,FEAT up=63871 level=REST shape=CALM mean=929 trend=1 masd=24 samples=16
+2026-11-30T20:27:58.034145+00:00,status,STATUS 63887 state=Unheld pouches=1 peak=1004 mg min=889 mg level=REST level_ms=4911 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:58.078342+00:00,burst,FEAT up=63974 level=REST shape=CALM mean=926 trend=49 masd=34 samples=15
+2026-11-30T20:27:58.123040+00:00,range,RANGE 64014 slot=0 uid=0xef10bc7f distance=180 mm lives=3
+2026-11-30T20:27:58.168177+00:00,burst,FEAT up=64079 level=REST shape=CALM mean=930 trend=11 masd=26 samples=16
+2026-11-30T20:27:58.303956+00:00,status,STATUS 64153 state=Unheld pouches=1 peak=1002 mg min=871 mg level=REST level_ms=5177 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:58.305043+00:00,burst,FEAT up=64182 level=REST shape=CALM mean=930 trend=11 masd=21 samples=16
+2026-11-30T20:27:58.349905+00:00,range,RANGE 64226 slot=0 uid=0xef10bc7f distance=143 mm lives=3
+2026-11-30T20:27:58.439227+00:00,burst,FEAT up=64282 level=REST shape=CALM mean=941 trend=25 masd=31 samples=16
+2026-11-30T20:27:58.529254+00:00,burst,FEAT up=64387 level=REST shape=CALM mean=934 trend=7 masd=22 samples=17
+2026-11-30T20:27:58.529883+00:00,status,STATUS 64408 state=Unheld pouches=1 peak=991 mg min=895 mg level=REST level_ms=5432 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:58.530085+00:00,range,RANGE 64438 slot=0 uid=0xef10bc7f distance=192 mm lives=3
+2026-11-30T20:27:58.619242+00:00,burst,FEAT up=64489 level=REST shape=CALM mean=933 trend=13 masd=21 samples=14
+2026-11-30T20:27:58.709857+00:00,burst,FEAT up=64591 level=REST shape=CALM mean=928 trend=8 masd=32 samples=17
+2026-11-30T20:27:58.799160+00:00,range,RANGE 64646 slot=0 uid=0xef10bc7f distance=165 mm lives=3
+2026-11-30T20:27:58.799694+00:00,status,STATUS 64670 state=Unheld pouches=1 peak=968 mg min=875 mg level=REST level_ms=5694 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:58.800650+00:00,burst,FEAT up=64692 level=REST shape=CALM mean=929 trend=9 masd=28 samples=14
+2026-11-30T20:27:58.890041+00:00,burst,FEAT up=64794 level=REST shape=CALM mean=931 trend=21 masd=21 samples=16
+2026-11-30T20:27:58.933783+00:00,range,RANGE 64859 slot=0 uid=0xef10bc7f distance=181 mm lives=3
+2026-11-30T20:27:59.024402+00:00,burst,FEAT up=64899 level=REST shape=CALM mean=939 trend=9 masd=28 samples=16
+2026-11-30T20:27:59.024929+00:00,status,STATUS 64926 state=Unheld pouches=1 peak=982 mg min=882 mg level=REST level_ms=5950 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:59.114227+00:00,burst,FEAT up=64999 level=REST shape=CALM mean=942 trend=2 masd=27 samples=15
+2026-11-30T20:27:59.158913+00:00,range,RANGE 65071 slot=0 uid=0xef10bc7f distance=175 mm lives=3
+2026-11-30T20:27:59.204656+00:00,burst,FEAT up=65100 level=REST shape=CALM mean=936 trend=0 masd=31 samples=16
+2026-11-30T20:27:59.294261+00:00,status,STATUS 65193 state=Unheld pouches=1 peak=1010 mg min=875 mg level=REST level_ms=6217 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:59.384429+00:00,burst,FEAT up=65209 level=REST shape=CALM mean=923 trend=1 masd=26 samples=14
+2026-11-30T20:27:59.384905+00:00,range,RANGE 65283 slot=0 uid=0xef10bc7f distance=156 mm lives=3
+2026-11-30T20:27:59.429796+00:00,burst,FEAT up=65312 level=REST shape=CALM mean=953 trend=3 masd=27 samples=16
+2026-11-30T20:27:59.519258+00:00,burst,FEAT up=65414 level=REST shape=CALM mean=939 trend=19 masd=24 samples=16
+2026-11-30T20:27:59.564107+00:00,status,STATUS 65448 state=Unheld pouches=1 peak=995 mg min=871 mg level=REST level_ms=6472 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:59.608967+00:00,range,RANGE 65495 slot=0 uid=0xef10bc7f distance=203 mm lives=3
+2026-11-30T20:27:59.699536+00:00,burst,FEAT up=65518 level=REST shape=CALM mean=924 trend=8 masd=32 samples=14
+2026-11-30T20:27:59.743567+00:00,burst,FEAT up=65619 level=REST shape=CALM mean=938 trend=5 masd=23 samples=17
+2026-11-30T20:27:59.788515+00:00,range,RANGE 65697 slot=0 uid=0xef10bc7f distance=212 mm lives=3
+2026-11-30T20:27:59.789375+00:00,status,STATUS 65702 state=Unheld pouches=1 peak=982 mg min=866 mg level=REST level_ms=6726 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:27:59.833935+00:00,burst,FEAT up=65724 level=REST shape=CALM mean=939 trend=13 masd=23 samples=14
+2026-11-30T20:27:59.924029+00:00,burst,FEAT up=65828 level=REST shape=CALM mean=936 trend=3 masd=27 samples=16
+2026-11-30T20:28:00.013842+00:00,range,RANGE 65908 slot=0 uid=0xef10bc7f distance=141 mm lives=3
+2026-11-30T20:28:00.059342+00:00,burst,FEAT up=65931 level=REST shape=CALM mean=948 trend=32 masd=29 samples=16
+2026-11-30T20:28:00.059837+00:00,status,STATUS 65957 state=Unheld pouches=1 peak=1000 mg min=888 mg level=REST level_ms=6981 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:00.149323+00:00,burst,FEAT up=66033 level=REST shape=CALM mean=939 trend=1 masd=28 samples=14
+2026-11-30T20:28:00.193637+00:00,range,RANGE 66120 slot=0 uid=0xef10bc7f distance=154 mm lives=3
+2026-11-30T20:28:00.284142+00:00,burst,FEAT up=66137 level=REST shape=CALM mean=947 trend=23 masd=19 samples=17
+2026-11-30T20:28:00.329883+00:00,status,STATUS 66223 state=Unheld pouches=1 peak=1000 mg min=867 mg level=REST level_ms=7247 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:00.330425+00:00,burst,FEAT up=66240 level=REST shape=CALM mean=919 trend=6 masd=23 samples=15
+2026-11-30T20:28:00.418988+00:00,range,RANGE 66332 slot=0 uid=0xef10bc7f distance=171 mm lives=3
+2026-11-30T20:28:00.464748+00:00,burst,FEAT up=66343 level=REST shape=CALM mean=931 trend=19 masd=17 samples=16
+2026-11-30T20:28:00.599413+00:00,burst,FEAT up=66445 level=REST shape=CALM mean=954 trend=9 masd=37 samples=16
+2026-11-30T20:28:00.644602+00:00,status,STATUS 66478 state=Unheld pouches=1 peak=1004 mg min=889 mg level=REST level_ms=7502 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:00.689114+00:00,range,RANGE 66544 slot=0 uid=0xef10bc7f distance=175 mm lives=3
+2026-11-30T20:28:00.689516+00:00,burst,FEAT up=66549 level=REST shape=CALM mean=936 trend=16 masd=18 samples=15
+2026-11-30T20:28:00.779186+00:00,burst,FEAT up=66650 level=REST shape=CALM mean=921 trend=3 masd=33 samples=16
+2026-11-30T20:28:00.870608+00:00,status,STATUS 66728 state=Unheld pouches=1 peak=993 mg min=882 mg level=REST level_ms=7752 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:00.871184+00:00,range,RANGE 66757 slot=0 uid=0xef10bc7f distance=151 mm lives=3
+2026-11-30T20:28:00.871309+00:00,burst,FEAT up=66755 level=REST shape=CALM mean=943 trend=43 masd=26 samples=15
+2026-11-30T20:28:00.959033+00:00,burst,FEAT up=66857 level=REST shape=CALM mean=936 trend=20 masd=26 samples=16
+2026-11-30T20:28:01.048781+00:00,range,RANGE 66958 slot=0 uid=0xef10bc7f distance=151 mm lives=3
+2026-11-30T20:28:01.094029+00:00,burst,FEAT up=66957 level=REST shape=CALM mean=941 trend=12 masd=26 samples=17
+2026-11-30T20:28:01.094551+00:00,status,STATUS 66988 state=Unheld pouches=1 peak=988 mg min=883 mg level=REST level_ms=8012 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:01.184097+00:00,burst,FEAT up=67062 level=REST shape=CALM mean=949 trend=0 masd=28 samples=14
+2026-11-30T20:28:01.274550+00:00,range,RANGE 67171 slot=0 uid=0xef10bc7f distance=178 mm lives=3
+2026-11-30T20:28:01.275054+00:00,burst,FEAT up=67163 level=REST shape=CALM mean=944 trend=7 masd=22 samples=16
+2026-11-30T20:28:01.364227+00:00,status,STATUS 67255 state=Unheld pouches=1 peak=1000 mg min=893 mg level=REST level_ms=8279 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:01.364967+00:00,burst,FEAT up=67266 level=REST shape=CALM mean=934 trend=4 masd=26 samples=15
+2026-11-30T20:28:01.499489+00:00,range,RANGE 67382 slot=0 uid=0xef10bc7f distance=150 mm lives=3
+2026-11-30T20:28:01.500004+00:00,burst,FEAT up=67366 level=REST shape=CALM mean=945 trend=29 masd=27 samples=17
+2026-11-30T20:28:01.589302+00:00,burst,FEAT up=67471 level=REST shape=CALM mean=944 trend=33 masd=24 samples=16
+2026-11-30T20:28:01.589767+00:00,status,STATUS 67511 state=Unheld pouches=1 peak=987 mg min=876 mg level=REST level_ms=8535 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:01.679002+00:00,burst,FEAT up=67574 level=REST shape=CALM mean=930 trend=23 masd=29 samples=15
+2026-11-30T20:28:01.679418+00:00,range,RANGE 67601 slot=0 uid=0xef10bc7f distance=160 mm lives=3
+2026-11-30T20:28:01.814225+00:00,burst,FEAT up=67677 level=REST shape=CALM mean=925 trend=1 masd=20 samples=16
+2026-11-30T20:28:01.859276+00:00,status,STATUS 67778 state=Unheld pouches=1 peak=971 mg min=875 mg level=REST level_ms=8802 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:01.903732+00:00,range,RANGE 67807 slot=0 uid=0xef10bc7f distance=158 mm lives=3
+2026-11-30T20:28:01.904392+00:00,burst,FEAT up=67777 level=REST shape=CALM mean=933 trend=10 masd=28 samples=17
+2026-11-30T20:28:01.994288+00:00,burst,FEAT up=67881 level=REST shape=CALM mean=943 trend=2 masd=23 samples=14
+2026-11-30T20:28:02.084283+00:00,burst,FEAT up=67986 level=REST shape=CALM mean=939 trend=9 masd=16 samples=17
+2026-11-30T20:28:02.128793+00:00,range,RANGE 68015 slot=0 uid=0xef10bc7f distance=165 mm lives=3
+2026-11-30T20:28:02.129570+00:00,status,STATUS 68038 state=Unheld pouches=1 peak=986 mg min=882 mg level=REST level_ms=9062 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:02.219004+00:00,burst,FEAT up=68089 level=REST shape=CALM mean=929 trend=7 masd=35 samples=14
+2026-11-30T20:28:02.309780+00:00,burst,FEAT up=68194 level=REST shape=CALM mean=941 trend=5 masd=26 samples=17
+2026-11-30T20:28:02.310253+00:00,range,RANGE 68227 slot=0 uid=0xef10bc7f distance=148 mm lives=3
+2026-11-30T20:28:02.400172+00:00,status,STATUS 68288 state=Unheld pouches=1 peak=995 mg min=858 mg level=REST level_ms=9312 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:02.400717+00:00,burst,FEAT up=68299 level=REST shape=CALM mean=933 trend=14 masd=29 samples=15
+2026-11-30T20:28:02.535106+00:00,burst,FEAT up=68399 level=REST shape=CALM mean=934 trend=21 masd=18 samples=17
+2026-11-30T20:28:02.535758+00:00,range,RANGE 68441 slot=0 uid=0xef10bc7f distance=151 mm lives=3
+2026-11-30T20:28:02.624285+00:00,burst,FEAT up=68499 level=REST shape=CALM mean=932 trend=9 masd=20 samples=16
+2026-11-30T20:28:02.624816+00:00,status,STATUS 68543 state=Unheld pouches=1 peak=986 mg min=882 mg level=REST level_ms=9567 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:02.714224+00:00,burst,FEAT up=68602 level=REST shape=CALM mean=935 trend=3 masd=30 samples=14
+2026-11-30T20:28:02.758807+00:00,range,RANGE 68652 slot=0 uid=0xef10bc7f distance=154 mm lives=3
+2026-11-30T20:28:02.803478+00:00,burst,FEAT up=68705 level=REST shape=CALM mean=934 trend=8 masd=19 samples=16
+2026-11-30T20:28:02.940114+00:00,burst,FEAT up=68806 level=REST shape=CALM mean=921 trend=14 masd=20 samples=16
+2026-11-30T20:28:02.940787+00:00,status,STATUS 68817 state=Unheld pouches=1 peak=973 mg min=876 mg level=REST level_ms=9841 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:02.941115+00:00,range,RANGE 68864 slot=0 uid=0xef10bc7f distance=175 mm lives=3
+2026-11-30T20:28:03.028645+00:00,burst,FEAT up=68911 level=REST shape=CALM mean=939 trend=13 masd=20 samples=14
+2026-11-30T20:28:03.118443+00:00,burst,FEAT up=69012 level=REST shape=CALM mean=939 trend=4 masd=23 samples=16
+2026-11-30T20:28:03.163217+00:00,range,RANGE 69066 slot=0 uid=0xef10bc7f distance=136 mm lives=3
+2026-11-30T20:28:03.164265+00:00,status,STATUS 69071 state=Unheld pouches=1 peak=988 mg min=901 mg level=REST level_ms=10095 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:03.209707+00:00,burst,FEAT up=69116 level=REST shape=CALM mean=938 trend=10 masd=26 samples=14
+2026-11-30T20:28:03.344015+00:00,burst,FEAT up=69218 level=REST shape=CALM mean=932 trend=52 masd=38 samples=17
+2026-11-30T20:28:03.388938+00:00,range,RANGE 69278 slot=0 uid=0xef10bc7f distance=166 mm lives=3
+2026-11-30T20:28:03.433490+00:00,burst,FEAT up=69323 level=REST shape=CALM mean=937 trend=19 masd=15 samples=16
+2026-11-30T20:28:03.434426+00:00,status,STATUS 69345 state=Unheld pouches=1 peak=1034 mg min=860 mg level=REST level_ms=10369 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:03.523603+00:00,burst,FEAT up=69425 level=REST shape=CALM mean=965 trend=1 masd=25 samples=15
+2026-11-30T20:28:03.569120+00:00,range,RANGE 69490 slot=0 uid=0xef10bc7f distance=174 mm lives=3
+2026-11-30T20:28:03.614087+00:00,burst,FEAT up=69525 level=REST shape=CALM mean=941 trend=6 masd=29 samples=16
+2026-11-30T20:28:03.704387+00:00,status,STATUS 69612 state=Unheld pouches=1 peak=1002 mg min=905 mg level=REST level_ms=10636 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:03.748942+00:00,burst,FEAT up=69628 level=REST shape=CALM mean=955 trend=28 masd=19 samples=15
+2026-11-30T20:28:03.838480+00:00,range,RANGE 69704 slot=0 uid=0xef10bc7f distance=175 mm lives=3
+2026-11-30T20:28:03.839314+00:00,burst,FEAT up=69733 level=REST shape=CALM mean=949 trend=16 masd=27 samples=16
+2026-11-30T20:28:03.928537+00:00,burst,FEAT up=69836 level=REST shape=CALM mean=943 trend=1 masd=17 samples=16
+2026-11-30T20:28:03.973825+00:00,status,STATUS 69868 state=Unheld pouches=1 peak=1005 mg min=901 mg level=REST level_ms=10892 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:04.018417+00:00,range,RANGE 69915 slot=0 uid=0xef10bc7f distance=170 mm lives=3
+2026-11-30T20:28:04.063760+00:00,burst,FEAT up=69938 level=REST shape=CALM mean=939 trend=6 masd=28 samples=14
+2026-11-30T20:28:04.153901+00:00,burst,FEAT up=70039 level=REST shape=CALM mean=912 trend=26 masd=25 samples=16
+2026-11-30T20:28:04.244001+00:00,range,RANGE 70116 slot=0 uid=0xef10bc7f distance=149 mm lives=3
+2026-11-30T20:28:04.244505+00:00,status,STATUS 70121 state=Unheld pouches=1 peak=1014 mg min=877 mg level=REST level_ms=11145 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:04.244735+00:00,burst,FEAT up=70144 level=REST shape=CALM mean=964 trend=29 masd=22 samples=14
+2026-11-30T20:28:04.334134+00:00,burst,FEAT up=70245 level=REST shape=CALM mean=956 trend=22 masd=18 samples=17
+2026-11-30T20:28:04.424316+00:00,range,RANGE 70328 slot=0 uid=0xef10bc7f distance=190 mm lives=3
+2026-11-30T20:28:04.468582+00:00,burst,FEAT up=70345 level=REST shape=MIXED mean=871 trend=86 masd=21 samples=17
+2026-11-30T20:28:04.469440+00:00,status,STATUS 70377 state=Unheld pouches=1 peak=990 mg min=741 mg level=REST level_ms=11401 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:04.604388+00:00,burst,FEAT up=70445 level=REST shape=CALM mean=786 trend=8 masd=53 samples=15
+2026-11-30T20:28:04.649540+00:00,range,RANGE 70541 slot=0 uid=0xef10bc7f distance=275 mm lives=3
+2026-11-30T20:28:04.650143+00:00,burst,FEAT up=70551 level=REST shape=DRIFT mean=1057 trend=113 masd=32 samples=15
+2026-11-30T20:28:04.739818+00:00,status,STATUS 70644 state=Unheld pouches=1 peak=1174 mg min=683 mg level=REST level_ms=11668 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:04.783791+00:00,burst,FEAT up=70660 level=REST shape=CALM mean=1013 trend=43 masd=23 samples=15
+2026-11-30T20:28:04.828639+00:00,range,RANGE 70754 slot=0 uid=0xef10bc7f distance=255 mm lives=3
+2026-11-30T20:28:04.874267+00:00,burst,FEAT up=70765 level=REST shape=CALM mean=954 trend=56 masd=20 samples=17
+2026-11-30T20:28:04.964288+00:00,burst,FEAT up=70866 level=REST shape=CALM mean=828 trend=48 masd=11 samples=16
+2026-11-30T20:28:05.008860+00:00,status,STATUS 70900 state=Unheld pouches=1 peak=1003 mg min=764 mg level=REST level_ms=11924 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:05.053548+00:00,range,RANGE 70966 slot=0 uid=0xef10bc7f distance=245 mm lives=3
+2026-11-30T20:28:05.099034+00:00,burst,FEAT up=70971 level=REST shape=DRIFT mean=953 trend=172 masd=29 samples=15
+2026-11-30T20:28:05.189555+00:00,burst,FEAT up=71071 level=REST shape=MIXED mean=1052 trend=71 masd=21 samples=17
+2026-11-30T20:28:05.324337+00:00,range,RANGE 71167 slot=0 uid=0xef10bc7f distance=263 mm lives=3
+2026-11-30T20:28:05.324798+00:00,status,STATUS 71173 state=Unheld pouches=1 peak=1280 mg min=912 mg level=REST level_ms=12197 resets=0 log_dropped=0 accel_errors=0
+2026-11-30T20:28:05.326392+00:00,burst,FEAT up=71189 level=REST shape=MIXED mean=1087 trend=17 masd=67 samples=14

@@ -25,6 +25,8 @@ class BallMonitorTests(unittest.TestCase):
         self.assertEqual(c("BURST #3 -495..-420 ms: 1001 998 1003"), "burst")
         self.assertEqual(c("FEAT up=98400 level=HELD shape=ROUGH mean=1013 trend=40 masd=90 samples=20"), "burst")
         self.assertEqual(c("RAW #1 t=0 x,y,z: 1,2,3 4,5,6"), "burst")
+        self.assertEqual(c("RAW #1 begin up=20740 rate=145 samples=2000"), "raw")
+        self.assertEqual(c("RAW #1 end"), "raw")
         self.assertEqual(c("ACCEL level HELD -> SPINNING up=98400 after=1200"), "accel")
         self.assertEqual(c("ACCEL hit up=98400 mg=3100 level=SPINNING"), "impact")
         self.assertEqual(c("ACCEL stalled, sensor re-initialized (reset #1, data is back)"), "warn")

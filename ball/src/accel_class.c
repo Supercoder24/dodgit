@@ -9,8 +9,9 @@
  *     the shorter ACCEL_FAST_WINDOW_MS so that a release is seen quickly.
  *  3. Level, from how long each shape has lasted (debouncing is built in), gated by the level:
  *       Rest only after CALM for ACCEL_REST_MS (settled);
- *       Spinning from Held / Unknown on flight evidence, and from Rest only when the ball is clearly
- *       falling or was just hit (a calm ball never drifts into Spinning);
+ *       Spinning from Held / Unknown on flight evidence (free fall, a long plateau above 1.5 g, a smooth
+ *       stretch right after an impact), and from Rest on the same: a walking player's arm swings are not
+ *       flight evidence, a calm ball never drifts into Spinning;
  *       Held when Spinning loses all signs of life, or Rest is disturbed for ACCEL_LEAVE_REST_MS.
  *     No level lasts shorter than ACCEL_MIN_DWELL_MS.
  */
@@ -127,6 +128,7 @@ static struct accel_features classify_window(const struct accel_class *c)
   struct accel_features fast = {0};
   bool valid = window_stats(c, ACCEL_WINDOW_MS, &f);
   bool fast_valid = window_stats(c, ACCEL_FAST_WINDOW_MS, &fast);
+  f.fast_mean_mg = fast_valid ? fast.mean_mg : f.mean_mg;
 
   if (!valid)
   {
@@ -171,9 +173,13 @@ static enum accel_level next_level(const struct accel_class *c, uint32_t t)
 
   bool after_hit = c->crossed && since_ms(t, c->last_cross_t) <= ACCEL_AFTER_HIT_MS;
   uint32_t fly_ms = run_ms(&c->fly, t);
-  /* Evidence of flight: smooth and far from 1 g (free fall, spin plateau), or any smooth stretch
-   * right after an impact. */
-  bool flying = run_ms(&c->smooth, t) >= ACCEL_SPIN_MS || (after_hit && fly_ms >= ACCEL_SPIN_MS);
+  /* Evidence of flight, and only this (a walking player's arm swings are as smooth as a flight, but they
+   * never fall near 0 g and never hold a plateau above 1.5 g for long; data/ball_20261130_*):
+   *  - free fall: smooth with a mean below ACCEL_FREEFALL_MG for ACCEL_SPIN_MS;
+   *  - the plateau of a fast-spinning ball: smooth with a mean above ACCEL_PLATEAU_MG for ACCEL_PLATEAU_MS;
+   *  - any smooth stretch right after an impact (the launch spike, or a bounce). */
+  bool flying = run_ms(&c->freefall, t) >= ACCEL_SPIN_MS || run_ms(&c->plateau, t) >= ACCEL_PLATEAU_MS ||
+                (after_hit && fly_ms >= ACCEL_SPIN_MS);
   bool settled = run_ms(&c->calm, t) >= ACCEL_REST_MS;
 
   switch (c->level)
@@ -186,9 +192,9 @@ static enum accel_level next_level(const struct accel_class *c, uint32_t t)
     {
       return ACCEL_UNKNOWN;
     }
-    return (flying || fly_ms >= ACCEL_SPIN_DRIFT_MS) ? ACCEL_SPINNING : ACCEL_HELD;
+    return flying ? ACCEL_SPINNING : ACCEL_HELD;
   case ACCEL_HELD:
-    if (flying || fly_ms >= ACCEL_SPIN_DRIFT_MS) /* the long run also catches near-1 g drift */
+    if (flying)
     {
       return ACCEL_SPINNING;
     }
@@ -200,7 +206,12 @@ static enum accel_level next_level(const struct accel_class *c, uint32_t t)
     }
     /* Flight is smooth, the ringing after an impact is not: Spinning survives roughness for
      * ACCEL_SPIN_HOLD_MS after the last sign of life, then the ball is just being handled. */
-    return since_ms(t, c->last_alive_t) > ACCEL_SPIN_HOLD_MS ? ACCEL_HELD : ACCEL_SPINNING;
+    if (since_ms(t, c->last_alive_t) > ACCEL_SPIN_HOLD_MS)
+    {
+      /* A ball that has been calm for a while is settling into Rest: go there, not through a short Held. */
+      return run_ms(&c->calm, t) >= ACCEL_SPIN_HOLD_MS ? ACCEL_SPINNING : ACCEL_HELD;
+    }
+    return ACCEL_SPINNING;
   case ACCEL_REST:
     if (flying)
     {
@@ -276,9 +287,18 @@ struct accel_result accel_class_update(struct accel_class *c, uint32_t t, int32_
   enum accel_shape s = c->feat.shape;
   run_update(&c->calm, s == ACCEL_SHAPE_CALM, t, ACCEL_REST_GRACE_MS);
   run_update(&c->notcalm, s != ACCEL_SHAPE_CALM && s != ACCEL_SHAPE_NONE, t, 0);
-  run_update(&c->smooth, s == ACCEL_SHAPE_SMOOTH, t, 0);
+  bool smooth = s == ACCEL_SHAPE_SMOOTH;
+  run_update(&c->freefall, smooth && c->feat.fast_mean_mg < ACCEL_FREEFALL_MG, t, 0);
+  run_update(&c->plateau, smooth && c->feat.fast_mean_mg > ACCEL_PLATEAU_MG, t, ACCEL_PLATEAU_GRACE_MS);
   run_update(&c->fly, s == ACCEL_SHAPE_SMOOTH || s == ACCEL_SHAPE_DRIFT, t, ACCEL_SPIN_GRACE_MS);
-  if (crossing || s == ACCEL_SHAPE_CALM || s == ACCEL_SHAPE_SMOOTH || s == ACCEL_SHAPE_DRIFT)
+  /* Signs that the ball is still flying or has just landed (what keeps Spinning from falling back to Held): an
+   * impact, free fall, a plateau, a smooth stretch right after an impact, or calm in the ACCEL_LANDING_MS after
+   * one (the ball landed and lies still: Rest follows). Calm, smooth or drifting windows at any other time are
+   * what a carried ball produces all the time (data/ball_20261130_*: 8 s of walking kept the old rule alive). */
+  bool since_hit = c->crossed && since_ms(t, c->last_cross_t) <= ACCEL_AFTER_HIT_MS;
+  bool landing = c->crossed && since_ms(t, c->last_cross_t) <= ACCEL_LANDING_MS;
+  if (crossing || (smooth && (c->feat.fast_mean_mg < ACCEL_FREEFALL_MG || c->feat.fast_mean_mg > ACCEL_PLATEAU_MG)) ||
+      (since_hit && (s == ACCEL_SHAPE_DRIFT || smooth)) || (landing && s == ACCEL_SHAPE_CALM))
   {
     c->last_alive_t = t;
   }

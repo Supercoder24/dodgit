@@ -92,6 +92,7 @@ Every line goes to the console (J-Link USB serial, 115200 baud) and, with a lapt
 ```bash
 .venv/bin/python tools/ball_monitor.py              # scan, connect, print + save to data/ball_<time>.csv
 .venv/bin/python tools/ball_monitor.py --no-status  # hide the 4-per-second STATUS lines (still saved)
+.venv/bin/python tools/ball_monitor.py --only status,state,hit,raw  # print only these categories (everything is still saved)
 ```
 The Bluetooth log uses the **nRF Connect SDK** Nordic UART Service library (`CONFIG_BT_NUS`, `<bluetooth/services/nus.h>`), the same as `examples/accel_ble` - not the Zephyr-upstream NUS of `accel_ble_nus`. It therefore needs a build with the nRF Connect SDK (the VS Code extension).
 

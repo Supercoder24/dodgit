@@ -44,6 +44,7 @@
 #include <zephyr/sys/atomic.h>
 #include "accel_log.h"
 #include "ble_log.h"
+#include "hw.h"
 #include "impact.h"
 #include "settings.h"
 
@@ -389,9 +390,11 @@ static void sample_thread(void *a, void *b, void *c)
   int64_t next_recover_ms = 0;
   bool stalled = false;
 
+  button_scan_in_background();
   while (1)
   {
     k_msleep(ACCEL_SAMPLE_PERIOD_MS);
+    button_scan(); /* the main loop is too slow to see a short press (hw.c) */
     if (!atomic_get(&running))
     {
       continue;

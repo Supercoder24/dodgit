@@ -9,7 +9,7 @@
 #include "led_patterns.h"
 #include "settings.h"
 
-#define DEBOUNCE_SAMPLES 3 /* 3 consecutive loop passes with the same level */
+#define BUTTON_DEBOUNCE_MS 20 /* the raw level must differ from the debounced one this long */
 
 static const struct gpio_dt_spec leds[] = {
     GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios), /* D9  green */
@@ -20,6 +20,7 @@ static const struct gpio_dt_spec leds[] = {
 static const struct gpio_dt_spec button = GPIO_DT_SPEC_GET(DT_ALIAS(sw0), gpios);
 
 static uint8_t leds_shown = LED_NONE;
+static volatile bool button_ready; /* hw_init() configured the pin (the scanning thread starts before main()) */
 
 void leds_show(uint8_t mask)
 {
@@ -49,25 +50,43 @@ bool hw_init(void)
     printk("Button init failed\n");
     return false;
   }
+  button_ready = true;
   return true;
 }
 
-enum btn_event button_poll(void)
+/* The button state machine. In the firmware it runs from the accelerometer thread every 5 ms (button_scan),
+ * because the main loop only gets to look at the button once per pass and a pass takes ~210 ms when the
+ * ball is Unheld (a ranging round): a press shorter than ~0.6 s fell between two looks and was lost. The
+ * scan counts events instead of returning them, so button_poll() can never miss one or see it twice, and
+ * needs no lock (each counter has one writer). Without a scanning thread (the host simulation) button_poll()
+ * runs the scan itself on every call. */
+static volatile uint32_t short_count, hold_count; /* events produced by button_scan() */
+static volatile bool bg_scan;                     /* button_scan() is called by another thread */
+
+void button_scan(void)
 {
-  static bool stable;     /* debounced level, true = pressed */
-  static int same_count;  /* consecutive raw samples differing from stable */
+  static bool stable;         /* debounced level, true = pressed */
+  static int64_t change_start = -1; /* since when the raw level differs from the debounced one */
   static int64_t press_start;
   static bool hold_fired;
 
+  if (!button_ready)
+  {
+    return;
+  }
   bool raw = gpio_pin_get_dt(&button) > 0;
   int64_t now = k_uptime_get();
 
   if (raw != stable)
   {
-    if (++same_count >= DEBOUNCE_SAMPLES)
+    if (change_start < 0)
+    {
+      change_start = now;
+    }
+    if (now - change_start >= BUTTON_DEBOUNCE_MS)
     {
       stable = raw;
-      same_count = 0;
+      change_start = -1;
       if (stable)
       {
         press_start = now;
@@ -75,19 +94,44 @@ enum btn_event button_poll(void)
       }
       else if (!hold_fired)
       {
-        return BTN_SHORT;
+        short_count++;
       }
     }
   }
   else
   {
-    same_count = 0;
+    change_start = -1;
   }
 
   if (stable && !hold_fired && now - press_start >= BUTTON_HOLD_MS)
   {
     hold_fired = true;
+    hold_count++;
+  }
+}
+
+void button_scan_in_background(void)
+{
+  bg_scan = true;
+}
+
+enum btn_event button_poll(void)
+{
+  static uint32_t short_seen, hold_seen;
+
+  if (!bg_scan)
+  {
+    button_scan();
+  }
+  if (hold_count != hold_seen)
+  {
+    hold_seen = hold_count;
     return BTN_HOLD;
+  }
+  if (short_count != short_seen)
+  {
+    short_seen = short_count;
+    return BTN_SHORT;
   }
   return BTN_NONE;
 }

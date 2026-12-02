@@ -18,6 +18,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "accel_class.h"
+#include "ball_logic.h"
 #include "settings.h"
 
 static const char *fixture_dir = "tests/fixtures/accel";
@@ -376,22 +377,23 @@ static void test_recorded_flights(void)
 
   /* data/ball_20261119_150548.csv BURST #8: a 10 g impact before the window, then ~600 ms of smooth
    * |a| drifting between 960 and 1340 mg (a ball spinning in flight; the old free-fall gate never
-   * saw it), the 33 g crossing (clipped at 32767), then 3.8 g held flat for 160 ms. */
+   * saw it), the 33 g crossing (clipped at 32767), then 3.8 g held flat for 160 ms. A drift near 1 g
+   * is NOT flight evidence any more (a walking player's arm swing looks the same, data/ball_20261130_*):
+   * Spinning comes with the crossing, from the smooth stretch right after the impact. */
   burst("burst_20261119_150548_r1_s08", &tr, &rp);
   long t0 = (long)tr.t[0], trig = t0 + tr.trigger_t;
-  assert(level_at(&rp, trig - 150) == ACCEL_SPINNING); /* the drift is recognized before the crossing */
-  assert(level_at(&rp, trig - 1) == ACCEL_SPINNING);
-  assert(time_in(&rp, ACCEL_SPINNING, trig - 150, trig + 250) >= 380); /* ... and never left */
-  assert(time_in(&rp, ACCEL_SPINNING, trig + 120, trig + 240) >= 95); /* the plateau after the bounce */
+  assert(level_at(&rp, trig - 1) != ACCEL_SPINNING);
+  assert(level_at(&rp, trig + 150) == ACCEL_SPINNING);
+  assert(level_at(&rp, trig + 250) == ACCEL_SPINNING); /* the plateau after the bounce */
   assert(count_hits(&rp, t0, t0 + 1000) == 1);
   free_trace(&tr);
   free_replay(&rp);
 
-  /* #3: the same drift, a 35 g crossing and a 6.4 g plateau. */
+  /* #3: the same drift, a 35 g crossing and a 6.4 g plateau (Spinning from the plateau after the impact). */
   burst("burst_20261119_150548_r1_s03", &tr, &rp);
   trig = (long)tr.t[0] + tr.trigger_t;
-  assert(level_at(&rp, trig - 100) == ACCEL_SPINNING);
-  assert(time_in(&rp, ACCEL_SPINNING, trig + 30, trig + 200) >= 140);
+  assert(level_at(&rp, trig - 100) != ACCEL_SPINNING);
+  assert(time_in(&rp, ACCEL_SPINNING, trig + 100, trig + 250) >= 140);
   free_trace(&tr);
   free_replay(&rp);
 
@@ -411,13 +413,13 @@ static void test_recorded_flights(void)
    * not Rest: Rest needs ACCEL_REST_MS of calm and no impact in between. */
   burst("burst_20261119_150548_r1_s20", &tr, &rp);
   trig = (long)tr.t[0] + tr.trigger_t;
-  assert(level_at(&rp, trig - 100) == ACCEL_SPINNING);
+  assert(level_at(&rp, trig + 250) == ACCEL_SPINNING);
   assert(time_in(&rp, ACCEL_REST, trig - 600, trig + 250) == 0);
   free_trace(&tr);
   free_replay(&rp);
   burst("burst_20261119_150548_r1_s24", &tr, &rp);
   trig = (long)tr.t[0] + tr.trigger_t;
-  assert(level_at(&rp, trig - 100) == ACCEL_SPINNING);
+  assert(level_at(&rp, trig + 250) == ACCEL_SPINNING);
   assert(time_in(&rp, ACCEL_REST, trig - 600, trig + 250) == 0);
   free_trace(&tr);
   free_replay(&rp);
@@ -442,7 +444,7 @@ static void test_recorded_flights(void)
 
   /* 150326 #1 (run 1): the ball in a hand (state Ready), 940 mg +-100 swinging with the arm, then a
    * 3 g bump. Held up to the bump: the 3-4 Hz swing has the trend of a spin drift but not for
-   * ACCEL_SPIN_DRIFT_MS, and it must never be Rest or Spinning. */
+   * ACCEL_PLATEAU_MS, and it must never be Rest or Spinning. */
   burst("burst_20261119_150326_r1_s01", &tr, &rp);
   trig = (long)tr.t[0] + tr.trigger_t;
   assert(time_in(&rp, ACCEL_SPINNING, trig - 500, trig - 1) < 50);
@@ -674,6 +676,241 @@ static void test_held(void)
   free_replay(&rp);
 }
 
+/* ---- F: what counts as flight (2026-11-30 captures and synthetic traces) ------------- */
+
+/* Walking with the ball and swinging the arms is as smooth as a flight but never falls toward 0 g or holds a
+ * plateau: it must stay Held (the ball was Spinning for 8.5 s of such a walk before, so the pick-up that
+ * Unheld -> Ready waits for never came). */
+static void test_walking_is_not_flight(void)
+{
+  struct trace tr;
+  struct replay rp;
+  const char *walks[] = {"cap_walk_a", "cap_walk_c"};
+  for (int i = 0; i < 2; i++)
+  {
+    load_trace(walks[i], &tr);
+    replay_trace(&tr, &rp);
+    long t0 = (long)tr.t[0], end = (long)tr.t[tr.n - 1];
+    assert(time_in(&rp, ACCEL_SPINNING, t0, end) == 0);
+    assert(time_in(&rp, ACCEL_HELD, t0, end) > (end - t0) * 6 / 10); /* the rest is a still hand (Rest) */
+    check_no_flicker(&rp, 300);
+    free_trace(&tr);
+    free_replay(&rp);
+  }
+
+  /* The same walk with a 2.8 g knock at 3.3 s: the smooth stretch right after an impact is flight evidence, so
+  * Spinning for a moment is expected, but it must fall back (it used to last 6.6 s, until Rest) */
+  load_trace("cap_walk_b", &tr);
+  replay_trace(&tr, &rp);
+  long t0 = (long)tr.t[0], end = (long)tr.t[tr.n - 1];
+  assert(time_in(&rp, ACCEL_SPINNING, t0, t0 + 3200) == 0);
+  assert(time_in(&rp, ACCEL_SPINNING, t0 + 7000, end) == 0);
+  assert(time_in(&rp, ACCEL_SPINNING, t0, end) < 3500);
+  check_no_flicker(&rp, 300);
+  free_trace(&tr);
+  free_replay(&rp);
+}
+
+/* Throws and drops of the same day: every flight has free fall (|a| < 350 mg for 300-870 ms) or, for the fast
+ * spin, a smooth plateau above 1.5 g; the ball is Spinning through it and settles to Rest afterwards. */
+static void test_recorded_throws(void)
+{
+  struct trace tr;
+  struct replay rp;
+
+  load_trace("cap_throws", &tr); /* three throws; free fall at 5.2 and 8.9 s, plateau 1.5-2.3 g at 7.0-7.8 s */
+  replay_trace(&tr, &rp);
+  long t0 = (long)tr.t[0];
+  assert(level_at(&rp, t0 + 1500) == ACCEL_HELD);
+  assert(level_at(&rp, t0 + 5500) == ACCEL_SPINNING);
+  assert(level_at(&rp, t0 + 7500) == ACCEL_SPINNING);
+  assert(level_at(&rp, t0 + 9300) == ACCEL_SPINNING);
+  assert(level_at(&rp, t0 + 13500) == ACCEL_REST);
+  assert(count_hits(&rp, t0 + 5800, t0 + 10000) >= 3);
+  check_no_flicker(&rp, 300);
+  free_trace(&tr);
+  free_replay(&rp);
+
+  load_trace("cap_drop", &tr); /* carried, dropped at ~7 s: 0.5 s of free fall, bounces, picked up again */
+  replay_trace(&tr, &rp);
+  t0 = (long)tr.t[0];
+  assert(level_at(&rp, t0 + 6500) != ACCEL_SPINNING);
+  assert(level_at(&rp, t0 + 7400) == ACCEL_SPINNING);
+  assert(first_change_to(&rp, ACCEL_SPINNING, t0 + 6000) < t0 + 7400); /* free fall starts at 7.0-7.2 s */
+  assert(level_at(&rp, t0 + 13500) == ACCEL_REST);
+  check_no_flicker(&rp, 300);
+  free_trace(&tr);
+  free_replay(&rp);
+
+  load_trace("cap_toss", &tr); /* tossed straight up: free fall from 2.3 s */
+  replay_trace(&tr, &rp);
+  t0 = (long)tr.t[0];
+  assert(level_at(&rp, t0 + 2700) == ACCEL_SPINNING);
+  assert(level_at(&rp, t0 + 12000) == ACCEL_REST);
+  check_no_flicker(&rp, 300);
+  free_trace(&tr);
+  free_replay(&rp);
+
+  /* Picked up by someone, thrown at ~9 s, bounces, rolls out. The pick-up (Rest -> Held) is what
+   * Unheld -> Ready needs. */
+  load_trace("cap_person", &tr);
+  replay_trace(&tr, &rp);
+  t0 = (long)tr.t[0];
+  long held = first_change_to(&rp, ACCEL_HELD, t0 + 4000);
+  assert(held > t0 + 7500 && held < t0 + 8600);
+  long flight = first_change_to(&rp, ACCEL_SPINNING, held);
+  assert(flight > t0 + 8600 && flight < t0 + 9600);
+  check_no_flicker(&rp, 300);
+  free_trace(&tr);
+  free_replay(&rp);
+}
+
+/* The flight evidence one piece at a time, on synthetic traces. */
+static void test_flight_evidence(void)
+{
+  struct gen g;
+
+  /* Free fall: |a| ~ 60 mg while held steadily before. */
+  gen_init(&g, 0);
+  gen_hold(&g, 1000, 900, 15);
+  assert(g.ac.level == ACCEL_HELD);
+  uint32_t fall = g.t;
+  gen_hold(&g, 200, 60, 15);
+  assert(g.ac.level == ACCEL_SPINNING);
+  assert(g.change_t[g.changes - 1] < fall + 150);
+
+  /* A smooth dip to 450 mg (arm swing) is not free fall. */
+  gen_init(&g, 0);
+  gen_hold(&g, 1000, 900, 15);
+  gen_hold(&g, 800, 450, 15);
+  assert(g.ac.level != ACCEL_SPINNING);
+
+  /* The fast-spin plateau: 1.9 g, smooth. 300 ms (as long as a walking arm swing gets) is nothing, 500 ms
+   * is a flight. */
+  gen_init(&g, 0);
+  gen_hold(&g, 1000, 900, 15);
+  gen_hold(&g, 300, 1900, 15);
+  assert(g.ac.level != ACCEL_SPINNING);
+  gen_hold(&g, 200, 900, 15);
+  gen_init(&g, 0);
+  gen_hold(&g, 1000, 900, 15);
+  uint32_t plateau = g.t;
+  gen_hold(&g, 600, 1900, 15);
+  assert(g.ac.level == ACCEL_SPINNING);
+  assert(g.change_t[g.changes - 1] >= plateau + ACCEL_PLATEAU_MS && g.change_t[g.changes - 1] < plateau + ACCEL_PLATEAU_MS + 120);
+
+  /* A slow smooth oscillation around 1 g (3.5 Hz, 960-1340 mg): the drift of a spinning ball in an old
+   * recording, and also what an arm swing looks like. Not flight evidence on its own. */
+  gen_init(&g, 0);
+  gen_hold(&g, 1000, 900, 15);
+  uint32_t end = g.t + 3000;
+  while (before(g.t, end))
+  {
+    int32_t phase = (int32_t)((g.t * 7u) % 2000u) - 1000; /* triangle wave, 285 ms period */
+    gen_sample(&g, 1150 + (phase < 0 ? -phase : phase) * 190 / 1000 - 95 + noise(&g, 10));
+  }
+  assert(g.ac.level != ACCEL_SPINNING);
+
+  /* Smooth after an impact still is flight (the launch spike, the bounce of a ball without free fall). */
+  gen_init(&g, 0);
+  gen_hold(&g, 1000, 900, 15);
+  gen_impact(&g, 6000);
+  gen_hold(&g, 300, 2200, 15);
+  assert(g.ac.level == ACCEL_SPINNING);
+  assert(g.change_t[g.changes - 1] < g.t - 100); /* well before the 400 ms the plateau alone needs */
+}
+
+/* The pick-up the ball state machine waits for, on the recorded captures: the classifier's level plus one
+ * ranging round every ~210 ms (what the ball does in Unheld, measured in the logs of 2026-11-30) with one pouch
+ * at pouch_mm, through bl_disarm() and the TRANSITION_CONFIRM_ROUNDS of run_unheld(). Returns when the
+ * ball would enter Ready (ms on the trace's clock, -1 = never) and how long it then stayed there. */
+static long simulate_pickup(const struct trace *tr, const struct replay *rp, int32_t pouch_mm, long start_ms,
+                            long *ready_ms)
+{
+  struct pouch_range r = {.slot = 0, .uid = 1, .mm = pouch_mm, .lives = 3};
+  long next_round = (long)tr->t[0] + start_ms + 210, entered = -1, not_held_since = -1;
+  int confirm = 0;
+  bool ready = false;
+  *ready_ms = 0;
+  for (size_t i = 0; i < tr->n; i++)
+  {
+    long t = (long)tr->t[i];
+    if (t < next_round)
+    {
+      continue;
+    }
+    next_round += 210;
+    bool held = rp->level[i] == ACCEL_HELD;
+    if (!ready)
+    {
+      struct disarm_decision d = bl_disarm(&r, 1, held);
+      confirm = d.ready ? confirm + 1 : 0;
+      if (confirm >= TRANSITION_CONFIRM_ROUNDS)
+      {
+        ready = true;
+        entered = t;
+        not_held_since = -1;
+      }
+    }
+    else
+    {
+      /* Ready -> Unheld: not Held for READY_NOT_HELD_MS (Thrown is not simulated) */
+      if (held)
+      {
+        not_held_since = -1;
+      }
+      else if (not_held_since < 0)
+      {
+        not_held_since = t;
+      }
+      if (not_held_since >= 0 && t - not_held_since >= READY_NOT_HELD_MS && rp->level[i] != ACCEL_SPINNING)
+      {
+        *ready_ms = t - entered;
+        return entered;
+      }
+    }
+  }
+  *ready_ms = ready ? (long)tr->t[tr->n - 1] - entered : 0;
+  return entered;
+}
+
+static void test_pickup_reaches_ready(void)
+{
+  struct trace tr;
+  struct replay rp;
+  long stayed;
+
+  /* A ball carried while walking is picked up, so it reaches Ready quickly and stays there, whatever the arms do
+   * (before the 2026-11-30 change it was Spinning for most of such a walk and stayed Unheld). */
+  const char *walks[] = {"cap_walk_a", "cap_walk_b", "cap_walk_c"};
+  for (int i = 0; i < 3; i++)
+  {
+    load_trace(walks[i], &tr);
+    replay_trace(&tr, &rp);
+    long entered = simulate_pickup(&tr, &rp, 150, 0, &stayed);
+    assert(entered >= 0 && entered < (long)tr.t[0] + 1500);
+    assert(stayed > 10000); /* never left Ready for READY_NOT_HELD_MS */
+    free_trace(&tr);
+    free_replay(&rp);
+  }
+
+  /* lying on the floor next to a pouch, then picked up at 8 s: not before, Ready within ~1 s of the pick-up */
+  load_trace("cap_person", &tr);
+  replay_trace(&tr, &rp);
+  long entered = simulate_pickup(&tr, &rp, 150, 2000, &stayed); /* the first 2 s are the classifier's warm-up guess */
+  long t0 = (long)tr.t[0];
+  assert(entered > t0 + 7500 && entered < t0 + 9000);
+  free_trace(&tr);
+  free_replay(&rp);
+
+  /* a ball that only lies on the ground never becomes Ready */
+  load_trace("raw_135847_rest", &tr);
+  replay_trace(&tr, &rp);
+  assert(simulate_pickup(&tr, &rp, 100, 2000, &stayed) < 0);
+  free_trace(&tr);
+  free_replay(&rp);
+}
+
 /* ---- E: edge cases ------------------------------------------------------------------ */
 
 static void test_reset_and_unknown(void)
@@ -867,6 +1104,10 @@ int main(int argc, char **argv)
   test_example_sequence();
   test_recorded_flights();
   test_release_latency();
+  test_walking_is_not_flight();
+  test_recorded_throws();
+  test_flight_evidence();
+  test_pickup_reaches_ready();
   test_resting();
   test_held();
   test_reset_and_unknown();

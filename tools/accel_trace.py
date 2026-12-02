@@ -66,6 +66,23 @@ RAW_FIXTURES = [
     ("raw_135847_rest", "accel_20261103_135847.csv", 24, 32,
      "lying still for 8 s on the noisiest board (sd 38 mg)"),
 ]
+# LOG_ACCEL_RAW captures recorded on 2026-11-30 (labels written down while recording), copied into the fixtures as
+# |a| traces: (fixture name, ball log, capture number, run (counts up when the ball rebooted), what it shows).
+# The timestamps of a capture are reconstructed from its line offsets (parse_raw_captures).
+RAW_CAPTURE_FIXTURES = [
+    ("cap_walk_a", "ball_20261130_143154.csv", 1, 1, "walking around with the ball, arms swinging, 13.8 s"),
+    ("cap_walk_b", "ball_20261130_143928.csv", 2, 1,
+     "walking, 13.6 s, with a 2.8 g knock at 3.3 s (a hit while carried)"),
+    ("cap_walk_c", "ball_20261130_145048.csv", 1, 1, "walking around with the ball, arms swinging, 12.9 s"),
+    ("cap_toss", "ball_20261130_143928.csv", 1, 2,
+     "tosses straight up and caught (the first one cut off at the start): free fall 2.3-3.0 s, then lying still"),
+    ("cap_throws", "ball_20261130_145048.csv", 2, 1,
+     "three throws, normal / fast / slow spin: free fall at 5.2 s and 8.9 s, the fast-spin plateau at 1.5-2.3 g at 7.0 s"),
+    ("cap_drop", "ball_20261130_145048.csv", 3, 1,
+     "carried, dropped at ~7 s (free fall 0.5 s, bounces), picked up at ~9.3 s"),
+    ("cap_person", "ball_20261130_145048.csv", 1, 2,
+     "lying still until 7.7 s, picked up, thrown at ~9 s, bounces and rolls, lying still from 11 s"),
+]
 STATUS_FIXTURE = "status_rest"
 # The ball logs the BURST fixtures and the resting STATUS stretches come from. Only these files: a new
 # recording in data/ must not change tests/fixtures/accel/ (and so break the committed-fixtures test)
@@ -160,6 +177,17 @@ def parse_raw_captures(path):
                 cur["ended"] = True
     for c in caps:
         c["complete"] = c["ended"] and len(c["samples"]) == c["expected"]
+        # The line offsets are rounded to whole ms and the sample spacing is not constant, so a line can start
+        # 1 ms before the last sample of the previous one. A clock that runs backwards would look like a stall
+        # to the classifier (it resets): keep the times non-decreasing.
+        prev = None
+        fixed = []
+        for t, mg, x, y, z in c["samples"]:
+            if prev is not None and t < prev:
+                t = prev
+            prev = t
+            fixed.append((t, mg, x, y, z))
+        c["samples"] = fixed
     return caps
 
 
@@ -456,6 +484,12 @@ def cmd_fixtures(args):
         seg = [s for s in raw if s[0] - t0 >= first_s * 1000 and (last_s is None or s[0] - t0 < last_s * 1000)]
         write_trace(os.path.join(args.out_dir, name + ".txt"), [s[:2] for s in seg],
                     {"source": f"{filename} {first_s}..{last_s if last_s is not None else 'end'} s, every 2nd sample: {what}"})
+        names.append(name)
+    for name, filename, seq, run, what in RAW_CAPTURE_FIXTURES:
+        cap = [c for c in parse_raw_captures(os.path.join(args.data_dir, filename))
+               if c["seq"] == seq and c["run"] == run][0]
+        write_trace(os.path.join(args.out_dir, name + ".txt"), [s[:2] for s in cap["samples"]],
+                    {"source": f"{filename} RAW #{seq} (run {run}), all {len(cap['samples'])} samples: {what}"})
         names.append(name)
     # STATUS lines of lying-still stretches: one "t_ms min_mg peak_mg" row per line (the 250 ms before
     # it). Older recordings have no min; the 100 mg band assumed for them is wider than any rest

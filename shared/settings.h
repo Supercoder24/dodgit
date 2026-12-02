@@ -73,7 +73,7 @@
 #define ACCEL_DRIFT_TREND_MG 100 /* DRIFT (smooth near 1 g, moving) needs TREND >= this ...
                                   * A ball spinning in flight at ~1 g (150548 #3, #8): trend p50 100-139 mg. A hand
                                   * gives the same trend (p50 58-88 mg), so only the duration separates them
-                                  * (ACCEL_SPIN_DRIFT_MS) */
+                                  * (no longer flight evidence on its own: ACCEL_PLATEAU_MS, docs/Accelerometer.md) */
 #define ACCEL_DRIFT_MASD_MG 40   /* ... and MASD <= this. Flights at ~1 g: MASD p50 22-25, p90 29-38 mg; hand
                                   * motion p50 33-49 mg */
 #define ACCEL_ROUGH_MASD_MG 80   /* ROUGH: MASD above this. A hand shaking the ball: MASD p10 118, p50 261 mg. Smooth
@@ -87,24 +87,30 @@
                                   * longest such run is 95-100 ms */
 #define ACCEL_LEAVE_REST_MS 250  /* Rest -> Held: not CALM for this long. Longer than the 100 ms noise runs above
                                   * (and than ACCEL_REST_GRACE_MS), short enough to follow a pick-up quickly */
-#define ACCEL_SPIN_MS 45         /* flight evidence (smooth far from 1 g, or smooth right after an impact) must
-                                  * last this long for Spinning. The longest such run in a hand-shaken ball
-                                  * (134755, 5.3-9.9 s, ~23 shakes) is 40 ms: 30-40 here called it Spinning for 2 s.
-                                  * A thin margin: flights give 100+ ms (docs/Accelerometer.md). With the 50 ms
-                                  * window this is 95 ms of smoothness: 67-84 ms from |a| < 300 mg to Spinning
-                                  * on the two recorded releases; each +5 ms here adds about as much */
-#define ACCEL_SPIN_DRIFT_MS 350  /* Held -> Spinning without free fall or an impact (spin drift near 1 g): DRIFT
-                                  * or SMOOTH windows for this long. The hand-swung ball of 150326 #1 (state Ready,
-                                  * swing) has such windows for 275-300 ms: 250 and 275 ms called it Spinning, 300 does
-                                  * not; 350 keeps 50 ms of margin. The price: a drift flight at ~1 g (150548 #3, #8)
-                                  * is recognized only after 350 ms of drift */
+#define ACCEL_SPIN_MS 45         /* free fall (the smooth short-window mean below ACCEL_FREEFALL_MG) must last this
+                                  * long for Spinning, and so must any smooth stretch right after an impact. With the
+                                  * 50 ms window that is 95 ms of smoothness: 67-84 ms from |a| < 300 mg to Spinning on
+                                  * the two recorded releases; each +5 ms here adds about as much */
+#define ACCEL_FREEFALL_MG 350    /* free fall: window mean below this. Flights have 330-870 ms of |a| < 350 mg (tosses,
+                                  * drop, throws; data/ball_20261130_*); three walking recordings of 13 s each, arms
+                                  * swinging, never have 40 ms of it (their minimum is 274-413 mg) */
+#define ACCEL_PLATEAU_MG 1500    /* plateau: the smooth short-window mean above this (a fast-spinning ball reads the
+                                  * centripetal acceleration, 1.5-2.3 g in the fast-spin throw of 145048 #2) ... */
+#define ACCEL_PLATEAU_MS 400     /* ... for this long. That plateau lasts 904 ms; the longest smooth stretch above
+                                  * 1.5 g in the walking recordings is 111-225 ms. A fast-spin throw is therefore seen
+                                  * 400 ms after the release (about 2-3 m at 5 m/s: the minimum throw distance for it) */
+#define ACCEL_PLATEAU_GRACE_MS 60 /* a gap shorter than this does not restart the plateau timer */
 #define ACCEL_SPIN_GRACE_MS 100  /* a gap shorter than this does not restart that timer (drift flights alternate
                                   * between DRIFT and CALM windows at the turning points of the oscillation) */
 #define ACCEL_SPIN_HOLD_MS 500   /* Spinning -> Held when this long passes without any sign of life (a smooth or
                                   * calm window, or an impact). After a Hit the ball rings rough until the first
                                   * smooth window: 185 ms median, 415 ms p90, 926 ms max over the 68 impacts of the
                                   * raw recordings, so 94% are covered; the rest fall back to Held and are
-                                  * Spinning again once the ball is smooth far from 1 g (or after 350 ms of drift) */
+                                  * Spinning again on the next flight evidence */
+#define ACCEL_LANDING_MS 3000    /* Spinning: calm windows count as "the ball is landing" only this long after an impact
+                                  * (it lands, rolls out, and Rest follows after ACCEL_REST_MS of calm). At any other
+                                  * time calm / smooth / drifting windows are what a carried ball produces and do not
+                                  * keep Spinning alive */
 #define ACCEL_AFTER_HIT_MS 500   /* Spinning is "reachable right after a Hit": within this long after an impact
                                   * any smooth stretch (not only one far from 1 g) counts as flight evidence */
 #define ACCEL_MIN_DWELL_MS 50    /* no level lasts shorter than this (flicker guard, whatever the evidence) */
@@ -164,13 +170,13 @@
  * no Bluetooth: its flags only gate console output, and it only logs events (never periodically). */
 #define LOG_STATE 1          /* State changes, Roll Call registrations, Reset summary, Classify, HIT lines */
 #define LOG_STATUS 1         /* the STATUS line, STATUS_LOG_PERIOD_MS apart */
-#define LOG_RANGE 0          /* RANGE lines: up to 5 rounds/s x one line per pouch */
+#define LOG_RANGE 1          /* RANGE lines: up to 5 rounds/s x one line per pouch */
 #define LOG_MEMBERSHIP 1     /* JOIN, slot assigned, pouch deleted, pouch phase changes (events only) */
 #define LOG_REMEMBER 0       /* every REMEMBER sent / received (up to 8/s on the ball) */
 #define LOG_ACCEL_CLASS 1    /* classifier level changes and Hit events (on change only) */
 #define LOG_ACCEL_BURST 0    /* raw |a| windows around every threshold crossing (~11 lines each) */
-#define LOG_ACCEL_FEATURES 0 /* the classifier's window features, for threshold tuning */
-#define LOG_ACCEL_RAW 0      /* raw x/y/z capture into RAM, dumped after a button press */
+#define LOG_ACCEL_FEATURES 1 /* the classifier's window features, for threshold tuning */
+#define LOG_ACCEL_RAW 1      /* raw x/y/z capture into RAM, dumped after a button press */
 #define STATUS_LOG_PERIOD_MS 250
 #define RANGE_LOG_PERIOD_MS 200
 
