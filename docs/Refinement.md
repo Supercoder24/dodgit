@@ -3,6 +3,93 @@ Newest first. Entries before 12/2/2026 were reconstructed from the project's `.m
 
 ## 12/2/2026
 
+### Outside Test 1
+#### Setup
+Outside in small field. Laptop sitting near the center of the field, next to a building. Ball set on the ground and then played dodgeball like normal. Reset using power switch because didn't want to lose button since not attached.
+#### Results
+Worked!!!!
+
+Even registered a very light hit when it barely brushed Player 1's shirt.
+
+Succesfully didn't count when the ball hit the ground by a player.
+
+Also succesfully ignored point blank shots.
+
+There was one point in which it rebooted for no reason (all had 3 lives before and after), but that was the only problem. All the other reboots were intentional, after one player had lost some lives.
+
+#### Data
+Files: `data/ball_20261202_172453.csv` (up 2 s to 204.5 s) and `data/ball_20261202_172906.csv` (up 8 s to 116.5 s, then the unexplained reboot, then 15 s more). The file boundaries and the start of the first file are the intentional power-switch resets; slot 0 had lost all its lives before each. Player 1 = slot 0 (in the second file the slots were assigned the other way round after the power cycle: slot 0 = uid `0xc87da704`).
+* **File 1:** 13 throws, 5 hits and 8 `Classify: no pouch within 900 mm -> miss`. Hits: #1-#3 on slot 1 (229, 385, 319 mm; 21.4, 25.6, 18.7 g), a Reset hold at 100 s, then #4 on slot 0 (254 mm, **3.5 g, the light brush**) and #5 on slot 0 (423 mm, 7.4 g). Slot 0 lost its last life in a 4.4 s stretch of the log that never reached the PC (see below).
+* **File 2:** 7 throws, all `no pouch within 900 mm -> miss`, with impact strengths of 5.7 to 36 g (the ball landing on the ground, as noted by the players) and no life lost.
+* File 1 also has 10 impacts of 2.5 g or more while the level was HELD or REST, none of which became a Hit or a state change.
+* Pickups: 12 in file 1, 7 of them grabs while bouncing (e.g. 219 and 273 mm).
+* **Lost log stretch (file 1):** between up=185 043 and 189 395 no line reached the PC, although `log_dropped` stayed 49; a throw and a hit (#6) happened in it. The ball's uptime is continuous, so the Bluetooth link dropped and came back; `log_dropped` does not count it.
+* `log_dropped` in file 1 rose 0 -> 17 (127 s) -> 18 -> 49 (171 s) -> 50 (189 s): the Bluetooth queue overflows late in a run with RANGE + FEAT + STATUS + RAW on.
+
+#### The unexplained reboot (file 2, host 23:30:58)
+* Both pouches had 3 lives before and after, as the players said; the uptime goes 116 549 -> 1 991 ms.
+* Sequence: Ready, thrower slot 0 at 0.9-1.1 m, a Spinning ball; 116 269 Ready -> Thrown (slot 0 at 6.8 m, slot 1 at 1.0 m); in Thrown a **30.5 g peak** and a **sustained 10-20 g mean for about 0.4 s** (`FEAT` mean 19 712, 10 920, 10 479, 9 990 mg: the ball was hitting or being struck hard, not flying freely); at up=116 530 the level changed Spinning -> HELD; the last line before the reboot is 20 ms later. No Classify yet.
+* **`boot=NONE` and `resets=0` after it** (also after the intentional power cycles).
+
+#### Results
+* The outside game worked as the players describe: a light hit registered (3.5 g), ground impacts after a throw never cost a life (15 of the 20 throws were misses), point-blank impacts were ignored.
+* The reboot flag is **none**. On the nRF52 a power-on reset or a supply interruption leaves `RESETREAS` empty, whereas a watchdog, a software reset (Zephyr's fatal-error handler calls `sys_reboot`), a CPU lockup and the reset pin set their own flags. The reboot came within 0.1 s of a strong, long impact (30 g peak), like the earlier reboots on hard impacts (11/19, 11/30). Together this points to **a momentary loss of power from the shock** (battery contact or connector) rather than a firmware reset. Not proven: it is also what a flag cleared before `main()` would look like, and the intentional power cycles show `NONE` too, so the flag cannot tell the two apart.
+
+#### Actions
+* **Bench check of the reset logging:** press the DWM3001CDK reset button once (expect `boot=PIN`), and pull and re-plug power (expect `NONE`). If the button also reads `NONE`, something clears the flag before `main()`.
+* **Look at the power path:** how the ball is powered (battery, its connector, any loose or soldered lead) and whether it holds through a drop or a hard hit; a drop test on the bench with the log running. Log the supply voltage in STATUS if the board can read it (VDD via the SAADC), so a sag shows before a reboot.
+* Log Bluetooth connect and disconnect with the uptime on the ball, and thin the logging (RANGE on every round) if drops recur.
+
+### Player Test 7
+#### Shorthand
+IT ALL WORKED!!!
+Mid dist.
+2 hit 1
+Registered
+1 hit 2
+Registered
+Short dist.
+2 hit 1
+Registered
+1 hit 2
+Registered 
+Long dist.
+2 hit 1
+Registered
+
+#### Setup
+New firmware with the Player Test 5 changes (spin-independent Hit event, silent-pouch Classify, grab while bouncing, `THROW_RANGE_MM` 1.5 m, reset cause at boot). Data: `data/ball_20261202_171933.csv` (78 s, from the last Ready before the first throw to the last hit; the ball was already in the game, hits #6-#10 continue the earlier counts). Player 1 = slot 0, Player 2 = slot 1.
+
+#### Data
+| # | Shorthand | Range before the throw | Thrown -> Classify | Hit mg | Outcome |
+|---|---|---|---|---|---|
+| 1 | Mid: 2 hit 1, registered | slot 0 at 3.0-5.5 m | 360 ms | 23 195 | HIT slot 0, 274 mm (hit #6) |
+| 2 | Mid: 1 hit 2, registered | slot 1 at 3.2-5.2 m | 453 ms | 24 771 | HIT slot 1, 15 mm (hit #7) |
+| 3 | Short: 2 hit 1, registered | slot 0 at 2.4-3.1 m | 216 ms | 10 032 | HIT slot 0, 231 mm (hit #8) |
+| 4 | Short: 1 hit 2, registered | slot 1 at 0.75-2.6 m | 203 ms | 14 699 | HIT slot 1, 314 mm (hit #9) |
+| - | **not in the shorthand** | both pouches 0.3-2.9 m | 90 ms | 6 600 | `Classify: no pouch within 900 mm -> miss`, Unheld, no life lost |
+| 5 | Long: 2 hit 1, registered | slot 0 at 6.6-7.2 m (about 22 ft) | 589 ms | 3 602 | HIT slot 0, 630 mm (hit #10, slot 0 now at 0 lives) |
+
+#### Results
+* **All five throws in the shorthand registered, in the right order and on the right player** (slot 0, 1, 0, 1, 0). Test 5 registered 5 of 9 and Test 6 every throw; this is the first run with a long, a short and a hit-from-far throw in one file, all correct.
+* The short throws (2.4 m) that were not even entered into Thrown in Test 5 now reach Thrown (216 and 203 ms of flight inside Thrown) and register. This is the effect of `THROW_RANGE_MM` 1.5 m.
+* Hit strength varied a lot (3.6 g to 24.8 g). The weakest, the long throw (#10), still registered (3.6 g is above `IMPACT_MG` 2.5 g and well above `IMPACT_RISE_MG`).
+* **Grab while bouncing worked 3 times** (`Pickup by slot N (88 / 91 / 158 mm, the ball still reads Spinning: grabbed while bouncing)`); the other two pickups were the normal ones (978 and 708 mm, level Held). No false grab: after each Hit the ball went Hit -> Unheld and the 3 s exclusion kept the pouch that was just hit from grabbing it back (the hit pouch's own ranging at 15-314 mm was ignored).
+* The one extra throw (up=161500): player 1 picked the ball up at 978 mm (just inside the 1 m pick-up range), the ball became Spinning and went beyond 1.5 m within 50 ms, then landed with both pouches at 1.6-2.3 m. That is a legitimate miss by the rules (nobody within 900 mm), not a detection failure; it just was not written down. Presumably a throw that missed or a toss: check with the players.
+* `Ready` ignored three impacts (2.5-2.7 g at Rest, up=176177 / 187510 / 194566) while player 2 stood in Ready for 30 s; none turned into a Hit or a state change.
+* `resets=0`, `boot=NONE`, `log_dropped=0`, `accel_errors=0` in all 304 STATUS lines: no reboot, no stall, no lost log lines. `boot=NONE` means the hardware reported no reset flag at start (power-on or a flash); the cause still has to be seen after a real reboot.
+
+#### Actions
+* The Test 5 actions are confirmed on the board except the reboot reproduction (no reboot happened here).
+* Ask the players what the throw at up=161500 was and add it to the shorthand.
+* The weakest hit was 3.6 g: keep watching soft hits (a ball rolling into a wearable, a throw on a pouch under clothing); lowering `IMPACT_MG` / `IMPACT_RISE_MG` is the lever if one fails.
+* `THROW_RANGE_MM` 1.5 m worked for 2.4 m throws; the shortest throw (about 1.5-2 m) and a pick-up exactly at 1 m (978 mm here) are the cases still untested.
+
+### Player Test 6
+#### Shorthand notes
+Same as Test 5 except every throw registered correctly, even on wearable and through Player 2's back on the first long through. Only 5 throws since ran out of lives.
+
+
 ### Player Test 5
 #### Shorthand notes
 Med. dist (measure dist. with ranges right before throw)
