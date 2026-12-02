@@ -1,0 +1,48 @@
+#include <zephyr/dt-bindings/led/led.h>
+
+/*
+ * SPI2 drives the LED stick. The radio uses SPI3.
+ * P0.30 is a spare SCK pin; connect only MOSI (P0.28) to the LED data input.
+ */
+&pinctrl {
+	led_spi2_default: led_spi2_default {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 0, 30)>,
+				<NRF_PSEL(SPIM_MOSI, 0, 28)>,
+				<NRF_PSEL(SPIM_MISO, 0, 31)>;
+		};
+	};
+
+	led_spi2_sleep: led_spi2_sleep {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 0, 30)>,
+				<NRF_PSEL(SPIM_MOSI, 0, 28)>,
+				<NRF_PSEL(SPIM_MISO, 0, 31)>;
+			low-power-enable;
+		};
+	};
+};
+
+&spi2 {
+	compatible = "nordic,nrf-spim";
+	status = "okay";
+	pinctrl-0 = <&led_spi2_default>;
+	pinctrl-1 = <&led_spi2_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	led_strip: ws2812@0 {
+		compatible = "worldsemi,ws2812-spi";
+		reg = <0>;
+		spi-max-frequency = <4000000>;
+
+		chain-length = <8>;
+		color-mapping = <LED_COLOR_ID_GREEN
+				 LED_COLOR_ID_RED
+				 LED_COLOR_ID_BLUE>;
+
+		/* Five SPI bits encode each WS2812 data bit at 4 MHz. */
+		bits-per-symbol = <5>;
+		spi-one-frame = <0x1c>;
+		spi-zero-frame = <0x10>;
+	};
+};
