@@ -64,6 +64,15 @@ The hits are in the log order of the Thrown lines; throw 4 is the one that is no
 * Re-test after the Hit-event change with the same four situations: player 1's fast throws, a hit on the wearable, a throw just after a bounce, and a 2.5 m throw.
 
 
+**Status (implemented in firmware and host tests, not yet flashed or run on the board):**
+* Hit event: a Hit is now reported on a baseline-relative rise (`IMPACT_RISE_MG`), re-armed when the signal drops back toward the baseline, so a fast spin no longer blocks or fakes it (fixtures `cap_spin_hit`, `cap_spin_noise`).
+* Classify with a silent pouch: a pouch that read within `CLASSIFY_SILENT_NEAR_MM` in the last `CLASSIFY_SILENT_AGE_MS` and then goes silent is counted at `TOO_CLOSE_MM`.
+* Pick-up of a bouncing ball: a pouch within `GRAB_DISTANCE_MM` for `GRAB_CONFIRM_ROUNDS` rounds while the level is Spinning moves Unheld to Ready (fixture `cap_bounce_pickup`). Residual risk: a ball that lands calm within 30 cm of a pouch while the level still reads Spinning.
+* `THROW_RANGE_MM` is now 1.5 x `PICKUP_DISTANCE_MM` (1.5 m). This is a judgment call: tune it once the minimum player distance is decided.
+* The reset cause is printed at boot (`Reset cause: ...`) and in STATUS as `boot=`.
+* Still open: the re-test on the board and a bench reproduction of the reboots.
+
+
 ### Player Test 4
 Not running script on computer. Worked for 5 throws in a row from medium, short, and even one long distance throw.
 

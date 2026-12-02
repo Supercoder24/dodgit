@@ -2,12 +2,12 @@
 
 Runs the **unmodified firmware** (`shared/uwb.c`, `shared/pouch_fsm.h`, `ball/src/main.c`, `ball/src/ball_logic.h`, `pouch/src/main.c`, `pouch/src/display.c`, ...) on your computer, against a simulated DW3110 radio, so the join / rejoin / reset / throw scenarios of [docs/Plan.md](../../docs/Plan.md) can be exercised without boards. Needs only `cc` and `python3` (no Zephyr, no board).
 
-> **Status:** all 71 scenarios pass (about 20 s for `--all`). The scenarios and the simulator were written by an agent and have not been reviewed line by line, so treat a failure as "look at it" first: it may be a product bug (see [FINDINGS.md](FINDINGS.md), which lists the ones it already found) or a mistake in the simulator or in the scenario.
+> **Status:** all 74 scenarios pass (about 20 s for `--all`). The scenarios and the simulator were written by an agent and have not been reviewed line by line, so treat a failure as "look at it" first: it may be a product bug (see [FINDINGS.md](FINDINGS.md), which lists the ones it already found) or a mistake in the simulator or in the scenario.
 
 ## Running it
 ```bash
 tests/sim/run.sh                  # build + the CORE scenarios (21)
-tests/sim/run.sh --all            # every scenario (71; includes the 5 virtual-minute soak test, ~20 s)
+tests/sim/run.sh --all            # every scenario (74; includes the 5 virtual-minute soak test, ~20 s)
 tests/sim/run.sh late_pouch       # scenarios whose name contains the argument (searches all of them)
 tests/sim/run.sh --list           # list them, core ones marked with *
 tests/sim/run.sh --build-only     # just build
@@ -42,9 +42,9 @@ Every scenario runs in its own Python process, so a crash or hang of one cannot 
 | `s5_late_pouch` | late pouches join during Reset, also when RESET broadcasts are lost and at the last moment |
 | `s6_reset_deletes` | silent pouches deleted, slots reused, empty table, deleted-but-alive pouch |
 | `s7_table_full` | the ninth pouch is ignored |
-| `s8_game_flow` | pickup, throw, hit, miss, out-of-lives, hand-over, Thrown timeouts / return, stall, bounce |
+| `s8_game_flow` | pickup (also of a ball that still bounces, Player Test 5), throw, hit, miss, out-of-lives, hand-over, Thrown timeouts / return, stall, bounce |
 | `s9_soak` | 4 pouches, 10% frame loss, 5 virtual minutes: no stuck state, invariants hold |
-| `s10_robust_decisions` | decisions survive missing rounds (Classify merging, hand-over under loss, silent thrower, REMEMBER timing) |
+| `s10_robust_decisions` | decisions survive missing rounds (Classify merging, a pouch that goes silent right next to the ball is a hit, hand-over under loss, silent thrower, REMEMBER timing) |
 | `s11_gap_scenarios` | found by mutation testing: the launch spike is not a hit, close players do not swap the thrower, a Reset from Ready / Thrown / Hit |
 
 ## Adding a scenario

@@ -47,6 +47,8 @@
 #define BLE_DEBUG
 
 #include <zephyr/kernel.h>
+#include <string.h>
+#include <zephyr/drivers/hwinfo.h>
 #include "settings.h"
 #include "log.h"
 #include "led_patterns.h"
@@ -94,6 +96,8 @@ static struct ready_ctx ready;    /* Ready: thrower and the timers of the Ready 
 static struct thrown_ctx thrown;  /* Thrown: timers */
 static int64_t thrown_next_recheck_ms; /* Thrown: when the next ranging re-check is due */
 static int hit_slot = -1;         /* pouch that was hit (set in Classify, used in Hit) */
+static int64_t hit_ms;            /* when (Classify's HIT) */
+static struct grab_ctx grab;      /* Unheld: pick-up of a ball that still reads Spinning */
 static uint16_t hit_count;        /* hits since boot (log only) */
 static int confirm_rounds;        /* Unheld: consecutive rounds the pickup condition held */
 static int pickup_candidate = -1; /* Unheld: slot being confirmed as the picker-up */
@@ -101,8 +105,10 @@ static int64_t last_checkin_ms;   /* Roll Call: when the last NEW pouch register
 static int64_t flash_until_ms;    /* Roll Call: end of the green / red flash */
 static uint8_t flash_mask;        /* Roll Call: LED of that flash */
 static int64_t last_log_ms;       /* throttle for the range log */
+static uint32_t reset_cause;      /* why the MCU restarted (hwinfo, read once at boot): 0 = unknown / none */
 
 static struct pouch_range ranges[MAX_POUCHES];
+static struct pouch_seen seen[MAX_POUCHES]; /* newest reading of each pouch, for Classify() */
 
 static void enter_state(enum ball_state next)
 {
@@ -114,6 +120,7 @@ static void enter_state(enum ball_state next)
   state_entered_ms = k_uptime_get();
   confirm_rounds = 0; /* every state starts its own confirmation count */
   pickup_candidate = -1;
+  bl_grab_reset(&grab);
 
   switch (next)
   {
@@ -204,6 +211,7 @@ static int range_once(void)
 
   if (n >= 0)
   {
+    bl_seen_note(seen, k_uptime_get(), ranges, n);
     log_ranges(n);
   }
   return n;
@@ -223,6 +231,7 @@ static int range_decision(int max_rounds, int stop_after)
     int m = uwb_ball_range_round(round, MAX_POUCHES);
     if (m > 0)
     {
+      bl_seen_note(seen, k_uptime_get(), round, m);
       bl_merge_round(ranges, &n, MAX_POUCHES, round, m);
       answered++;
     }
@@ -264,6 +273,14 @@ static void disarm(void)
 static void classify(void)
 {
   int n = range_decision(CLASSIFY_ROUNDS, CLASSIFY_ROUNDS);
+  /* A pouch that read close a moment ago and now says nothing is touching the ball (see settings.h). The
+   * readings of THIS decision are in seen[] too, so only a pouch absent from all its rounds is added. */
+  int silent = bl_add_silent_near(ranges, &n, MAX_POUCHES, seen, k_uptime_get(), ready.thrower);
+  if (silent)
+  {
+    LOG_CAT(LOG_STATE, "Classify: %d silent pouch(es) read within %d mm in the last %d ms, counted at %d mm",
+            silent, CLASSIFY_SILENT_NEAR_MM, CLASSIFY_SILENT_AGE_MS, TOO_CLOSE_MM);
+  }
   struct classify_decision d = bl_classify(ranges, n, ready.thrower, uwb_ball_pouch_count());
 
   switch (d.result)
@@ -287,6 +304,7 @@ static void classify(void)
   case CLASSIFY_HIT:
   {
     hit_slot = d.slot;
+    hit_ms = k_uptime_get();
     hit_count++;
     /* The ball owns the lives: count the hit now, whether or not the pouch ever acknowledges. */
     int lives_left = uwb_ball_hit(hit_slot);
@@ -343,13 +361,25 @@ static void run_unheld(void)
     return;
   }
 
-  struct disarm_decision d = bl_disarm(ranges, n, impact_level() == ACCEL_HELD);
+  enum accel_level level = impact_level();
+  struct disarm_decision d = bl_disarm(ranges, n, level == ACCEL_HELD);
   if (!d.ready)
   {
     confirm_rounds = 0; /* a single bad round restarts the count */
     pickup_candidate = -1;
+    /* A ball that is grabbed while it is still bouncing reads Spinning, never Held: see bl_grab_update(). */
+    int64_t now = k_uptime_get();
+    int slot;
+    int32_t mm;
+    if (bl_grab_update(&grab, ranges, n, level == ACCEL_SPINNING,
+                       (hit_slot >= 0 && now - hit_ms < GRAB_EXCLUDE_MS) ? hit_slot : -1, &slot, &mm))
+    {
+      LOG_CAT(LOG_STATE, "Pickup by slot %d (%d mm, the ball still reads Spinning: grabbed while bouncing)", slot, mm);
+      enter_ready(slot, mm);
+    }
     return;
   }
+  bl_grab_reset(&grab);
   if (d.thrower != pickup_candidate)
   {
     pickup_candidate = d.thrower;
@@ -519,6 +549,30 @@ static uint32_t log_dropped(void)
 #endif
 }
 
+/* Why the MCU restarted, as text (every flag that is set). The boards reboot on their own sometimes
+ * (11/19, 11/30, 12/2): a brownout, a watchdog, a CPU lockup (fault) and the reset pin say different things. */
+static const char *reset_cause_name(uint32_t cause)
+{
+  static char buf[48];
+  static const struct
+  {
+    uint32_t flag;
+    const char *name;
+  } names[] = {{RESET_POR, "POR"},           {RESET_BROWNOUT, "BROWNOUT"}, {RESET_WATCHDOG, "WATCHDOG"},
+               {RESET_CPU_LOCKUP, "LOCKUP"}, {RESET_SOFTWARE, "SOFTWARE"}, {RESET_PIN, "PIN"},
+               {RESET_DEBUG, "DEBUG"},       {RESET_LOW_POWER_WAKE, "WAKE"}};
+  buf[0] = '\0';
+  for (size_t i = 0; i < sizeof(names) / sizeof(names[0]); i++)
+  {
+    if (cause & names[i].flag)
+    {
+      strncat(buf, buf[0] ? "+" : "", sizeof(buf) - strlen(buf) - 1);
+      strncat(buf, names[i].name, sizeof(buf) - strlen(buf) - 1);
+    }
+  }
+  return buf[0] ? buf : (cause ? "OTHER" : "NONE");
+}
+
 /* One status line every STATUS_LOG_PERIOD_MS in every state: lets you check the
  * accelerometer (peak |a| since the last line; ~1000 mg when sitting still) and the
  * connection without doing anything. */
@@ -533,13 +587,15 @@ static void log_status(void)
   }
   next_ms = now + STATUS_LOG_PERIOD_MS;
   /* log_dropped = lines the Bluetooth log lost (full queue / link): gaps in the log are explained.
-   * accel_errors stays the last field: tools/ball_monitor.py colors the line by its value. */
+   * accel_errors stays the last field: tools/ball_monitor.py colors the line by its value.
+   * boot= is why the MCU last restarted (hwinfo), on every line because the log is not connected yet
+   * at boot, so a one-time line would be lost. */
   LOG_CAT(LOG_STATUS,
           "STATUS %lld state=%s pouches=%d peak=%d mg min=%d mg level=%s level_ms=%u resets=%u "
-          "log_dropped=%u accel_errors=%u",
+          "boot=%s log_dropped=%u accel_errors=%u",
           (long long)now, state_name(state), uwb_ball_pouch_count(), impact_take_peak(),
           impact_take_min(), accel_level_name(impact_level()), impact_level_ms(), impact_resets(),
-          log_dropped(), impact_errors());
+          reset_cause_name(reset_cause), log_dropped(), impact_errors());
 }
 
 /* Forward the next accelerometer log line (levels, hits, bursts, features, raw dumps), one per pass,
@@ -568,6 +624,14 @@ static void drain_impact_events(void)
 int main(void)
 {
   printk("\n===== dodgit BALL =====\n");
+
+  /* Why did we start? Read and clear before anything else (the flags accumulate until cleared). */
+  if (hwinfo_get_reset_cause(&reset_cause) != 0)
+  {
+    reset_cause = 0;
+  }
+  hwinfo_clear_reset_cause();
+  printk("Reset cause: %s (0x%x)\n", reset_cause_name(reset_cause), (unsigned)reset_cause);
 
   if (!hw_init())
   {

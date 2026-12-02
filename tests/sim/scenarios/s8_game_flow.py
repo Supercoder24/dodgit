@@ -59,10 +59,10 @@ def pickup_rules(w):
     w.accel(w.now + 0.05, SPINNING)
     w.run_until(w.now + 2 * CFG.READY_NOT_HELD_MS / 1000.0)
     w.check_eq(w.ball_state(), "Ready", "ball state after the ball read Spinning for twice READY_NOT_HELD_MS in the hand")
-    # put down beyond the pick-up range (1.5 m: still within throw range, so not an orphan) -> Unheld after READY_NOT_HELD_MS
+    # put down beyond the pick-up range (1.3 m: within throw range, so not an orphan) -> Unheld after READY_NOT_HELD_MS
     w.accel(w.now + 0.05, REST)
     a = w.pos(BALL, w.now + 0.05)
-    w.move(BALL, [(w.now + 0.05, a), (w.now + 0.5, near(2, 1.5))])
+    w.move(BALL, [(w.now + 0.05, a), (w.now + 0.5, near(2, 1.3))])
     w.run_until(w.now + CFG.READY_NOT_HELD_MS / 1000.0 - 1.0)
     w.check_eq(w.ball_state(), "Ready", "ball state 1 s before READY_NOT_HELD_MS after the thrower walked out of pick-up range")
     w.run_until(w.now + 2.5)
@@ -75,19 +75,19 @@ def throw_rules(w):
     ready_fixture(w)
     t = w.now
     # (1) Spinning, but the thrower stays within THROW_RANGE_MM: not Thrown (a throw has to travel further than that)
-    w.move(BALL, [(t, near(1)), (t + 0.6, (1.5, 0.0))])
+    w.move(BALL, [(t, near(1)), (t + 0.6, (1.2, 0.0))])
     w.accel(t + 0.05, SPINNING)
     w.run_until(t + 1.2)
-    w.check_eq(w.ball_state(), "Ready", "Spinning within 2 m of the thrower")
+    w.check_eq(w.ball_state(), "Ready", "Spinning within THROW_RANGE_MM of the thrower")
     w.accel(w.now, HELD)
     w.run_until(w.now + 0.5)
-    # (2) beyond 2 m but only carried (Held): nobody threw it; after READY_ORPHAN_MS -> Unheld, never Thrown
+    # (2) beyond the throw range but only carried (Held): nobody threw it; after READY_ORPHAN_MS -> Unheld, never Thrown
     t = w.now
     carry(w, t, (4.0, 0.0), speed=2.0)
     w.run_until(t + 3.0)
     w.check("Thrown" not in w.ball_path(t0=t), "a carried ball beyond the throw range became Thrown")
     w.check_eq(w.ball_state(), "Unheld", "ball carried away by somebody without a pouch")
-    # (3) pick it up again, throw it: Spinning AND beyond 2 m -> Thrown
+    # (3) pick it up again, throw it: Spinning AND beyond the throw range -> Thrown
     t = carry(w, w.now + 0.1, near(1))
     w.run_until(t + 1.2)
     w.check_eq(w.ball_state(), "Ready", "second pick-up")
@@ -98,7 +98,7 @@ def throw_rules(w):
     w.check_eq(w.ball_state(), "Thrown", "Spinning and 5 m from the thrower")
     ln = w.grep(BALL, r"Thrower slot \d+ beyond", t0=t)
     w.check(ln and ln[0].t > t + 0.1, "the throw was recognized at once?")
-    w.note("thrown recognized %.0f ms after release (ball crosses 2 m at about %.0f ms)" % ((ln[0].t - t) * 1000, 2.0 / 5.0 * 800))
+    w.note("thrown recognized %.0f ms after release (ball crosses the throw range at about %.0f ms)" % ((ln[0].t - t) * 1000, TOO_FAR / 5.0 * 800))
     w.check_eq(lives_of(w), {1: 3, 2: 3, 3: 3}, "nobody was hit")
 
 
@@ -177,8 +177,8 @@ def hit_nobody(w):
 def short_throw(w):
     ready_fixture(w)
     t = w.now
-    # a 1.5 m toss: Spinning, the ball lands 1.5 m from the thrower, the impact spike is just an event in Ready
-    t_imp = throw(w, t, (1.5, 0.0), flight=0.4, rest_after=0.5)
+    # a 1.2 m toss: Spinning, the ball lands 1.2 m from the thrower, the impact spike is just an event in Ready
+    t_imp = throw(w, t, (1.2, 0.0), flight=0.4, rest_after=0.5)
     w.run_until(t_imp + 1.0)
     w.check_eq(w.ball_state(), "Ready", "just after a throw shorter than THROW_RANGE_MM")
     w.run_until(t_imp + CFG.READY_NOT_HELD_MS / 1000.0 + 1.5)
@@ -196,10 +196,10 @@ def hit_in_ready(w):
     w.run_until(t + 2.5)
     w.check_eq(w.ball_state(), "Ready", "ball state after Hit events while Held in Ready")
     w.check_eq(lives_of(w), {1: 3, 2: 3, 3: 3}, "nobody loses a life")
-    # and in Unheld (put down 1.5 m from the thrower: out of pick-up range, Ready times out)
+    # and in Unheld (put down 1.3 m from the thrower: out of pick-up range, Ready times out)
     w.accel(w.now, REST)
     a = w.pos(BALL, w.now)
-    w.move(BALL, [(w.now, a), (w.now + 0.5, near(1, 1.5))])
+    w.move(BALL, [(w.now, a), (w.now + 0.5, near(1, 1.3))])
     w.run_until(w.now + CFG.READY_NOT_HELD_MS / 1000.0 + 1.5)
     w.check_eq(w.ball_state(), "Unheld", "ball state after the put-down")
     t = w.now
@@ -207,6 +207,44 @@ def hit_in_ready(w):
     w.run_until(t + 1.0)
     w.check_eq(w.ball_state(), "Unheld", "a Hit event in Unheld")
     w.check_eq(lives_of(w), {1: 3, 2: 3, 3: 3}, "nobody loses a life")
+
+
+@scenario("flow_grab_while_bouncing")
+def grab_while_bouncing(w):
+    """Player Test 5, throw 4: the player who was hit grabs the ball while it still bounces, so the level reads Spinning and
+    never Held. Not Ready right after the hit (the pouch that was hit is excluded for GRAB_EXCLUDE_MS, the ball bounces at
+    its feet), Ready once it has stayed within GRAB_DISTANCE_MM of that pouch for GRAB_CONFIRM_ROUNDS rounds later."""
+    ready_fixture(w)
+    t = w.now
+    t_imp = throw(w, t, (6.0 - 0.1, 0.0), flight=0.7, rest_after=30.0)  # a hit on pouch 2; the ball then stays Spinning
+    w.run_until(t_imp + 1.5)
+    w.check_eq(w.ball_state(), "Unheld", "ball state after the hit")
+    w.check_eq(lives_of(w), {1: 3, 2: 2, 3: 3}, "lives after the hit")
+    w.check_eq(w.ball_path(t0=t)[-1], "Unheld", "path")
+    # still within GRAB_EXCLUDE_MS of the hit, the ball Spinning at pouch 2's feet: no pick-up
+    w.run_until(t_imp + 2.4)
+    w.check_eq(w.ball_state(), "Unheld", "a ball bouncing at the feet of the pouch it just hit")
+    # later the player grabs it (it keeps reading Spinning) and holds it at the wearable: Ready
+    w.run_until(t_imp + CFG.GRAB_EXCLUDE_MS / 1000.0 + 0.5)
+    t2 = carry(w, w.now, near(2, 0.15), speed=1.0, level=SPINNING)
+    w.run_until(t2 + 2.0)
+    w.check_eq(w.ball_state(), "Ready", "ball state after the grab (level still Spinning)")
+    ln = w.grep(BALL, r"grabbed while bouncing", t0=t_imp)
+    w.check_eq(len(ln), 1, "the grab line", nodes=[BALL])
+    w.check_eq(lives_of(w), {1: 3, 2: 2, 3: 3}, "lives")
+
+
+@scenario("flow_bouncing_ball_that_leaves_is_not_grabbed")
+def bounce_leaves(w):
+    """A ball that bounces away from the pouch it hit (Spinning, never within GRAB_DISTANCE_MM for long) stays Unheld."""
+    ready_fixture(w)
+    t = w.now
+    t_imp = throw(w, t, (6.0 - 0.1, 0.0), flight=0.7, rest_after=30.0)
+    w.run_until(t_imp + 0.2)
+    w.move(BALL, [(w.now, (6.0 - 0.1, 0.0)), (w.now + 3.0, (6.0 - 2.5, 0.0))])  # rolls / bounces away at 0.8 m/s
+    w.run_until(t_imp + 6.0)
+    w.check_eq(w.ball_state(), "Unheld", "a bouncing ball that left the pouch it hit")
+    w.check("Pickup" not in " ".join(l.text for l in w.grep(BALL, r"Pickup", t0=t_imp)), "unexpected pick-up")
 
 
 @scenario("flow_handover")
@@ -316,7 +354,7 @@ def thrown_possession(w):
     thrower (a possession change), without a Held check."""
     ready_fixture(w)
     t = w.now
-    w.move(BALL, [(t, near(1)), (t + 1.0, (6.0 - 1.5, 0.0))])  # stops 1.5 m from pouch 2
+    w.move(BALL, [(t, near(1)), (t + 1.0, (6.0 - 1.2, 0.0))])  # stops 1.2 m from pouch 2
     w.accel(t + 0.05, SPINNING)
     w.accel(t + 1.3, REST)
     w.run_until(t + 4.0)

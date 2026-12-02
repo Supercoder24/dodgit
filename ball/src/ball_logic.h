@@ -73,6 +73,58 @@ static inline void bl_merge_round(struct pouch_range *acc, int *n, int max, cons
   }
 }
 
+/* The newest reading of every pouch (any ranging round, any state), so that Classify() can tell "far away or
+ * blocked" from "was right there and went silent": the wearable that the ball has just hit cannot be ranged
+ * (ball and pouch nearly touching), so it answers nothing. Indexed by slot. */
+struct pouch_seen
+{
+  bool valid;
+  struct pouch_range r;
+  int64_t t_ms;
+};
+
+static inline void bl_seen_note(struct pouch_seen *seen, int64_t now, const struct pouch_range *r, int m)
+{
+  for (int i = 0; i < m; i++)
+  {
+    if (r[i].slot < MAX_POUCHES)
+    {
+      seen[r[i].slot] = (struct pouch_seen){true, r[i], now};
+    }
+  }
+}
+
+/* Add to the merged Classify() rounds acc[0..*n) (capacity max) every pouch that is missing from them but was
+ * read within CLASSIFY_SILENT_NEAR_MM no longer than CLASSIFY_SILENT_AGE_MS ago, at TOO_CLOSE_MM. The thrower is
+ * skipped (a ball back at its thrower is the "catch" case, decided by the real readings). Returns how many were
+ * added. */
+static inline int bl_add_silent_near(struct pouch_range *acc, int *n, int max, const struct pouch_seen *seen,
+                                     int64_t now, int thrower)
+{
+  int added = 0;
+
+  for (int s = 0; s < MAX_POUCHES; s++)
+  {
+    if (!seen[s].valid || s == thrower || now - seen[s].t_ms > CLASSIFY_SILENT_AGE_MS ||
+        seen[s].r.mm > CLASSIFY_SILENT_NEAR_MM)
+    {
+      continue;
+    }
+    bool present = false;
+    for (int i = 0; i < *n; i++)
+    {
+      present = present || acc[i].slot == s;
+    }
+    if (!present && *n < max)
+    {
+      acc[*n] = seen[s].r;
+      acc[(*n)++].mm = TOO_CLOSE_MM;
+      added++;
+    }
+  }
+  return added;
+}
+
 /* ---------------------------------------------------------------------------
  * Disarm()
  * ------------------------------------------------------------------------- */
@@ -97,6 +149,66 @@ static inline struct disarm_decision bl_disarm(const struct pouch_range *r, int 
     d = (struct disarm_decision){true, r[c].slot, r[c].mm};
   }
   return d;
+}
+
+/* A ball that is picked up while it is still bouncing (or being juggled) reads Spinning, not Held, for seconds, so the
+ * normal pick-up never fires (Player Test 5, throw 4). Held is then replaced by: Spinning, and the same alive pouch
+ * (not `exclude`, the one that was hit a moment ago) within GRAB_DISTANCE_MM for GRAB_CONFIRM_ROUNDS rounds. A round in
+ * which that pouch does not answer is neutral (silent when this close); one in which it answers farther away, or another
+ * pouch is the closest, starts over. */
+struct grab_ctx
+{
+  int candidate; /* slot being confirmed, -1 = none */
+  int rounds;
+};
+
+static inline void bl_grab_reset(struct grab_ctx *g)
+{
+  g->candidate = -1;
+  g->rounds = 0;
+}
+
+static inline bool bl_grab_update(struct grab_ctx *g, const struct pouch_range *r, int n, bool spinning, int exclude,
+                                  int *slot, int32_t *mm)
+{
+  if (!spinning)
+  {
+    bl_grab_reset(g);
+    return false;
+  }
+  int best = -1;
+  for (int i = 0; i < n; i++)
+  {
+    if (r[i].lives > 0 && r[i].slot != exclude && (best < 0 || r[i].mm < r[best].mm))
+    {
+      best = i;
+    }
+  }
+  if (best >= 0 && r[best].mm <= GRAB_DISTANCE_MM)
+  {
+    if (g->candidate != r[best].slot)
+    {
+      g->candidate = r[best].slot;
+      g->rounds = 0;
+    }
+    if (++g->rounds >= GRAB_CONFIRM_ROUNDS)
+    {
+      *slot = r[best].slot;
+      *mm = r[best].mm;
+      return true;
+    }
+    return false;
+  }
+  bool heard = false;
+  for (int i = 0; i < n; i++)
+  {
+    heard = heard || r[i].slot == g->candidate;
+  }
+  if (g->candidate < 0 || heard)
+  {
+    bl_grab_reset(g); /* heard but not close (or nobody to confirm): over */
+  }
+  return false;
 }
 
 /* ---------------------------------------------------------------------------

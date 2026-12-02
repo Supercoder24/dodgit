@@ -82,6 +82,17 @@ RAW_CAPTURE_FIXTURES = [
      "carried, dropped at ~7 s (free fall 0.5 s, bounces), picked up at ~9.3 s"),
     ("cap_person", "ball_20261130_145048.csv", 1, 2,
      "lying still until 7.7 s, picked up, thrown at ~9 s, bounces and rolls, lying still from 11 s"),
+    # Player Test 5 (2026-12-02, data/ball_20261202_164221.csv): two fast-spin throws whose hit was missed (|a| 1.8-2.6 g
+    # for the whole flight) and a pick-up of a bouncing ball.
+    ("cap_spin_hit", "ball_20261202_164221.csv", 4, 1,
+     "throw 5, ~6 m, fast spin (|a| 2.1-2.6 g in flight): thrown at 2.7 s, real impacts of 38 g at about 3.0-3.5 s that the old "
+     "re-arm rule did not report, the first reported one at 3.9 s"),
+    ("cap_spin_noise", "ball_20261202_164221.csv", 5, 1,
+     "throw 7, ~6 m, fast spin (|a| 1.5-2.6 g): thrown at 5.8 s, 2.5 g noise at 6.0 s (no impact: the ball is 1.9 m from "
+     "the target), the real impacts (20 g) at about 6.9 s"),
+    ("cap_bounce_pickup", "ball_20261202_164221.csv", 3, 1,
+     "hit at 2.2 s (ball bounces, 18 g), then picked up by the player who was hit while still bouncing (grab at ~5 s), "
+     "thrown at ~6.5 s (29 g impact at 7.5 s), lying still from ~13 s"),
 ]
 STATUS_FIXTURE = "status_rest"
 # The ball logs the BURST fixtures and the resting STATUS stretches come from. Only these files: a new

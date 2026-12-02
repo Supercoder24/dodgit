@@ -11,12 +11,15 @@ from helpers import COURT, carry, check_consistent, start_game, throw
 # ---------------------------------------------------------------------------------------------------
 
 
-def classify_with_silence(w, silent_rounds):
+def classify_with_silence(w, silent_rounds, silent_since_throw=False):
     start_game(w, 3)
     t = carry(w, w.now + 0.05, (COURT[1][0] + 0.4, COURT[1][1])) + 1.0
     w.run_until(t)
     w.check_eq(w.ball_state(), "Ready", "ball state before the throw")
     t_imp = throw(w, t, (6.0 - 0.1, 0.0), flight=0.7)
+    if silent_since_throw:
+        # the target is never heard from the throw on: nothing says it was near
+        w.drop("RESPONSE", src=2, dst=BALL, count=-1, t0=t, t1=t_imp + 2.0)
     # stop right when the ball's FSM sees the Hit (before its Classify rounds start) and make the target silent
     t_hit = w.run_until_log(BALL, "Thrown: Hit", 3.0)
     w.check(t_hit is not None, "the ball never saw the Hit event", nodes=[BALL])
@@ -42,11 +45,22 @@ def silent_two(w):
     w.check_eq({k: w.ball_lives(k) for k in (1, 2, 3)}, {1: 3, 2: 2, 3: 3}, "lives")
 
 
-@scenario("classify_pouch_silent_in_every_round_is_a_miss")
-def silent_all(w):
+@scenario("classify_pouch_silent_in_every_round_after_being_near_is_a_hit")
+def silent_all_near(w):
+    """Player Test 5, throw 2: the wearable the ball hits cannot be ranged. A pouch that read within CLASSIFY_SILENT_NEAR_MM
+    a moment ago (the Thrown re-checks) and answers no round of Classify() is taken to be touching the ball."""
     rule, t_imp = classify_with_silence(w, CFG.CLASSIFY_ROUNDS)
     w.check_eq(w.dropped(rule), CFG.CLASSIFY_ROUNDS, "RESPONSEs of the target dropped during Classify")
-    w.check(w.grep(BALL, r"Classify: no pouch within %d mm -> miss" % CFG.HIT_DISTANCE_MM), "a pouch that answered no round must not be hit", nodes=[BALL])
+    w.check(w.grep(BALL, r"Classify: 1 silent pouch"), "no 'silent pouch' decision", nodes=[BALL])
+    w.check(w.grep(BALL, r"Classify: HIT on slot %d" % w.ball_slot_of(2)), "a pouch that went silent right next to the ball was not hit", nodes=[BALL])
+    w.check_eq({k: w.ball_lives(k) for k in (1, 2, 3)}, {1: 3, 2: 2, 3: 3}, "lives")
+
+
+@scenario("classify_pouch_never_heard_is_a_miss")
+def silent_all_never_near(w):
+    """A pouch that answered no round of Classify() and has not been read near before is no hit (blocked, switched off)."""
+    rule, t_imp = classify_with_silence(w, CFG.CLASSIFY_ROUNDS, silent_since_throw=True)
+    w.check(w.grep(BALL, r"Classify: no pouch within %d mm -> miss" % CFG.HIT_DISTANCE_MM), "a pouch that was never heard near must not be hit", nodes=[BALL])
     w.check_eq({k: w.ball_lives(k) for k in (1, 2, 3)}, {1: 3, 2: 3, 3: 3}, "lives")
     w.check_eq(w.ball_state(), "Unheld", "ball state after the miss")
 
@@ -96,14 +110,14 @@ def thrower_silence(w, dist_m, silence_s):
 
 @scenario("thrower_silent_briefly_keeps_last_range")
 def silent_brief(w):
-    t = thrower_silence(w, 1.5, 0.05)  # 50 ms: shorter than THROWER_SILENT_MS
-    w.check_eq(w.ball_state(), "Ready", "a thrower that is silent for %d ms must keep its last range (1.5 m)" % 50)
+    t = thrower_silence(w, 1.2, 0.05)  # 50 ms: shorter than THROWER_SILENT_MS
+    w.check_eq(w.ball_state(), "Ready", "a thrower that is silent for %d ms must keep its last range (1.2 m)" % 50)
     w.check("Thrown" not in w.ball_path(t0=t), "one dropped round started Thrown")
 
 
 @scenario("thrower_silent_long_counts_as_far")
 def silent_long(w):
-    t = thrower_silence(w, 1.5, 0.6)
+    t = thrower_silence(w, 1.2, 0.6)
     w.check_eq(w.ball_path(t0=t)[:1], ["Thrown"], "a thrower silent for 600 ms while the ball spins is out of range -> Thrown")
 
 

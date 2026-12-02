@@ -26,6 +26,12 @@
 #define IMPACT_MG 2500           /* a Hit: |a| at or above this (one Hit per crossing; it must fall below 3/4
                                   * of it before the next one). The classifier reports every one of them; the
                                   * ball's state machine decides whether it matters (only in Thrown). */
+#define IMPACT_RISE_MG 1000      /* ... AND |a| must also be this far above the ball's own level of the moment (the mean
+                                  * of the samples 30-130 ms earlier): a ball spinning at 2 g (Player Test 5, throws 5
+                                  * and 7) touches 2.5 g with noise, and a real impact on top of it has to count.
+                                  * Smallest real hits seen: 2.5-3 g on a 1 g ball = 1.5-2 g above it. */
+#define IMPACT_BASE_MIN_AGE_MS 30 /* the baseline of the rise: samples this old ... */
+#define IMPACT_BASE_MAX_AGE_MS 130 /* ... up to this old */
 #define IMPACT_COOLDOWN_MS 300   /* a crossing this soon after a reported Hit is part of the same impact
                                   * (ringing, double bounce) and is not reported again. Kept short: a hit can
                                   * follow a throw within a second. */
@@ -141,9 +147,12 @@
                                   * (it only reacts to RESET while Listening) gets another chance */
 #define BUTTON_HOLD_MS 3000      /* a button press this long is a Reset (a shorter one is a "short press") */
 
-#define THROW_RANGE_MM (2 * PICKUP_DISTANCE_MM) /* Ready -> Thrown: the THROWER is farther than this (and
+#define THROW_RANGE_MM (3 * PICKUP_DISTANCE_MM / 2) /* Ready -> Thrown: the THROWER is farther than this (and
                                                  * the ball is Spinning). Derived from the pickup range: a
-                                                 * throw must travel at least this far before it lands. */
+                                                 * throw must travel at least this far before it lands, and
+                                                 * a wind-up (the arm reaches 1.0-1.2 m) must stay inside it.
+                                                 * Was 2 x PICKUP_DISTANCE_MM (2 m) until Player Test 5: with the
+                                                 * players 2.6 m apart Thrown began 83 ms before the impact. */
 #define THROW_TIMEOUT_MS 3500    /* Thrown -> Disarm(): no hit for this long */
 #define THROWN_RETURN_MS 1000    /* Thrown -> Ready: the closest alive pouch stayed within THROW_RANGE_MM this
                                   * long without a hit (throw cancelled, or the ball ended up near someone) */
@@ -163,6 +172,20 @@
 #define CLASSIFY_ROUNDS 3        /* Classify(): ranging rounds merged per pouch (a pouch heard in any round
                                   * counts, at its smallest distance): the pouch that was just hit is very
                                   * close and often silent in a single round */
+
+#define GRAB_DISTANCE_MM 300    /* Unheld -> Ready without Held: an alive pouch this close to a ball that reads Spinning ... */
+#define GRAB_CONFIRM_ROUNDS 3   /* ... for this many rounds (a round without an answer from it does not count either way: a
+                                 * pouch that close is silent in a fair share of the rounds). A ball that is still bouncing in
+                                 * somebody's hands reads Spinning for seconds (Player Test 5: 10.7 s), and Held never
+                                 * comes. A bouncing ball leaves a pouch within 0.3 s. */
+#define GRAB_EXCLUDE_MS 3000    /* ... but not the pouch that was hit in the last this long: the ball is bouncing at its feet */
+#define CLASSIFY_SILENT_NEAR_MM 1500 /* Classify(): a pouch that does not answer at all, but read this close or closer
+                                  * within CLASSIFY_SILENT_AGE_MS before, is treated as touching the ball
+                                  * (TOO_CLOSE_MM): ranging fails when ball and pouch nearly touch, so a ball that
+                                  * hits the wearable itself makes it go silent (Player Test 5, throw 2: 829 mm,
+                                  * then silence, then 73 mm after the bounce). A ball at 8 m/s covers 1.5 m in
+                                  * ~190 ms. */
+#define CLASSIFY_SILENT_AGE_MS 500   /* ... and the last reading of it was not older than this */
 
 /* ---- Logging (compile-time switches; 1 = on, 0 = compiled out) -------------- *
  * A disabled category costs nothing: no formatting, no console print, no Bluetooth queue slot.

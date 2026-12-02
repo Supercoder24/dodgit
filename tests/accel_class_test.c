@@ -356,7 +356,10 @@ static void burst(const char *name, struct trace *tr, struct replay *rp)
   /* Every window has its threshold crossing reported as one Hit, at the crossing, never inside the
    * cooldown of another one. */
   long t_trigger = (long)tr->t[0] + tr->trigger_t;
-  assert(count_hits(rp, t_trigger - 40, t_trigger + 40) == 1);
+  /* The one exception: 20261119_150548 #7 is a swing ramp (|a| climbs smoothly through 2.5 g, no jump: 11/19 analysis),
+   * which is not a rise of IMPACT_RISE_MG above the ball's own level and so no Hit event any more. */
+  bool ramp = strstr(name, "150548_r1_s07") != NULL;
+  assert(count_hits(rp, t_trigger - 40, t_trigger + 40) == (ramp ? 0 : 1));
   long last_hit = -1000000;
   for (size_t i = 0; i < tr->n; i++)
   {
@@ -912,6 +915,83 @@ static void test_pickup_reaches_ready(void)
   free_replay(&rp);
 }
 
+/* Player Test 5 (2026-12-02): fast-spin throws, |a| 1.5-2.6 g for the whole flight. With the plain 2.5 g / 1.875 g
+ * rule the real 38 g impacts were not reported at all (|a| never fell below 1.875 g to re-arm) and a 2.5 g flutter of
+ * the spin level was reported as the impact instead. The Hit event has to see the first, and not the second. */
+static void test_spin_hits(void)
+{
+  struct trace tr;
+  struct replay rp;
+
+  /* cap_spin_hit: thrown at 2.7 s, 10.8 g at 3.06 s, 37.5 g at 3.44 s, 9.4 g at 3.87 s (the first one the old rule
+   * reported). The first Hit after the throw is the impact at 3.06 s or earlier, not the one 0.8 s later. */
+  load_trace("cap_spin_hit", &tr);
+  replay_trace(&tr, &rp);
+  long t0 = (long)tr.t[0];
+  long first = -1;
+  for (size_t i = 0; i < rp.n; i++)
+  {
+    if (rp.hit[i] && (long)tr.t[i] >= t0 + 2700)
+    {
+      first = (long)tr.t[i];
+      break;
+    }
+  }
+  assert(first >= 0 && first < t0 + 3150);
+  assert(count_hits(&rp, t0 + 3300, t0 + 3600) == 1); /* and the 37.5 g one, 0.38 s later */
+  free_trace(&tr);
+  free_replay(&rp);
+
+  /* cap_spin_noise: thrown at 5.8 s, the spin level touches 2.5 g at 6.0 s (no impact), the ball passes the target
+   * and hits at 6.26 s (28 g). No Hit in 5.8-6.2 s, a Hit of 20 g or more at 6.26 s. */
+  load_trace("cap_spin_noise", &tr);
+  replay_trace(&tr, &rp);
+  t0 = (long)tr.t[0];
+  assert(count_hits(&rp, t0 + 5800, t0 + 6200) == 0);
+  bool found = false;
+  for (size_t i = 0; i < rp.n; i++)
+  {
+    found = found || (rp.hit[i] && (long)tr.t[i] >= t0 + 6200 && (long)tr.t[i] < t0 + 6330 && rp.hit_mg[i] >= 20000);
+  }
+  assert(found);
+  free_trace(&tr);
+  free_replay(&rp);
+
+  /* The normal throws of 2026-11-30 and 12-02 (1 g level) report their impacts as before: every capture that had
+   * Hits keeps at least the big ones (> 8 g) */
+  const char *normal[] = {"cap_throws", "cap_person", "cap_drop", "cap_walk_b"};
+  for (int i = 0; i < 4; i++)
+  {
+    load_trace(normal[i], &tr);
+    replay_trace(&tr, &rp);
+    for (size_t k = 0; k < tr.n; k++)
+    {
+      /* a sample of 8 g or more that is 6 g above everything in the 100 ms before it is an impact: reported unless
+       * it is inside the cooldown of an earlier one */
+      if (tr.mg[k] >= 8000 && k > 40)
+      {
+        long lo = (long)tr.t[k] - 130, hi = (long)tr.t[k] - 30;
+        int64_t sum = 0;
+        int n = 0;
+        for (size_t j = 0; j < k; j++)
+        {
+          if ((long)tr.t[j] >= lo && (long)tr.t[j] <= hi)
+          {
+            sum += tr.mg[j];
+            n++;
+          }
+        }
+        if (n >= ACCEL_MIN_SAMPLES && tr.mg[k] - sum / n >= 6000)
+        {
+          assert(count_hits(&rp, (long)tr.t[k] - IMPACT_COOLDOWN_MS, (long)tr.t[k] + 1) >= 1);
+        }
+      }
+    }
+    free_trace(&tr);
+    free_replay(&rp);
+  }
+}
+
 /* ---- E: edge cases ------------------------------------------------------------------ */
 
 static void test_reset_and_unknown(void)
@@ -1039,6 +1119,10 @@ static void test_cooldown(void)
   assert(!g.last.hit && !g.last.hit_suppressed && g.hits == 2);
   gen_hold(&g, 30, 1000, 10);
   gen_sample(&g, 2900);
+  /* ... and 2.9 g is not 1 g above the ball's own 2 g level (a spinning ball's noise), 4.5 g is */
+  assert(!g.last.hit && g.hits == 2);
+  gen_hold(&g, 120, 2000, 10);
+  gen_sample(&g, 4500);
   assert(g.last.hit && g.hits == 3);
 
   /* A bump while held is a Hit (an event) and does not change the level. */
@@ -1109,6 +1193,7 @@ int main(int argc, char **argv)
   test_recorded_throws();
   test_flight_evidence();
   test_pickup_reaches_ready();
+  test_spin_hits();
   test_resting();
   test_held();
   test_reset_and_unknown();

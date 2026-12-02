@@ -425,6 +425,17 @@ uint32_t sys_rand32_get(void)
   return (uint32_t)(rng_next(&n->rng) >> 16);
 }
 
+int hwinfo_get_reset_cause(uint32_t *cause)
+{
+  *cause = RESET_POR;
+  return 0;
+}
+
+int hwinfo_clear_reset_cause(void)
+{
+  return 0;
+}
+
 ssize_t hwinfo_get_device_id(uint8_t *buffer, size_t length)
 {
   struct node *n = cur_node;

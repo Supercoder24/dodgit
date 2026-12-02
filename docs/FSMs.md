@@ -6,7 +6,7 @@ Every number below is a setting in [`shared/settings.h`](../shared/settings.h); 
 ## Gameplay assumptions
 Deliberate scope limits of the prototype, not bugs. They are why some impacts are ignored.
 * **No catches.** Players do not catch the ball. It is picked up from the ground or handed over deliberately. A catch is not detected as such: its impact spike would most likely be scored as a Hit on the catcher.
-* **No point-blank throws.** Ready never scores a Hit. Thrown is entered only when the ball is Spinning **and** the **thrower** is farther than `THROW_RANGE_MM` (2 × `PICKUP_DISTANCE_MM` = 2 m). A throw therefore has to travel more than 2 m before it lands: a shorter throw never enters Thrown, its impact is ignored, nobody loses a life, and the ball times out to Unheld. Only the thrower's range matters, so a player standing near the flight path does not block a throw. To allow shorter throws lower `PICKUP_DISTANCE_MM` (the throw range follows it) or decouple the two.
+* **No point-blank throws.** Ready never scores a Hit. Thrown is entered only when the ball is Spinning **and** the **thrower** is farther than `THROW_RANGE_MM` (1.5 × `PICKUP_DISTANCE_MM` = 1.5 m). A throw therefore has to travel more than 2 m before it lands: a shorter throw never enters Thrown, its impact is ignored, nobody loses a life, and the ball times out to Unheld. Only the thrower's range matters, so a player standing near the flight path does not block a throw. To allow shorter throws lower `PICKUP_DISTANCE_MM` (the throw range follows it) or decouple the two.
 * **No passes.** Players do not pass the ball in the air. Possession changes only by a deliberate hand-over, or when the ball ends up closer to another player's pouch than to the thrower's for a while (`THROWER_SWITCH_MS` in Ready, `THROWN_RETURN_MS` in Thrown).
 * **The short-throw detection window is short.** For a target 3 m away only the last ~1 m of the flight (about 0.1 s) counts as "beyond the throw range"; measure real flights with `LOG_RANGE` on and, if throws are missed, lower `THROW_RANGE_MM` or latch Spinning for a few hundred ms (Plan.md, Risk 6).
 
@@ -21,9 +21,9 @@ States: Off, Roll Call, **Unheld**, **Ready**, **Thrown**, **Hit**, Reset. `Disa
              │                                              │ timeout / Rest / Hit done / Reset
            Reset ◄── button held 3 s (any state but Roll Call)
 
-  Unheld ──pickup (alive pouch < 1 m, Held)──► Ready ──Spinning and thrower > 2 m──► Thrown
+  Unheld ──pickup (alive pouch < 1 m, Held)──► Ready ──Spinning and thrower > 1.5 m──► Thrown
   Ready  ──nobody in range / not Held and thrower out of pick-up range──► Unheld         Thrown ──Hit event or sensor stall──► Classify()
-  Thrown ──timeout / Rest──► Disarm()                   Thrown ──same pouch within 2 m for 1 s──► Ready
+  Thrown ──timeout / Rest──► Disarm()                   Thrown ──same pouch within 1.5 m for 1 s──► Ready
   Classify() ──miss──► Unheld   ──closest is the thrower──► Ready   ──closest is another pouch──► Hit ──► Disarm()
 ```
 
@@ -49,7 +49,7 @@ Nobody is holding the ball, so Hit events cannot register (they are drained and 
 ### Ready
 From: Unheld, `Disarm()`, `Classify()` (closest is the thrower), Thrown (return rule). To: Thrown, Unheld.
 A player holds the ball. Constantly ranging. **Hit events are ignored entirely** (the launch spike, bumps in the hand and point-blank throws are not hits).
-* **Thrown** (highest priority) when the ball is **Spinning** and the **thrower** is farther than `THROW_RANGE_MM` (2 m). Other pouches are not checked.
+* **Thrown** (highest priority) when the ball is **Spinning** and the **thrower** is farther than `THROW_RANGE_MM` (1.5 m). Other pouches are not checked.
 * **Unheld** when no alive pouch is within `THROW_RANGE_MM` for `READY_ORPHAN_MS` (1 s) without Spinning (somebody without a pouch is carrying the ball away), or when the ball is not Held for `READY_NOT_HELD_MS` (5 s) **while the thrower is beyond `PICKUP_DISTANCE_MM`** (put down or dropped, and the thrower walked away). While the thrower is within pick-up range the ball stays Ready whatever the accelerometer reads (Rest because it is held still, Spinning because the player fidgets or winds up slowly): a player who dropped it will pick it up again or walk away, and walking away starts the 5 s count. A ball left lying next to its thrower therefore stays Ready, which is accepted.
 * **Possession changes by timeout, not by a flip:** another alive pouch that has been closer to the ball than the current thrower for `THROWER_SWITCH_MS` (1 s) becomes the thrower. Two players standing close together do not swap it every round; a hand-over does. Only *evidence* interrupts the streak (the pouch was heard and is not closer, or another pouch is, or it was not heard at all for `THROWER_SWITCH_GRACE_MS` = 300 ms): a dropped round does not. This matters because a pouch is missing from about 8% of the rounds when it is within 300 mm of the ball (measured in `data/`), which is exactly the distance of a hand-over.
 * **Missing is not far:** a thrower that does not answer after a reading ≤ `TOO_CLOSE_MM` (300 mm) is treated as still right there (0 mm), because ranging fails when ball and pouch nearly touch: a held ball neither drops to Unheld nor counts as thrown. After a farther reading a short silence keeps the last range, and only a silence of `THROWER_SILENT_MS` (100 ms) or more counts as far away, so one dropped round while the ball spins cannot start Thrown.

@@ -103,7 +103,9 @@ struct accel_class
   struct accel_features feat;
   struct accel_run calm, notcalm, freefall, plateau, fly; /* how long each shape has lasted */
   uint32_t last_alive_t; /* last sample that showed a flying or landing ball: smooth, calm, or an impact */
-  bool gate;             /* hit hysteresis: |a| has been below 3/4 of IMPACT_MG since the last crossing */
+  bool gate;             /* level logic: |a| has been below 3/4 of IMPACT_MG since the last crossing */
+  bool hit_gate;         /* Hit event: re-armed since the last one (|a| below 3/4 of IMPACT_MG, or no longer
+                          * IMPACT_RISE_MG / 2 above the ball's own level) */
   bool crossed;          /* at least one crossing since the reset (last_cross_t is valid) */
   uint32_t last_cross_t;
   bool hit_seen;         /* at least one reported Hit since the reset (last_hit_t is valid) */

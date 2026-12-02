@@ -13,7 +13,7 @@ So each category has a `LOG_*` switch (`1` / `0`). `LOG_CAT(LOG_RANGE, "RANGE ..
 | Flag | Default | Lines | Rate |
 |------|---------|-------|------|
 | `LOG_STATE` | on | `State: A -> B (up=ms)`, `ROLLCALL new pouch` / `timeout`, the Reset summary, `Disarm:` / `Classify:` / `Thrown:` / `Pickup` / `Ready:` decisions, `HIT_ACK` / `HIT_UNACKED`, `Button:` | a few per minute |
-| `LOG_STATUS` | on | the `STATUS` line (state, pouches, accelerometer peak / min / level, `log_dropped`, `accel_errors`), every `STATUS_LOG_PERIOD_MS` (250 ms) | 4 / s |
+| `LOG_STATUS` | on | the `STATUS` line (state, pouches, accelerometer peak / min / level, `boot`, `log_dropped`, `accel_errors`), every `STATUS_LOG_PERIOD_MS` (250 ms) | 4 / s |
 | `LOG_RANGE` | off | `RANGE` line per pouch per ranging round, at most every `RANGE_LOG_PERIOD_MS` (200 ms) | up to 5 rounds / s x pouches (about 40 lines / s with 8) |
 | `LOG_MEMBERSHIP` | on | `MEMBER join` (new / known / table full), `MEMBER deleted`; on the pouch's console: phase changes. Events only | rare |
 | `LOG_REMEMBER` | off | every REMEMBER sent (ball) / received (pouch) | up to 8 / s on the ball |
@@ -26,8 +26,10 @@ The first measurement to take on hardware, before deciding the defaults for good
 
 ## STATUS
 ```
-STATUS <up ms> state=<state> pouches=<n> peak=<mg> mg min=<mg> mg level=<REST|HELD|SPINNING|UNKNOWN> level_ms=<ms> resets=<n> log_dropped=<n> accel_errors=<n>
+STATUS <up ms> state=<state> pouches=<n> peak=<mg> mg min=<mg> mg level=<REST|HELD|SPINNING|UNKNOWN> level_ms=<ms> resets=<n> boot=<cause> log_dropped=<n> accel_errors=<n>
 ```
+`boot=` is why the MCU last restarted (`hwinfo_get_reset_cause()`, read and cleared at boot, so it is the reason of THIS run's start and is repeated on every line because the Bluetooth log is not connected yet at boot): `POR` (power on), `BROWNOUT` (supply dip), `WATCHDOG`, `LOCKUP` (CPU lockup, i.e. a fault), `SOFTWARE` (a reset the firmware asked for), `PIN` (the reset button), joined with `+` if several are set, `NONE` / `OTHER`. The console also prints `Reset cause: ...` once at boot. Added 12/2 after four unexplained reboots (11/19, 11/30, Player Test 3 and the troubleshooting log after it); not yet seen on a board.
+
 `peak` / `min` are the largest / smallest \|a\| since the previous STATUS line (about 1000 mg when the ball sits still: a quick check that the accelerometer is alive; -1 = no sample, the sensor is stalled). `level` and `level_ms` are the classifier's current level and how long it has been that. `resets` counts accelerometer re-initializations, `log_dropped` the lines the Bluetooth log lost. `accel_errors` stays the last field: the monitor colors the line by it.
 
 ## Raw accelerometer capture (`LOG_ACCEL_RAW`)

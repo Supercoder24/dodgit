@@ -3,7 +3,8 @@
  * docs/Accelerometer.md for the data behind every threshold.
  *
  * Per sample:
- *  1. Hit: |a| >= IMPACT_MG, with hysteresis and a cooldown, reported as an edge event.
+ *  1. Hit: |a| >= IMPACT_MG and a rise above the ball's own level, with hysteresis and a cooldown, reported as an
+ *     edge event.
  *  2. Shape of the last ACCEL_WINDOW_MS of |a| (mean, mean absolute sample-to-sample difference,
  *     slow trend): ROUGH / CALM / SMOOTH / DRIFT / MIXED. A smooth stretch far from 1 g is judged on
  *     the shorter ACCEL_FAST_WINDOW_MS so that a release is seen quickly.
@@ -113,6 +114,35 @@ static bool window_stats(const struct accel_class *c, uint32_t span_ms, struct a
   f->mean_mg = sum / n;
   f->trend_mg = abs32(newer - older) / half;
   f->masd_mg = diffs / (n - 1);
+  return true;
+}
+
+/* The ball's own |a| level just before this sample: the mean of the samples IMPACT_BASE_MIN_AGE_MS to
+ * IMPACT_BASE_MAX_AGE_MS old (so the rise of the impact itself is not part of it). False if there are too few
+ * of them (right after a reset): then only the absolute threshold applies. */
+static bool baseline_mg(const struct accel_class *c, int32_t *base)
+{
+  int32_t sum = 0;
+  int32_t n = 0;
+
+  for (uint16_t age = 0; age < c->count; age++)
+  {
+    uint32_t a = since_ms(c->last_t, c->ring_t[ring_index(c, age)]);
+    if (a > IMPACT_BASE_MAX_AGE_MS)
+    {
+      break;
+    }
+    if (a >= IMPACT_BASE_MIN_AGE_MS)
+    {
+      sum += c->ring_mg[ring_index(c, age)];
+      n++;
+    }
+  }
+  if (n < ACCEL_MIN_SAMPLES)
+  {
+    return false;
+  }
+  *base = sum / n;
   return true;
 }
 
@@ -228,6 +258,7 @@ void accel_class_reset(struct accel_class *c)
 {
   *c = (struct accel_class){0};
   c->gate = true;
+  c->hit_gate = true;
 }
 
 struct accel_result accel_class_update(struct accel_class *c, uint32_t t, int32_t mg)
@@ -255,21 +286,40 @@ struct accel_result accel_class_update(struct accel_class *c, uint32_t t, int32_
   }
   c->last_t = t;
 
-  /* Hit: |a| >= IMPACT_MG once per crossing (it must fall below 3/4 of it to re-arm), and at most
-   * one reported per IMPACT_COOLDOWN_MS (ringing, double bounce). A crossing inside the cooldown is
-   * only flagged, but it still counts as "an impact is happening" for the level logic. No crossing
-   * counts while the sensor settles after a reset. */
+  /* Two things are derived from threshold crossings, with different rules on purpose:
+   *  - the LEVEL logic below (flight evidence: an impact, a smooth stretch right after one) keeps the plain rule
+   *    |a| >= IMPACT_MG once per crossing (re-armed below 3/4 of it): the thresholds of the level logic were fitted
+   *    on it;
+   *  - the reported HIT event (what Thrown waits for) needs more, because a spinning ball breaks the plain rule
+   *    both ways (Player Test 5): |a| must also be IMPACT_RISE_MG above the ball's own level (the mean of the
+   *    samples IMPACT_BASE_MIN_AGE_MS..IMPACT_BASE_MAX_AGE_MS earlier), so noise on a 2 g spin level is no impact,
+   *    and the Hit event re-arms when |a| is back below 3/4 of the threshold OR no longer stands out from the
+   *    ball's own level (the baseline has absorbed the impact after ~30 ms), so a real 38 g impact on top of a
+   *    spin that never falls below 1.9 g is still reported.
+   * At most one Hit is reported per IMPACT_COOLDOWN_MS (ringing, double bounce); a crossing inside the cooldown is
+   * only flagged. Nothing counts while the sensor settles after a reset. */
   bool crossing = false;
+  bool settled = since_ms(t, c->first_t) >= ACCEL_SETTLE_MS;
   if (mg < IMPACT_MG * 3 / 4)
   {
     c->gate = true;
   }
-  if (c->gate && mg >= IMPACT_MG && since_ms(t, c->first_t) >= ACCEL_SETTLE_MS)
+  if (c->gate && mg >= IMPACT_MG && settled)
   {
     crossing = true;
     c->gate = false;
     c->crossed = true;
     c->last_cross_t = t;
+  }
+  int32_t base = 0;
+  bool have_base = baseline_mg(c, &base);
+  if (!c->hit_gate && (mg < IMPACT_MG * 3 / 4 || (have_base && mg - base < IMPACT_RISE_MG / 2)))
+  {
+    c->hit_gate = true;
+  }
+  if (c->hit_gate && mg >= IMPACT_MG && (!have_base || mg - base >= IMPACT_RISE_MG) && settled)
+  {
+    c->hit_gate = false;
     r.hit_mg = mg;
     if (c->hit_seen && since_ms(t, c->last_hit_t) < IMPACT_COOLDOWN_MS)
     {

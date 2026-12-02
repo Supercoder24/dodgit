@@ -418,6 +418,112 @@ static void test_thrown(void)
   assert(!bl_thrown_round(&c, 10 * THROWN_RETURN_MS + 1, NULL, 0, &slot, &mm));
 }
 
+/* Player Test 5, throw 2: the ball hit the wearable itself, which then cannot be ranged (ball and pouch touching). */
+static void test_classify_silent_near(void)
+{
+  struct pouch_seen seen[MAX_POUCHES] = {0};
+  struct pouch_range round[] = {P(0, 829, 3), P(1, 4700, 3)};
+  struct pouch_range acc[MAX_POUCHES];
+  int n;
+
+  bl_seen_note(seen, 1000, round, 2);
+
+  /* classify rounds heard only the far pouch (slot 0 silent, read 829 mm 140 ms ago): slot 0 counts, at TOO_CLOSE_MM */
+  struct pouch_range heard[] = {P(1, 4700, 3)};
+  n = 1;
+  acc[0] = heard[0];
+  assert(bl_add_silent_near(acc, &n, MAX_POUCHES, seen, 1140, 1) == 1);
+  assert(n == 2 && acc[1].slot == 0 && acc[1].mm == TOO_CLOSE_MM && acc[1].lives == 3);
+  struct classify_decision d = bl_classify(acc, n, 1, 2);
+  assert(d.result == CLASSIFY_HIT && d.slot == 0);
+
+  /* ... but not if it was read farther than CLASSIFY_SILENT_NEAR_MM, not if the reading is old, not the thrower, and
+   * not a pouch that did answer in the rounds */
+  n = 1;
+  acc[0] = heard[0];
+  assert(bl_add_silent_near(acc, &n, MAX_POUCHES, seen, 1000 + CLASSIFY_SILENT_AGE_MS + 1, 1) == 0);
+  n = 1;
+  assert(bl_add_silent_near(acc, &n, MAX_POUCHES, seen, 1140, 0) == 0); /* slot 0 is the thrower */
+  struct pouch_range far_round[] = {P(0, CLASSIFY_SILENT_NEAR_MM + 1, 3)};
+  struct pouch_seen far_seen[MAX_POUCHES] = {0};
+  bl_seen_note(far_seen, 1000, far_round, 1);
+  n = 1;
+  assert(bl_add_silent_near(acc, &n, MAX_POUCHES, far_seen, 1100, 1) == 0);
+  n = 2;
+  acc[0] = (struct pouch_range)P(0, 700, 3);
+  acc[1] = heard[0];
+  assert(bl_add_silent_near(acc, &n, MAX_POUCHES, seen, 1140, 1) == 0 && n == 2 && acc[0].mm == 700);
+
+  /* nobody near before and nobody answering: still a miss */
+  struct pouch_seen none[MAX_POUCHES] = {0};
+  n = 0;
+  assert(bl_add_silent_near(acc, &n, MAX_POUCHES, none, 1000, 0) == 0 && n == 0);
+  assert(bl_classify(acc, n, 0, 2).result == CLASSIFY_NO_POUCH);
+}
+
+/* Player Test 5, throw 4: the ball is grabbed while it still bounces, so the level never reads Held. */
+static void test_grab_while_spinning(void)
+{
+  struct grab_ctx g;
+  int slot = -1;
+  int32_t mm = 0;
+  struct pouch_range near1[] = {P(1, 236, 3), P(0, 2100, 3)};
+  struct pouch_range silent[] = {P(0, 2098, 3)};
+  struct pouch_range near1b[] = {P(1, 12, 3), P(0, 2100, 3)};
+  struct pouch_range near1c[] = {P(1, 233, 3), P(0, 2100, 3)};
+
+  /* the 207 s stretch of the log: 236 mm, silent, 12 mm, 233 mm -> Ready on the third close round */
+  bl_grab_reset(&g);
+  assert(!bl_grab_update(&g, near1, 2, true, -1, &slot, &mm));
+  assert(!bl_grab_update(&g, silent, 1, true, -1, &slot, &mm));
+  assert(!bl_grab_update(&g, near1b, 2, true, -1, &slot, &mm));
+  assert(bl_grab_update(&g, near1c, 2, true, -1, &slot, &mm) && slot == 1 && mm == 233);
+
+  /* the level has to be Spinning (Held is the normal pick-up, Rest is a ball lying there) */
+  bl_grab_reset(&g);
+  for (int i = 0; i < 2 * GRAB_CONFIRM_ROUNDS; i++)
+  {
+    assert(!bl_grab_update(&g, near1, 2, false, -1, &slot, &mm));
+  }
+
+  /* a bouncing ball that leaves (answers farther) starts the count over */
+  struct pouch_range away[] = {P(1, 700, 3), P(0, 2100, 3)};
+  bl_grab_reset(&g);
+  bl_grab_update(&g, near1, 2, true, -1, &slot, &mm);
+  bl_grab_update(&g, near1, 2, true, -1, &slot, &mm);
+  assert(!bl_grab_update(&g, away, 2, true, -1, &slot, &mm));
+  assert(!bl_grab_update(&g, near1, 2, true, -1, &slot, &mm));
+  assert(!bl_grab_update(&g, near1, 2, true, -1, &slot, &mm));
+  assert(bl_grab_update(&g, near1, 2, true, -1, &slot, &mm));
+
+  /* the pouch that was just hit is excluded, and so is one without lives */
+  bl_grab_reset(&g);
+  for (int i = 0; i < 2 * GRAB_CONFIRM_ROUNDS; i++)
+  {
+    assert(!bl_grab_update(&g, near1, 2, true, 1, &slot, &mm));
+  }
+  struct pouch_range dead[] = {P(1, 100, 0)};
+  for (int i = 0; i < 2 * GRAB_CONFIRM_ROUNDS; i++)
+  {
+    assert(!bl_grab_update(&g, dead, 1, true, -1, &slot, &mm));
+  }
+
+  /* a different pouch becoming the closest restarts */
+  struct pouch_range other[] = {P(0, 100, 3), P(1, 150, 3)};
+  bl_grab_reset(&g);
+  bl_grab_update(&g, near1, 2, true, -1, &slot, &mm);
+  bl_grab_update(&g, near1, 2, true, -1, &slot, &mm);
+  assert(!bl_grab_update(&g, other, 2, true, -1, &slot, &mm));
+}
+
+/* The throw range (Player Test 5): players 2.3-2.6 m apart must still get into Thrown before the impact. */
+static void test_throw_range_value(void)
+{
+  assert(THROW_RANGE_MM == 3 * PICKUP_DISTANCE_MM / 2);
+  assert(THROW_RANGE_MM > 1200); /* the wind-up of an arm (about 1.0-1.2 m) must not start Thrown */
+  assert(THROW_RANGE_MM < 2300);
+}
+
 int main(void)
 {
   test_disarm();
@@ -428,6 +534,9 @@ int main(void)
   test_ready_orphan_and_not_held();
   test_ready_thrower_switch();
   test_thrown();
+  test_classify_silent_near();
+  test_grab_while_spinning();
+  test_throw_range_value();
   printf("ball_logic_test: OK\n");
   return 0;
 }
