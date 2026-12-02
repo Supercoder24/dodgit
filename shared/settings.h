@@ -151,7 +151,7 @@
                                   * and lies still) - no need to wait out THROW_TIMEOUT_MS */
 #define THROWN_RECHECK_MS 250    /* Thrown: one ranging round this often, otherwise the radio is idle */
 #define READY_ORPHAN_MS 1000     /* Ready -> Unheld: no alive pouch within THROW_RANGE_MM for this long */
-#define READY_NOT_HELD_MS 5000   /* Ready -> Unheld: accelerometer not Held for this long */
+#define READY_NOT_HELD_MS 5000   /* Ready -> Unheld: accelerometer not Held for this long AND the thrower beyond PICKUP_DISTANCE_MM */
 #define THROWER_SWITCH_MS 1000   /* Ready: another alive pouch must be closer than the thrower this long
                                   * to become the new thrower. Only evidence breaks the streak (the pouch was
                                   * heard and is not closer): a pouch is missing from ~8% of the rounds when it

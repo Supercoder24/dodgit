@@ -57,6 +57,22 @@ int main(void)
   assert(led_pattern_mask(&PAT_BALL_RESET, 0) == LED_ALL && led_pattern_mask(&PAT_BALL_RESET, LED_SLOW_MS) == LED_NONE);
   assert(PAT_BALL_READY.off_ms == 0 && PAT_BALL_THROWN.off_ms != 0 && PAT_BALL_READY.mask == PAT_BALL_THROWN.mask);
 
+  /* raw dump sweep: R, RG, G, GB, B, BR, then around again; every LED of the ball takes part */
+  assert(led_sweep_mask(0) == LED_RED);
+  assert(led_sweep_mask(LED_SWEEP_STEP_MS - 1) == LED_RED);
+  assert(led_sweep_mask(LED_SWEEP_STEP_MS) == (LED_RED | LED_GREEN));
+  assert(led_sweep_mask(2 * LED_SWEEP_STEP_MS) == LED_GREEN);
+  assert(led_sweep_mask(3 * LED_SWEEP_STEP_MS) == (LED_GREEN | LED_BLUE));
+  assert(led_sweep_mask(4 * LED_SWEEP_STEP_MS) == LED_BLUE);
+  assert(led_sweep_mask(5 * LED_SWEEP_STEP_MS) == (LED_BLUE | LED_RED));
+  assert(led_sweep_mask(6 * LED_SWEEP_STEP_MS) == LED_RED);
+  uint8_t seen = 0;
+  for (int i = 0; i < LED_SWEEP_STEPS; i++)
+  {
+    seen |= led_sweep_mask(i * LED_SWEEP_STEP_MS);
+  }
+  assert(seen == LED_ALL);
+
   printf("led_patterns_test: OK\n");
   return 0;
 }

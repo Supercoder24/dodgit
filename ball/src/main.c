@@ -144,6 +144,11 @@ static void leds_update(int64_t now)
   const struct led_pattern *p = &PAT_BALL_UNHELD;
   int64_t t = now; /* free-running pattern */
 
+  if (impact_raw_busy())
+  {
+    leds_show(led_sweep_mask(now)); /* the raw dump is being sent: the button press worked */
+    return;
+  }
   switch (state)
   {
   case STATE_OFF:
@@ -386,8 +391,8 @@ static void run_ready(void)
     enter_state(STATE_UNHELD);
     return;
   case READY_NOT_HELD:
-    LOG_CAT(LOG_STATE, "Ready: the ball was not Held for %d ms (put down or dropped) -> Unheld",
-            READY_NOT_HELD_MS);
+    LOG_CAT(LOG_STATE, "Ready: the ball was not Held and the thrower beyond %d mm for %d ms (put down or dropped) -> Unheld",
+            PICKUP_DISTANCE_MM, READY_NOT_HELD_MS);
     enter_state(STATE_UNHELD);
     return;
   case READY_STAY:

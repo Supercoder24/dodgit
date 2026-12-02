@@ -55,7 +55,7 @@ See [`../docs/FSMs.md`](../docs/FSMs.md#ball-main-fsm). Summary of what the code
 |-------|---------|---------------|------|
 | Roll Call | no (listens for JOIN) | - | short press / timeout, once >= 1 pouch registered -> `Disarm()` |
 | Unheld | every loop | level | alive pouch within `PICKUP_DISTANCE_MM` **and** level Held for `TRANSITION_CONFIRM_ROUNDS` rounds -> Ready (the pouch is the thrower) |
-| Ready | every loop | level (Hit events ignored) | level Spinning **and** the thrower beyond `THROW_RANGE_MM` -> Thrown; no alive pouch within `THROW_RANGE_MM` for `READY_ORPHAN_MS`, or not Held for `READY_NOT_HELD_MS` -> Unheld; another alive pouch closer than the thrower for `THROWER_SWITCH_MS` -> that pouch is the thrower |
+| Ready | every loop | level (Hit events ignored) | level Spinning **and** the thrower beyond `THROW_RANGE_MM` -> Thrown; no alive pouch within `THROW_RANGE_MM` for `READY_ORPHAN_MS`, or not Held for `READY_NOT_HELD_MS` **with the thrower beyond `PICKUP_DISTANCE_MM`** -> Unheld (within pick-up range it stays Ready); another alive pouch closer than the thrower for `THROWER_SWITCH_MS` -> that pouch is the thrower |
 | Thrown | one round every `THROWN_RECHECK_MS`, otherwise radio idle | Hit / stall events, level | Hit or sensor stall -> `Classify()`; `THROW_TIMEOUT_MS` or Rest for `THROWN_REST_MS` -> `Disarm()`; the same alive pouch the closest within `THROW_RANGE_MM` for `THROWN_RETURN_MS` -> Ready with it as the thrower |
 | Hit | HIT message + wait for the acknowledgment | - | ack, or `HIT_ACK_TIMEOUT_MS` -> `Disarm()` |
 | Reset | RESET broadcast (every `RESET_RETRY_MS`, later every `RESET_KEEPALIVE_MS`); JOINs accepted | - | after `RESET_WINDOW_MS` -> Roll Call (table empty or a new pouch joined) or `Disarm()` |
@@ -76,6 +76,7 @@ One color at a time, steady vs. blinking (the patterns are data in [`../shared/l
 | Thrown | red fast blink (4 Hz) |
 | Hit | red + blue steady while informing (at most 1 s) |
 | Reset | all four LEDs blink together (0.5 s on / 0.5 s off) for the whole Reset window |
+| Raw dump (builds with `LOG_ACCEL_RAW`) | whatever the state, the LEDs sweep red, red+green, green, green+blue, blue, blue+red, red... (150 ms a step) from the button press until the dump is sent (about 15 s), then the state's own pattern again |
 
 Color families: green = idle, red = armed, blue = setup. led0 green (D9), led1 + led2 red (D12, D11, always lit together), led3 blue (D10). Whether all four are visible from inside the assembled ball, and their brightness outdoors, has to be checked on hardware (Plan.md, E5).
 
@@ -103,7 +104,7 @@ With exactly one pouch registered the thrower is always the closest pouch, so th
 
 Remember the rules of the game: a throw is only recognized when the ball is Spinning **and** the thrower's pouch is more than `THROW_RANGE_MM` (2 m) away, and hits only count in Thrown. Suggested bench run (ball on USB or battery with the monitor running, pouch on battery and left on a chair):
 1. Power the ball, then the pouch (or the other way round): expect `ROLLCALL new pouch ... -> slot 0` and `MEMBER join`. Press the button on the ball: `Disarm: ... -> Unheld` (green) if the ball lies on the table, or `-> Ready` (red) if you hold it within 1 m of the pouch.
-2. Lift the ball within 1 m of the pouch: the ball shows level `HELD` and goes `Pickup by slot 0` -> Ready (red). Put it back down and wait: `Ready: the ball was not Held for 5000 ms` -> Unheld.
+2. Lift the ball within 1 m of the pouch: the ball shows level `HELD` and goes `Pickup by slot 0` -> Ready (red). Put it back down next to the pouch: it stays Ready (the thrower is within pick-up range). Put it down and walk more than 1 m away from it and wait: `Ready: the ball was not Held and the thrower beyond 1000 mm for 5000 ms` -> Unheld.
 3. Reboot the pouch (switch it off and on): within about a second it is Joined again with the same slot and lives (`MEMBER phase ...` on its console).
 4. Pick the ball up near the pouch, walk more than 2 m away holding it, and throw it back towards the pouch so that it lands within 0.9 m of it: `thrown` (level `SPINNING`, thrower beyond 2000 mm) -> Thrown (red blinking), then `Thrown: Hit ... mg -> Classify`, `Classify: HIT on slot 0 ... lives left 2`, `HIT_ACK`; the pouch loses a life and shows the all-LED flash. Bounces right after the first impact must not cost a second life (the ball waits in Unheld until it is picked up).
 5. Throw it so that it lands more than 0.9 m from the pouch: `Classify: no pouch within 900 mm -> miss` -> Unheld. A throw that never gets beyond 2 m does not enter Thrown at all, and its impact is ignored.

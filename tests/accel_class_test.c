@@ -854,8 +854,9 @@ static long simulate_pickup(const struct trace *tr, const struct replay *rp, int
     }
     else
     {
-      /* Ready -> Unheld: not Held for READY_NOT_HELD_MS (Thrown is not simulated) */
-      if (held)
+      /* Ready -> Unheld: not Held for READY_NOT_HELD_MS with the thrower beyond pick-up range (Thrown is not
+       * simulated) */
+      if (held || pouch_mm <= PICKUP_DISTANCE_MM)
       {
         not_held_since = -1;
       }

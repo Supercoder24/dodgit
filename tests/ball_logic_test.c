@@ -208,26 +208,43 @@ static void test_ready_orphan_and_not_held(void)
   ready(&c, 0, dead_near, 2, true, false);
   assert(ready(&c, READY_ORPHAN_MS, dead_near, 2, true, false) == READY_ORPHAN);
 
-  /* not Held for READY_NOT_HELD_MS -> Unheld; Held again restarts it */
+  /* not Held for READY_NOT_HELD_MS with the thrower beyond pick-up range -> Unheld; Held again restarts it */
   bl_ready_enter(&c, 0, 400);
+  struct pouch_range away[] = {P(0, PICKUP_DISTANCE_MM + 1, 3)};
+  assert(ready(&c, 0, away, 1, false, false) == READY_STAY);
+  assert(ready(&c, READY_NOT_HELD_MS - 1, away, 1, false, false) == READY_STAY);
+  assert(ready(&c, READY_NOT_HELD_MS, away, 1, false, false) == READY_NOT_HELD);
+  bl_ready_enter(&c, 0, 400);
+  ready(&c, 0, away, 1, false, false);
+  ready(&c, 4000, away, 1, true, false);
+  assert(ready(&c, 4000 + READY_NOT_HELD_MS - 1, away, 1, false, false) == READY_STAY);
+
+  /* the thrower within pick-up range (the ball held still or fidgeted with): never Unheld, however
+   * long, whether the level reads Rest or Spinning */
   struct pouch_range here[] = {P(0, 300, 3)};
-  assert(ready(&c, 0, here, 1, false, false) == READY_STAY);
-  assert(ready(&c, READY_NOT_HELD_MS - 1, here, 1, false, false) == READY_STAY);
-  assert(ready(&c, READY_NOT_HELD_MS, here, 1, false, false) == READY_NOT_HELD);
+  struct pouch_range edge[] = {P(0, PICKUP_DISTANCE_MM, 3)};
+  bl_ready_enter(&c, 0, 400);
+  for (int64_t t = 0; t <= 4 * READY_NOT_HELD_MS; t += 200)
+  {
+    assert(ready(&c, t, here, 1, false, false) == READY_STAY);
+    assert(ready(&c, t + 100, edge, 1, false, true) == READY_STAY);
+  }
+
+  /* walking out of range starts the count from that round, coming back stops it */
   bl_ready_enter(&c, 0, 400);
   ready(&c, 0, here, 1, false, false);
-  ready(&c, 4000, here, 1, true, false);
-  assert(ready(&c, 4000 + READY_NOT_HELD_MS - 1, here, 1, false, false) == READY_STAY);
-
-  /* Spinning inside the throw range is "not Held" too: after READY_NOT_HELD_MS it is Unheld
-   * (a point-blank throw is not a throw; its impact is ignored) */
+  ready(&c, 3 * READY_NOT_HELD_MS, away, 1, false, false);
+  assert(ready(&c, 4 * READY_NOT_HELD_MS - 1, away, 1, false, false) == READY_STAY);
+  assert(ready(&c, 4 * READY_NOT_HELD_MS, away, 1, false, false) == READY_NOT_HELD);
   bl_ready_enter(&c, 0, 400);
-  ready(&c, 0, here, 1, false, true);
-  assert(ready(&c, READY_NOT_HELD_MS, here, 1, false, true) == READY_NOT_HELD);
+  ready(&c, 0, away, 1, false, false);
+  ready(&c, 4000, here, 1, false, false);
+  assert(ready(&c, 4000 + READY_NOT_HELD_MS, away, 1, false, false) == READY_STAY);
+  assert(ready(&c, 4000 + 2 * READY_NOT_HELD_MS, away, 1, false, false) == READY_NOT_HELD);
 
-  /* ... but a real throw wins when both apply */
+  /* a real throw wins when both apply */
   bl_ready_enter(&c, 0, 400);
-  ready(&c, 0, here, 1, false, true);
+  ready(&c, 0, away, 1, false, true);
   struct pouch_range far0[] = {P(0, THROW_RANGE_MM + 1, 3)};
   assert(ready(&c, READY_NOT_HELD_MS, far0, 1, false, true) == READY_THROWN);
 }

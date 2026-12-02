@@ -164,7 +164,7 @@ struct ready_ctx
   int64_t candidate_since;  /* ... since (the start of the streak) */
   int64_t candidate_seen;   /* ... and the last round that showed it closer */
   int64_t orphan_since;     /* nobody alive within THROW_RANGE_MM (and not Spinning) since, or -1 */
-  int64_t not_held_since;   /* the accelerometer has not read Held since, or -1 */
+  int64_t not_held_since;   /* not Held AND the thrower beyond PICKUP_DISTANCE_MM since, or -1 */
 };
 
 enum ready_result
@@ -172,7 +172,7 @@ enum ready_result
   READY_STAY,
   READY_THROWN,    /* Spinning and the thrower beyond THROW_RANGE_MM -> Thrown */
   READY_ORPHAN,    /* nobody alive in range for READY_ORPHAN_MS: somebody without a pouch carries the ball -> Unheld */
-  READY_NOT_HELD,  /* not Held for READY_NOT_HELD_MS: put down or dropped -> Unheld */
+  READY_NOT_HELD,  /* not Held and the thrower out of pick-up range for READY_NOT_HELD_MS: put down -> Unheld */
 };
 
 static inline void bl_ready_enter(struct ready_ctx *c, int thrower, int32_t mm)
@@ -221,7 +221,11 @@ static inline int32_t bl_thrower_mm(struct ready_ctx *c, int64_t now, const stru
  *    closer, or another pouch is, or it was not heard for THROWER_SWITCH_GRACE_MS. A dropped round of
  *    the candidate or of the thrower does not. The caller sees it as a changed ctx->thrower.
  *  - Unheld: nobody alive within THROW_RANGE_MM for READY_ORPHAN_MS without Spinning, or not Held for
- *    READY_NOT_HELD_MS (Spinning is "not Held" too, but Thrown wins when both apply). */
+ *    READY_NOT_HELD_MS WHILE the thrower is beyond PICKUP_DISTANCE_MM (put down, or dropped, and the
+ *    thrower walked away). Spinning is "not Held" too, but Thrown wins when both apply. While the thrower
+ *    is within pick-up range the ball stays Ready whatever the accelerometer reads: a player who holds
+ *    the ball still (Rest) or fidgets with it (Spinning) before a throw has not let go of it, and one who
+ *    dropped it will pick it up again or walk away (the range then starts the count). */
 static inline enum ready_result bl_ready_update(struct ready_ctx *c, int64_t now,
                                                 const struct pouch_range *r, int n, bool held,
                                                 bool spinning)
@@ -277,7 +281,7 @@ static inline enum ready_result bl_ready_update(struct ready_ctx *c, int64_t now
   {
     c->orphan_since = now;
   }
-  if (held)
+  if (held || thrower_mm <= PICKUP_DISTANCE_MM)
   {
     c->not_held_since = -1;
   }

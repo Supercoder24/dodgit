@@ -51,10 +51,22 @@ def pickup_rules(w):
     took = ln[-1].t - t3
     w.check(took < 0.5, "the pick-up took %.2f s to be recognized" % took)
     w.check_eq(w.led_at(BALL, w.now), LED_RED, "ball LED in Ready")
-    # put down again (Rest) next to the pouch: Ready -> Unheld after READY_NOT_HELD_MS
+    # held still (Rest) next to the pouch: the thrower is in pick-up range, so Ready stays however long it takes
     w.accel(w.now + 0.05, REST)
-    w.run_until(w.now + CFG.READY_NOT_HELD_MS / 1000.0 + 1.0)
-    w.check_eq(w.ball_state(), "Unheld", "ball state after the ball was put down")
+    w.run_until(w.now + 2 * CFG.READY_NOT_HELD_MS / 1000.0)
+    w.check_eq(w.ball_state(), "Ready", "ball state after the ball was held still for twice READY_NOT_HELD_MS")
+    # ... and the same for a ball that reads Spinning in the hand (fidgeting, a slow wind-up)
+    w.accel(w.now + 0.05, SPINNING)
+    w.run_until(w.now + 2 * CFG.READY_NOT_HELD_MS / 1000.0)
+    w.check_eq(w.ball_state(), "Ready", "ball state after the ball read Spinning for twice READY_NOT_HELD_MS in the hand")
+    # put down beyond the pick-up range (1.5 m: still within throw range, so not an orphan) -> Unheld after READY_NOT_HELD_MS
+    w.accel(w.now + 0.05, REST)
+    a = w.pos(BALL, w.now + 0.05)
+    w.move(BALL, [(w.now + 0.05, a), (w.now + 0.5, near(2, 1.5))])
+    w.run_until(w.now + CFG.READY_NOT_HELD_MS / 1000.0 - 1.0)
+    w.check_eq(w.ball_state(), "Ready", "ball state 1 s before READY_NOT_HELD_MS after the thrower walked out of pick-up range")
+    w.run_until(w.now + 2.5)
+    w.check_eq(w.ball_state(), "Unheld", "ball state after the ball was put down out of pick-up range")
     check_consistent(w, (1, 2, 3), "after pick-up and put-down")
 
 
@@ -184,9 +196,12 @@ def hit_in_ready(w):
     w.run_until(t + 2.5)
     w.check_eq(w.ball_state(), "Ready", "ball state after Hit events while Held in Ready")
     w.check_eq(lives_of(w), {1: 3, 2: 3, 3: 3}, "nobody loses a life")
-    # and in Unheld
+    # and in Unheld (put down 1.5 m from the thrower: out of pick-up range, Ready times out)
     w.accel(w.now, REST)
-    w.run_until(w.now + CFG.READY_NOT_HELD_MS / 1000.0 + 1.0)
+    a = w.pos(BALL, w.now)
+    w.move(BALL, [(w.now, a), (w.now + 0.5, near(1, 1.5))])
+    w.run_until(w.now + CFG.READY_NOT_HELD_MS / 1000.0 + 1.5)
+    w.check_eq(w.ball_state(), "Unheld", "ball state after the put-down")
     t = w.now
     w.hit(t + 0.2, 9000)
     w.run_until(t + 1.0)

@@ -197,7 +197,7 @@ Ranging constantly. Thrower := closest alive pouch at entry.
 
 Transitions, in this priority order:
 1. `SPINNING` **and** the thrower is farther than `THROW_RANGE_MM` (2 × pickup range = 2 m) → **Thrown**.
-2. No alive pouch within throw range for `READY_ORPHAN_MS` without Spinning (someone without a pouch is carrying the ball away), or accel not `HELD` for `READY_NOT_HELD_MS` → **Unheld**. Your "and/or" is read as OR with a debounce; it must not override rule 1 (Spinning also means "not Held"). `READY_NOT_HELD_MS` can reuse `READY_STILL_TIMEOUT_MS` (5 s).
+2. No alive pouch within throw range for `READY_ORPHAN_MS` without Spinning (someone without a pouch is carrying the ball away), or accel not `HELD` for `READY_NOT_HELD_MS` **while the thrower is beyond `PICKUP_DISTANCE_MM`** → **Unheld** (12/2: the thrower within pick-up range keeps the ball in Ready whatever the level reads; see Refinement.md, Player Test 2). Your "and/or" is read as OR with a debounce; it must not override rule 1 (Spinning also means "not Held"). `READY_NOT_HELD_MS` can reuse `READY_STILL_TIMEOUT_MS` (5 s).
 
 Ready ignores `HIT` events entirely (the launch spike, bumps in the hand). Unlike today's code, an impact while still in Ready is **not** classified: point-blank throws are out of scope (Q5, option C; see [Gameplay assumptions](#gameplay-assumptions)).
 
@@ -319,7 +319,7 @@ Rough rates today (line lengths estimated, not measured): `STATUS` 4 lines/s; `R
 | `THROW_RANGE_MM` | 2 × `PICKUP_DISTANCE_MM` | derived, not independent; measured from the **thrower** only (Q19) |
 | `THROW_TIMEOUT_MS` | 3500 | replaces `ARMED_TIMEOUT_MS` |
 | `THROWN_RETURN_MS` | 1000 | closest pouch in range → Ready (same thrower, or possession change) |
-| `READY_ORPHAN_MS`, `READY_NOT_HELD_MS` | ~1000, 5000 | Ready → Unheld |
+| `READY_ORPHAN_MS`, `READY_NOT_HELD_MS` | ~1000, 5000 | Ready → Unheld (`READY_NOT_HELD_MS` only counts while the thrower is beyond `PICKUP_DISTANCE_MM`) |
 | `THROWER_SWITCH_MS` | 1000 | another pouch closer than the thrower this long → new thrower (replaces `THROWER_SWITCH_ROUNDS`) |
 | `LOG_*` flags and `*_LOG_PERIOD_MS` | see F2 | new "Logging" section |
 | `REMEMBER_PERIOD_MS` | 1000 | per pouch |

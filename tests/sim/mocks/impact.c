@@ -58,3 +58,4 @@ bool impact_log_line(char *buf, size_t size)
 }
 
 void impact_raw_capture(void) {}
+bool impact_raw_busy(void) { return false; }

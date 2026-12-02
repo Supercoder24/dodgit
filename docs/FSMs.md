@@ -22,7 +22,7 @@ States: Off, Roll Call, **Unheld**, **Ready**, **Thrown**, **Hit**, Reset. `Disa
            Reset ◄── button held 3 s (any state but Roll Call)
 
   Unheld ──pickup (alive pouch < 1 m, Held)──► Ready ──Spinning and thrower > 2 m──► Thrown
-  Ready  ──nobody in range / not Held──► Unheld         Thrown ──Hit event or sensor stall──► Classify()
+  Ready  ──nobody in range / not Held and thrower out of pick-up range──► Unheld         Thrown ──Hit event or sensor stall──► Classify()
   Thrown ──timeout / Rest──► Disarm()                   Thrown ──same pouch within 2 m for 1 s──► Ready
   Classify() ──miss──► Unheld   ──closest is the thrower──► Ready   ──closest is another pouch──► Hit ──► Disarm()
 ```
@@ -50,7 +50,7 @@ Nobody is holding the ball, so Hit events cannot register (they are drained and 
 From: Unheld, `Disarm()`, `Classify()` (closest is the thrower), Thrown (return rule). To: Thrown, Unheld.
 A player holds the ball. Constantly ranging. **Hit events are ignored entirely** (the launch spike, bumps in the hand and point-blank throws are not hits).
 * **Thrown** (highest priority) when the ball is **Spinning** and the **thrower** is farther than `THROW_RANGE_MM` (2 m). Other pouches are not checked.
-* **Unheld** when no alive pouch is within `THROW_RANGE_MM` for `READY_ORPHAN_MS` (1 s) without Spinning (somebody without a pouch is carrying the ball away), or when the ball is not Held for `READY_NOT_HELD_MS` (5 s: put down or dropped).
+* **Unheld** when no alive pouch is within `THROW_RANGE_MM` for `READY_ORPHAN_MS` (1 s) without Spinning (somebody without a pouch is carrying the ball away), or when the ball is not Held for `READY_NOT_HELD_MS` (5 s) **while the thrower is beyond `PICKUP_DISTANCE_MM`** (put down or dropped, and the thrower walked away). While the thrower is within pick-up range the ball stays Ready whatever the accelerometer reads (Rest because it is held still, Spinning because the player fidgets or winds up slowly): a player who dropped it will pick it up again or walk away, and walking away starts the 5 s count. A ball left lying next to its thrower therefore stays Ready, which is accepted.
 * **Possession changes by timeout, not by a flip:** another alive pouch that has been closer to the ball than the current thrower for `THROWER_SWITCH_MS` (1 s) becomes the thrower. Two players standing close together do not swap it every round; a hand-over does. Only *evidence* interrupts the streak (the pouch was heard and is not closer, or another pouch is, or it was not heard at all for `THROWER_SWITCH_GRACE_MS` = 300 ms): a dropped round does not. This matters because a pouch is missing from about 8% of the rounds when it is within 300 mm of the ball (measured in `data/`), which is exactly the distance of a hand-over.
 * **Missing is not far:** a thrower that does not answer after a reading ≤ `TOO_CLOSE_MM` (300 mm) is treated as still right there (0 mm), because ranging fails when ball and pouch nearly touch: a held ball neither drops to Unheld nor counts as thrown. After a farther reading a short silence keeps the last range, and only a silence of `THROWER_SILENT_MS` (100 ms) or more counts as far away, so one dropped round while the ball spins cannot start Thrown.
 * LEDs: red steady.

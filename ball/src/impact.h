@@ -84,4 +84,9 @@ bool impact_log_line(char *buf, size_t size);
  * a dump are not representative. */
 void impact_raw_capture(void);
 
+/* True from the button press that requested a capture until the dump has been sent and the ring records
+ * again (about 15 s); false when LOG_ACCEL_RAW is off. The ball sweeps its LEDs meanwhile, so a press that
+ * worked can be told from one that was ignored without looking at the terminal. */
+bool impact_raw_busy(void);
+
 #endif

@@ -124,6 +124,20 @@ static const struct led_pattern PAT_BALL_READY = {LED_RED, 1, 0};
 static const struct led_pattern PAT_BALL_THROWN = {LED_RED, LED_FAST_MS, LED_FAST_MS};
 static const struct led_pattern PAT_BALL_HIT = {LED_RED | LED_BLUE, 1, 0};
 static const struct led_pattern PAT_BALL_RESET = {LED_ALL, LED_SLOW_MS, LED_SLOW_MS}; /* for RESET_WINDOW_MS */
+/* Raw accelerometer dump in progress (development builds, LOG_ACCEL_RAW): ALL the LEDs sweep through
+ *   R -> RG -> G -> GB -> B -> BR -> R
+ * one step every LED_SWEEP_STEP_MS, so a button press that started a capture is visible from inside the
+ * ball without the terminal. It replaces the state's own pattern (and so also breaks the one-color rule)
+ * for as long as the dump runs; the ball's state itself is unchanged. */
+#define LED_SWEEP_STEPS 6
+#define LED_SWEEP_STEP_MS 150
+static inline uint8_t led_sweep_mask(int64_t t)
+{
+  static const uint8_t steps[LED_SWEEP_STEPS] = {LED_RED, LED_RED | LED_GREEN, LED_GREEN, LED_GREEN | LED_BLUE,
+                                                 LED_BLUE, LED_BLUE | LED_RED};
+  return steps[(t / LED_SWEEP_STEP_MS) % LED_SWEEP_STEPS];
+}
+
 /* Roll Call flashes: a new pouch registered (green), or a short press was ignored because nobody has
  * registered yet (red). A flash REPLACES the steady blue for LED_BALL_FLASH_MS (one color at a time). */
 #define LED_BALL_FLASH_MS 150

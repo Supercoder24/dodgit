@@ -644,3 +644,12 @@ void impact_raw_capture(void)
   atomic_cas(&raw_state, RAW_STATE_IDLE, RAW_STATE_REQUESTED); /* ignored unless idle */
 #endif
 }
+
+bool impact_raw_busy(void)
+{
+#if LOG_ACCEL_RAW
+  return atomic_get(&raw_state) != RAW_STATE_IDLE;
+#else
+  return false;
+#endif
+}
