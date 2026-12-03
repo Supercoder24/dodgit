@@ -1,0 +1,8 @@
+kind,up_ms,t_s,from_state,to_state
+start,168553,0.000,,Ready
+change,169591,1.038,Ready,Thrown
+change,170023,1.470,Thrown,Hit
+change,170075,1.522,Hit,Unheld
+change,174696,6.143,Unheld,Ready
+change,176483,7.930,Ready,Thrown
+change,176896,8.343,Thrown,Unheld

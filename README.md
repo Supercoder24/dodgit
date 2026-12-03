@@ -55,6 +55,9 @@ Main scripts for the ball (throwable) and pouch (wearable).
 Code used by both the ball and pouch: UWB protocol (joining, REMEMBER, timeslots, ranging, hit/reset), the table of pouches, the pouch FSM, LED patterns, logging switches, DS-TWR math, tunable settings. See [shared/README.md](shared/README.md).
 ### `tools/`
 Python scripts for interfacing with devices over bluetooth and/or logging data to `.csv` files in the `data/` folder. `ball_monitor.py` watches the ball's debug log over Bluetooth (see [Ball README](ball/README.md)); the accelerometer trace tools are described in [Accelerometer.md](docs/Accelerometer.md).
+The `plot_*.py` scripts and `export_snapshots.py` make the figures in `plots/`.
+### `plots/`
+Poster figures (raw accelerometer, impact close-up, ball state, ranging) of one recorded pair of throws, drawn from CSV snapshots of `data/` (`plots/data_snapshots/`) by the scripts in `tools/`. See [PLOTS.md](plots/PLOTS.md) for what each plot shows and how to make plots from another recording.
 ### `.vscode/`
 Environment setup and Extensions settings
 ### `modules/`
