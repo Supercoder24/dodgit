@@ -11,7 +11,7 @@ the LOG_* switches in shared/settings.h, see ball/README.md):
   ROLLCALL ...          a new pouch registered / Roll Call timeout
   MEMBER ...            JOIN answered, pouch deleted by a Reset (pouch phase changes are on the pouch's console)
   REMEMBER ...          every REMEMBER sent (LOG_REMEMBER, off by default)
-  STATUS ...            every 250 ms: state, pouches, accelerometer peak/min and level, log_dropped
+  STATUS ...            every 250 ms: state, pouchjes, accelerometer peak/min and level, log_dropped
   RANGE ...             one per pouch per ranging round (LOG_RANGE, off by default)
   ACCEL level / hit     the accelerometer classifier: Rest / Held / Spinning changes and Hit events
   ACCEL stalled ...     the accelerometer stopped delivering data and was re-initialized
@@ -19,6 +19,8 @@ the LOG_* switches in shared/settings.h, see ball/README.md):
   BURST ...             raw |a| samples (mg) around every threshold crossing (LOG_ACCEL_BURST, off by default)
   RAW ...               raw x/y/z capture dump (LOG_ACCEL_RAW, off by default)
   Disarm/Classify/Thrown/HIT/...   what the ball decided
+
+Example usage: `.venv/bin/python3 tools/ball_monitor.py --only status,state,hit,raw`
 """
 import argparse
 import asyncio

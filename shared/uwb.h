@@ -43,6 +43,10 @@ int uwb_ball_slot_lives(int slot);       /* lives the ball has recorded for slot
  * or not the pouch ever acknowledges. Returns the lives remaining, -1 if the slot is empty. */
 int uwb_ball_hit(int slot);
 
+/* Overwrite the lives the ball has recorded for `slot` (clamped to LIVES_MAX). Used by the ball's Game Over
+ * state to make the winner's pouch blink between two lives values. Returns the lives, -1 if the slot is empty. */
+int uwb_ball_set_lives(int slot, int lives);
+
 /* Send one REMEMBER (uid, slot, lives) if one is due (right after a ranging round that heard
  * nobody it first waits ~12 ms: the pouches are still waiting for a FINAL then). Call once per main-loop pass, BETWEEN radio
  * exchanges (it uses the radio). Each pouch gets one per REMEMBER_PERIOD_MS, as a trickle (one pouch

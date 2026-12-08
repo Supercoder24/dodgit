@@ -11,7 +11,7 @@ Deliberate scope limits of the prototype, not bugs. They are why some impacts ar
 * **The short-throw detection window is short.** For a target 3 m away only the last ~1 m of the flight (about 0.1 s) counts as "beyond the throw range"; measure real flights with `LOG_RANGE` on and, if throws are missed, lower `THROW_RANGE_MM` or latch Spinning for a few hundred ms (Plan.md, Risk 6).
 
 ## Ball Main FSM
-States: Off, Roll Call, **Unheld**, **Ready**, **Thrown**, **Hit**, Reset. `Disarm()` and `Classify()` are functions, not states: each ranges once and decides the next state.
+States: Off, Roll Call, **Unheld**, **Ready**, **Thrown**, **Hit**, Game Over, Reset. `Disarm()` and `Classify()` are functions, not states: each ranges once and decides the next state.
 
 ```
                        short press / ROLLCALL_TIMEOUT_MS
@@ -19,12 +19,13 @@ States: Off, Roll Call, **Unheld**, **Ready**, **Thrown**, **Hit**, Reset. `Disa
              ▲                                              ▲   └───► Ready   (alive pouch near AND Held)
              │ table empty, or a NEW pouch joined           │
              │                                              │ timeout / Rest / Hit done / Reset
-           Reset ◄── button held 3 s (any state but Roll Call)
+           Reset ◄── button held 3 s (any state but Roll Call), or Game Over after 10 s
 
   Unheld ──pickup (alive pouch < 1 m, Held)──► Ready ──Spinning and thrower > 1.5 m──► Thrown
   Ready  ──nobody in range / not Held and thrower out of pick-up range──► Unheld         Thrown ──Hit event or sensor stall──► Classify()
   Thrown ──timeout / Rest──► Disarm()                   Thrown ──same pouch within 1.5 m for 1 s──► Ready
   Classify() ──miss──► Unheld   ──closest is the thrower──► Ready   ──closest is another pouch──► Hit ──► Disarm()
+  Hit ──only one pouch has lives──► Game Over ──10 s──► Reset
 ```
 
 ### Off
@@ -70,8 +71,14 @@ From: `Classify()`. To: `Disarm()`. No ranging.
 * Sends HIT with the lives remaining until the pouch acknowledges that value, or `HIT_ACK_TIMEOUT_MS` (1 s) → `Disarm()` in both cases. A pouch that missed the HIT is corrected by the next REMEMBER (within about a second).
 * LEDs: red + blue steady while informing.
 
+### Game Over
+From: Hit (after the hit is acknowledged or timed out), when two or more pouches are in the table and exactly one still has lives. To: Reset.
+* The winner is the one pouch with lives. For `GAME_OVER_MS` (10 s) the ball flips its lives in its own table between `LIVES_MAX` (3) and `LIVES_MAX - 1` (2) every `GAME_OVER_BLINK_MS` (1 s) and sends each value with HIT, so the winner's pouch blinks two different colors (a drop to 2 also plays its hit effect). REMEMBER keeps repeating the current value.
+* No ranging, no impacts: the ball does nothing else. After `GAME_OVER_MS` it enters Reset by itself, so nobody has to press the button (holding it still resets at once). The Reset sets everybody's lives back to `LIVES_MAX`.
+* LEDs: as in Reset.
+
 ### Reset
-From: any state except Roll Call (button held for 3 s, fires while still held). To: Roll Call, `Disarm()`.
+From: any state except Roll Call (button held for 3 s, fires while still held), or Game Over (after 10 s). To: Roll Call, `Disarm()`.
 The **join window**: how a pouch that was switched on late joins without turning anything else off.
 1. All lives in the ball's table := `LIVES_MAX`; nobody has acknowledged yet.
 2. For the whole `RESET_WINDOW_MS` (3 s; not only until everybody has answered, and also with an empty table) the receiver is armed and takes whatever arrives: a RESET_ACK from a known slot, or a JOIN from a pouch without a slot.
@@ -86,6 +93,8 @@ LEDs: all four blink together (0.5 s on / 0.5 s off, 3 blinks in the 3 s window)
 ### Disarm() (function)
 Ranges once (up to `RANGE_ATTEMPTS` rounds if nobody answers). If an alive pouch is within `PICKUP_DISTANCE_MM` **and** the accelerometer reads Held → Ready (thrower = the closest alive pouch), otherwise → Unheld.
 The Held requirement matters: after a hit the ball is still bouncing within about a metre of the pouch it hit. Without it the ball would go straight back to Ready and a second bounce could score a second hit. A bouncing or resting ball waits in Unheld until somebody actually picks it up.
+
+**Exception: after a hit** (Hit state, acknowledged or timed out) the pouch that was hit becomes the thrower at once and the ball goes straight to Ready, without `Disarm()` (unless that pouch has no lives left). Player Test 6: the player who was just hit catches the ball and throws it back within about a second, before the ball ever reads Held or the grab in Unheld can fire, so about every other throw was lost. The double hit that the Held requirement prevents cannot come back: Ready ignores impacts, and an impact in a following Thrown with this pouch as the closest one is "closest is the thrower" -> Ready, not a hit. The pouch is entered at `TOO_CLOSE_MM` because a pouch that was just hit cannot be ranged.
 
 ### Classify() (function)
 Ranges `CLASSIFY_ROUNDS` (3) times and merges the rounds per pouch (a pouch heard in any round counts, at its smallest distance: the pouch that was just hit is very close to the ball and is silent in a single round about one time in ten), takes the **closest pouch, alive or not**, and decides:

@@ -1,6 +1,39 @@
 # Testing and Refinement Log
 Newest first. Entries before 12/2/2026 were reconstructed from the project's `.md` files, the git history and the logs in `data/`; none of them was written down at the time, so the **Setup** lines say what the files show, not what was planned, and nothing was labeled (see [Accelerometer.md](Accelerometer.md)). Where a number comes from a document it is named.
 
+## 12/7/2026
+
+### Outdoor Tests (in the field; four logged runs and one without data)
+#### Setup
+Outside in the field. Four logged runs plus a fifth without data (below). The players threw and hitting each other, no script: we played until something was not detected. 4 pouches in runs 1, 2 and 4, 3 in run 3. Times are local (the files name them in local time).
+
+| Run | File | Pouches | Throws (Ready -> Thrown) | Hits | Misses (no pouch within 900 mm) |
+|-----|------|---------|--------------------------|------|----------------------------------|
+| 1 | `ball_20261207_183735.csv` (18:37, 17 s, started mid-game) | 4 | 3 | 3 | 0 |
+| 2 | `ball_20261207_184206.csv` (18:42, 50 s) | 4 | 6 | 5 | 1 |
+| 3 | `ball_20261207_184532.csv` (18:45-18:50) | 3 | 15 | 4 | 10 |
+| 4 | `ball_20261207_190415.csv` (19:04-19:09) | 4 | 16 | 4 | 12 |
+
+(Counts are `State: Ready -> Thrown` and `Classify:` lines. Runs 3 and 4 also have `Thrown -> Unheld` and `Ready -> Unheld` transitions: 10 and 12 throws that were not hits.)
+
+#### What changed between the runs
+* **Before run 2:** Roll Call is shorter: `ROLLCALL_TIMEOUT_MS` 15 s -> 5 s ([settings.h](../shared/settings.h)). Runs 2-4 each left Roll Call by timeout within a few seconds of the pouches joining.
+* **After hit -> Ready (before run 4):** after a Hit the pouch that was hit becomes the thrower at once and the ball goes to Ready, not `Disarm()` ([FSMs.md](FSMs.md#disarm-function)). Runs 1-3 show `Hit -> Unheld` (old behavior); run 4 shows `Hit -> Ready` after all 4 hits, with `After hit: slot N (k lives left) is the thrower -> Ready` in the log.
+* `GRAB_EXCLUDE_MS` 3000 -> 750 (the pouch hit in the last this long cannot grab the ball). **The files do not show which run this was for:** it is not logged; the setting is in the working tree, not in a commit.
+* **Run 4 ran the Game Over code** (one pouch left with lives -> that pouch blinks 3/2 lives for 10 s -> Reset by itself; [FSMs.md](FSMs.md#game-over)), but the ball **rebooted unexpectedly** before the game reached its end, so run 4 contains no game over.
+* **Run 5 (no data collected):** another game with the same firmware, played to the end to check Game Over.
+
+#### Results
+* Hits were detected in all four logged runs, `log_dropped=0` in all of them. The reboot in run 4 is not visible in the STATUS fields (`boot=NONE`, `resets=0` throughout, as on 12/2).
+* **Game Over worked (run 5, observed, not logged):** the winner's pouch flashed white, then steady green, then white again, and so on for the 10 s, after which the ball reset by itself.
+* The "play until it fails" runs did not leave a failure in the logs that I could find from the state lines alone; what the players saw is not written down here. If a miss was seen, note the run and the time.
+* After-hit -> Ready (run 4): all 4 hits went straight to Ready with the hit pouch as the thrower; the log shows no double hit on the same pouch.
+
+#### Actions
+* The unexpected reboot in run 4 is open (like 11/19, 11/30 and 12/2).
+* Log a Game Over run, so the transition and the automatic Reset are in a file.
+* Label what was seen during each run next time (Open list below).
+
 ## 12/2/2026
 
 ### Outside Test 1

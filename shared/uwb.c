@@ -324,6 +324,16 @@ int uwb_ball_slot_lives(int slot)
 
 int uwb_ball_hit(int slot) { return members_hit(&tbl, slot); }
 
+int uwb_ball_set_lives(int slot, int lives)
+{
+  if (slot < 0 || slot >= MAX_POUCHES || !tbl.used[slot])
+  {
+    return -1;
+  }
+  tbl.lives[slot] = lives < 0 ? 0 : (lives > LIVES_MAX ? LIVES_MAX : lives);
+  return tbl.lives[slot];
+}
+
 void uwb_ball_idle(void)
 {
   radio_reset_state();

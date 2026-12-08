@@ -126,7 +126,7 @@
                                   * per axis), BURST logs clip at 32767; this only keeps the sums far from overflow */
 
 /* ---- Roll call and membership ---------------------------------------------- */
-#define ROLLCALL_TIMEOUT_MS 15000 /* leave Roll Call this long after the last NEW pouch registered */
+#define ROLLCALL_TIMEOUT_MS 5000 /* leave Roll Call this long after the last NEW pouch registered */
 #define JOIN_RETRY_MIN_MS 100     /* pouch re-sends JOIN after a random delay in this range
                                    * (also the delay before its very first JOIN after power-up) */
 #define JOIN_RETRY_MAX_MS 300
@@ -145,6 +145,9 @@
 #define RESET_RETRY_MS 200       /* Reset: the ball re-sends RESET this often until every pouch acknowledged */
 #define RESET_KEEPALIVE_MS 500   /* Reset: ... and this often afterwards, so a late pouch that missed one RESET
                                   * (it only reacts to RESET while Listening) gets another chance */
+#define GAME_OVER_MS 10000       /* Game Over (one pouch left with lives): how long the winner's pouch blinks before the
+                                  * ball enters Reset by itself */
+#define GAME_OVER_BLINK_MS 1000  /* Game Over: the winner's lives flip between LIVES_MAX and LIVES_MAX - 1 this often */
 #define BUTTON_HOLD_MS 3000      /* a button press this long is a Reset (a shorter one is a "short press") */
 
 #define THROW_RANGE_MM (3 * PICKUP_DISTANCE_MM / 2) /* Ready -> Thrown: the THROWER is farther than this (and
@@ -178,7 +181,7 @@
                                  * pouch that close is silent in a fair share of the rounds). A ball that is still bouncing in
                                  * somebody's hands reads Spinning for seconds (Player Test 5: 10.7 s), and Held never
                                  * comes. A bouncing ball leaves a pouch within 0.3 s. */
-#define GRAB_EXCLUDE_MS 3000    /* ... but not the pouch that was hit in the last this long: the ball is bouncing at its feet */
+#define GRAB_EXCLUDE_MS 750    /* ... but not the pouch that was hit in the last this long: the ball is bouncing at its feet */
 #define CLASSIFY_SILENT_NEAR_MM 1500 /* Classify(): a pouch that does not answer at all, but read this close or closer
                                   * within CLASSIFY_SILENT_AGE_MS before, is treated as touching the ball
                                   * (TOO_CLOSE_MM): ranging fails when ball and pouch nearly touch, so a ball that

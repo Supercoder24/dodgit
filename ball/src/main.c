@@ -12,6 +12,7 @@
  *   Ready     a player holds the ball.                            -> Thrown | Unheld
  *   Thrown    in flight, waiting for the accelerometer's Hit.     -> Classify() | Disarm() | Ready
  *   Hit       tell the pouch it lost a life.                      -> Disarm()
+ *   Game Over (only one pouch has lives left)                     -> Reset after GAME_OVER_MS
  *   Reset     (button held >= 3 s, any state except Roll Call)    -> Roll Call | Disarm()
  * Disarm() and Classify() are functions (one ranging round + a decision), not states:
  *   Disarm()   an alive pouch within pickup range AND the ball Held -> Ready, else Unheld
@@ -70,6 +71,7 @@ enum ball_state
   STATE_READY,
   STATE_THROWN,
   STATE_HIT,
+  STATE_GAME_OVER,
   STATE_RESET,
 };
 
@@ -83,11 +85,14 @@ static const char *state_name(enum ball_state s)
   case STATE_READY: return "Ready";
   case STATE_THROWN: return "Thrown";
   case STATE_HIT: return "Hit";
+  case STATE_GAME_OVER: return "Game Over";
   case STATE_RESET: return "Reset";
   }
   return "?";
 }
 
+/* Game Over: the winner's pouch is told LIVES_MAX and LIVES_MAX - 1 lives in turn (so it blinks two colors)
+ * for GAME_OVER_MS, then the ball resets by itself. */
 static enum ball_state state = STATE_OFF;
 static int64_t state_entered_ms;
 
@@ -97,6 +102,10 @@ static struct thrown_ctx thrown;  /* Thrown: timers */
 static int64_t thrown_next_recheck_ms; /* Thrown: when the next ranging re-check is due */
 static int hit_slot = -1;         /* pouch that was hit (set in Classify, used in Hit) */
 static int64_t hit_ms;            /* when (Classify's HIT) */
+static int winner_slot = -1;      /* Game Over: the last pouch with lives */
+static int64_t game_over_toggle_ms; /* Game Over: when the winner's lives flip next */
+static bool game_over_high;       /* Game Over: the winner currently shows LIVES_MAX */
+static int hit_lives_left;        /* lives the pouch has left after that hit */
 static struct grab_ctx grab;      /* Unheld: pick-up of a ball that still reads Spinning */
 static uint16_t hit_count;        /* hits since boot (log only) */
 static int confirm_rounds;        /* Unheld: consecutive rounds the pickup condition held */
@@ -137,6 +146,10 @@ static void enter_state(enum ball_state next)
   case STATE_RESET:
     uwb_ball_reset_start();
     break;
+  case STATE_GAME_OVER:
+    game_over_high = false; /* the first toggle (at once) shows LIVES_MAX */
+    game_over_toggle_ms = state_entered_ms;
+    break;
   case STATE_OFF:
   case STATE_UNHELD:
   case STATE_READY:
@@ -171,6 +184,7 @@ static void leds_update(int64_t now)
   case STATE_READY: p = &PAT_BALL_READY; break;
   case STATE_THROWN: p = &PAT_BALL_THROWN; break;
   case STATE_HIT: p = &PAT_BALL_HIT; break;
+  case STATE_GAME_OVER:
   case STATE_RESET:
     p = &PAT_BALL_RESET;
     t = now - state_entered_ms; /* the first blink starts immediately */
@@ -269,6 +283,44 @@ static void disarm(void)
   }
 }
 
+/* After a hit: the player who was just hit usually catches the ball and throws it straight back, often within a
+ * second (Player Test 6: about every other throw), before it ever reads Held or is close enough for the grab in
+ * run_unheld(). So a pouch that still has lives becomes the thrower at once. This does not bring back the double
+ * hit that the Held requirement of Disarm() prevents: Ready ignores impacts, and if the ball then leaves
+ * the pouch Spinning, Thrown classifies the next impact with this pouch as the thrower ("closest is the thrower"
+ * -> Ready), never as a second hit on it. A pouch out of lives cannot throw: normal Disarm(). The pouch just hit
+ * is touching the ball and cannot be ranged, so it is entered at TOO_CLOSE_MM (a silent thrower that close is
+ * assumed to be still there, see bl_thrower_mm()). */
+static void after_hit(void)
+{
+  /* Game over: two or more pouches took part and exactly one still has lives. */
+  int alive = 0, last = -1;
+  for (int i = 0; i < MAX_POUCHES; i++)
+  {
+    if (uwb_ball_slot_lives(i) > 0)
+    {
+      alive++;
+      last = i;
+    }
+  }
+  if (uwb_ball_pouch_count() >= 2 && alive == 1)
+  {
+    winner_slot = last;
+    LOG_CAT(LOG_STATE, "Game over: slot %d is the last pouch with lives", winner_slot);
+    enter_state(STATE_GAME_OVER);
+    return;
+  }
+  if (hit_lives_left > 0)
+  {
+    LOG_CAT(LOG_STATE, "After hit: slot %d (%d lives left) is the thrower -> Ready", hit_slot, hit_lives_left);
+    enter_ready(hit_slot, TOO_CLOSE_MM);
+  }
+  else
+  {
+    disarm();
+  }
+}
+
 /* Classify(): a few ranging rounds, merged; the closest pouch (alive or not) decides what the impact was. */
 static void classify(void)
 {
@@ -308,6 +360,7 @@ static void classify(void)
     hit_count++;
     /* The ball owns the lives: count the hit now, whether or not the pouch ever acknowledges. */
     int lives_left = uwb_ball_hit(hit_slot);
+    hit_lives_left = lives_left;
     LOG_CAT(LOG_STATE, "Classify: HIT on slot %d (%d mm), hit #%u, lives left %d", hit_slot, d.mm,
             hit_count, lives_left);
     enter_state(STATE_HIT);
@@ -503,12 +556,35 @@ static void run_hit(void)
   if (uwb_ball_send_hit(hit_slot) == 0)
   {
     LOG_CAT(LOG_STATE, "HIT_ACK slot %d hit #%u", hit_slot, hit_count);
-    disarm();
+    after_hit();
   }
   else if (k_uptime_get() - state_entered_ms >= HIT_ACK_TIMEOUT_MS)
   {
     LOG_CAT(LOG_STATE, "HIT_UNACKED slot %d hit #%u", hit_slot, hit_count);
-    disarm();
+    after_hit();
+  }
+}
+
+/* Game Over (same LEDs as Reset)
+ *   Every GAME_OVER_BLINK_MS the winner's lives flip between LIVES_MAX and LIVES_MAX - 1 in the ball's table and
+ *   are sent with HIT (acknowledged; REMEMBER repeats the current value). After GAME_OVER_MS the ball enters
+ *   Reset by itself: nobody has to press the button. Holding the button still resets at once. */
+static void run_game_over(void)
+{
+  int64_t now = k_uptime_get();
+
+  if (now - state_entered_ms >= GAME_OVER_MS)
+  {
+    LOG_CAT(LOG_STATE, "Game over: %d ms are up -> Reset", GAME_OVER_MS);
+    enter_state(STATE_RESET);
+    return;
+  }
+  if (now >= game_over_toggle_ms)
+  {
+    game_over_toggle_ms = now + GAME_OVER_BLINK_MS;
+    game_over_high = !game_over_high;
+    uwb_ball_set_lives(winner_slot, game_over_high ? LIVES_MAX : LIVES_MAX - 1);
+    (void)uwb_ball_send_hit(winner_slot); /* a lost one is corrected by the next REMEMBER */
   }
 }
 
@@ -703,6 +779,7 @@ int main(void)
     case STATE_READY: run_ready(); break;
     case STATE_THROWN: run_thrown(); break;
     case STATE_HIT: run_hit(); break;
+    case STATE_GAME_OVER: run_game_over(); break;
     case STATE_RESET: run_reset(); break;
     }
 

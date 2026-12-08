@@ -57,7 +57,8 @@ See [`../docs/FSMs.md`](../docs/FSMs.md#ball-main-fsm). Summary of what the code
 | Unheld | every loop | level | alive pouch within `PICKUP_DISTANCE_MM` **and** level Held for `TRANSITION_CONFIRM_ROUNDS` rounds -> Ready (the pouch is the thrower) |
 | Ready | every loop | level (Hit events ignored) | level Spinning **and** the thrower beyond `THROW_RANGE_MM` -> Thrown; no alive pouch within `THROW_RANGE_MM` for `READY_ORPHAN_MS`, or not Held for `READY_NOT_HELD_MS` **with the thrower beyond `PICKUP_DISTANCE_MM`** -> Unheld (within pick-up range it stays Ready); another alive pouch closer than the thrower for `THROWER_SWITCH_MS` -> that pouch is the thrower |
 | Thrown | one round every `THROWN_RECHECK_MS`, otherwise radio idle | Hit / stall events, level | Hit or sensor stall -> `Classify()`; `THROW_TIMEOUT_MS` or Rest for `THROWN_REST_MS` -> `Disarm()`; the same alive pouch the closest within `THROW_RANGE_MM` for `THROWN_RETURN_MS` -> Ready with it as the thrower |
-| Hit | HIT message + wait for the acknowledgment | - | ack, or `HIT_ACK_TIMEOUT_MS` -> `Disarm()` |
+| Hit | HIT message + wait for the acknowledgment | - | ack, or `HIT_ACK_TIMEOUT_MS` -> Ready with the pouch that was hit as the thrower (if it has lives left; else `Disarm()`) |
+| Game Over | the winner's pouch is told `LIVES_MAX` and `LIVES_MAX - 1` lives in turn (every `GAME_OVER_BLINK_MS`, 1 s), so it blinks two colors | - | after `GAME_OVER_MS` (10 s) -> Reset, by itself (the button hold still resets at once) |
 | Reset | RESET broadcast (every `RESET_RETRY_MS`, later every `RESET_KEEPALIVE_MS`); JOINs accepted | - | after `RESET_WINDOW_MS` -> Roll Call (table empty or a new pouch joined) or `Disarm()` |
 
 `Disarm()` ranges once (up to `RANGE_ATTEMPTS` rounds if nobody answers) and goes to Ready if an alive pouch is within `PICKUP_DISTANCE_MM` and the ball is Held, otherwise to Unheld. `Classify()` ranges `CLASSIFY_ROUNDS` times, merges the rounds per pouch (a pouch is missing from some rounds, the very close one that was just hit more often) and looks at the closest pouch, alive or not: nobody within `HIT_DISTANCE_MM` or the closest one is out of lives -> miss (Unheld); the thrower -> Ready; another pouch -> Hit.
@@ -75,6 +76,7 @@ One color at a time, steady vs. blinking (the patterns are data in [`../shared/l
 | Ready | red steady (armed) |
 | Thrown | red fast blink (4 Hz) |
 | Hit | red + blue steady while informing (at most 1 s) |
+| Game Over | same as Reset (all four LEDs blink together) for `GAME_OVER_MS`; the winner's pouch blinks between its 3-life and 2-life colors |
 | Reset | all four LEDs blink together (0.5 s on / 0.5 s off) for the whole Reset window |
 | Raw dump (builds with `LOG_ACCEL_RAW`) | whatever the state, the LEDs sweep red, red+green, green, green+blue, blue, blue+red, red... (150 ms a step) from the button press until the dump is sent (about 15 s), then the state's own pattern again |
 
@@ -108,7 +110,7 @@ Remember the rules of the game: a throw is only recognized when the ball is Spin
 3. Reboot the pouch (switch it off and on): within about a second it is Joined again with the same slot and lives (`MEMBER phase ...` on its console).
 4. Pick the ball up near the pouch, walk more than 1.5 m away holding it, and throw it back towards the pouch so that it lands within 0.9 m of it: `thrown` (level `SPINNING`, thrower beyond 2000 mm) -> Thrown (red blinking), then `Thrown: Hit ... mg -> Classify`, `Classify: HIT on slot 0 ... lives left 2`, `HIT_ACK`; the pouch loses a life and shows the all-LED flash. Bounces right after the first impact must not cost a second life (the ball waits in Unheld until it is picked up).
 5. Throw it so that it lands more than 0.9 m from the pouch: `Classify: no pouch within 900 mm -> miss` -> Unheld. A throw that never gets beyond 1.5 m does not enter Thrown at all, and its impact is ignored.
-6. After 3 hits the pouch has 0 lives (red steady) and cannot pick the ball up: hold the button for 3 s (Reset) to restore it.
+6. After 3 hits the pouch has 0 lives (red steady) and cannot pick the ball up: hold the button for 3 s (Reset) to restore it. With two or more pouches, when only one still has lives the ball enters Game Over: that pouch alternates between the 3-life and 2-life display for 10 s, then the ball resets by itself.
 7. Switch a second pouch on after the game has started (it blinks blue every 2 s: Listening) and hold the button for 3 s: Reset resets the lives, the new pouch joins (`MEMBER join ...`), the ball continues in Roll Call, a short press resumes the game. Switch one pouch off and hold the button again: `MEMBER deleted ...`.
 
 To measure the short-throw detection window (Plan.md, Risk 6), switch `LOG_RANGE` on and throw from 3 m: the `RANGE` lines show the distance during the last part of the flight.
