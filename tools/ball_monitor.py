@@ -5,12 +5,22 @@ The ball advertises as "dodgit-ball". This script scans for it, subscribes to it
 every line (colored by type) and saves them to a CSV in data/. It reconnects automatically
 if the link drops. The ball works the same with or without this script running.
 
-Line types printed by the ball (see ball/src/main.c):
-  State: A -> B       state machine transitions
-  STATUS ...          every 250 ms: state, pouches registered, accelerometer peak (mg)
-  RANGE ...           one per pouch per ranging round (at most every 200 ms)
-  IMPACT ...          accelerometer impact >= threshold
-  Classify/HIT/...    what the ball decided about an impact
+Line types printed by the ball (see ball/src/main.c; which ones appear is chosen at compile time by
+the LOG_* switches in shared/settings.h, see ball/README.md):
+  State: A -> B         state machine transitions (up=<ms> is the ball's own clock)
+  ROLLCALL ...          a new pouch registered / Roll Call timeout
+  MEMBER ...            JOIN answered, pouch deleted by a Reset (pouch phase changes are on the pouch's console)
+  REMEMBER ...          every REMEMBER sent (LOG_REMEMBER, off by default)
+  STATUS ...            every 250 ms: state, pouchjes, accelerometer peak/min and level, log_dropped
+  RANGE ...             one per pouch per ranging round (LOG_RANGE, off by default)
+  ACCEL level / hit     the accelerometer classifier: Rest / Held / Spinning changes and Hit events
+  ACCEL stalled ...     the accelerometer stopped delivering data and was re-initialized
+  FEAT ...              classifier window features (LOG_ACCEL_FEATURES, off by default)
+  BURST ...             raw |a| samples (mg) around every threshold crossing (LOG_ACCEL_BURST, off by default)
+  RAW ...               raw x/y/z capture dump (LOG_ACCEL_RAW, off by default)
+  Disarm/Classify/Thrown/HIT/...   what the ball decided
+
+Example usage: `.venv/bin/python3 tools/ball_monitor.py --only status,state,hit,raw`
 """
 import argparse
 import asyncio
@@ -28,8 +38,12 @@ COLORS = {
     "impact": "\033[1;33m",  # bold yellow
     "hit": "\033[1;32m",     # bold green
     "warn": "\033[1;31m",    # bold red
+    "member": "\033[35m",    # magenta
+    "accel": "\033[36m",     # cyan
     "range": "\033[0m",
     "status": "\033[2m",     # dim
+    "burst": "\033[2m",      # dim
+    "raw": "\033[1;35m",    # bold magenta: start / end of a raw capture dump
     "other": "\033[0m",
 }
 RESET = "\033[0m"
@@ -46,11 +60,25 @@ def classify(line):
         return "status"
     if line.startswith("RANGE"):
         return "range"
-    if line.startswith("IMPACT"):
+    if line.startswith("RAW") and (" begin " in line or line.rstrip().endswith(" end")):
+        return "raw"  # a raw capture dump starts / is complete (its data lines stay "burst")
+    if line.startswith(("BURST", "RAW", "FEAT")):
+        return "burst"  # raw / feature samples: dim
+    if line.startswith("ACCEL stalled"):
+        return "warn"  # accelerometer stalled and was re-initialized
+    if line.startswith("ACCEL hit"):
+        return "impact"  # a Hit event of the classifier (the ball FSM decides whether it counts)
+    if line.startswith("ACCEL"):
+        return "accel"  # level change: Rest / Held / Spinning
+    if line.startswith(("MEMBER", "ROLLCALL")):
+        return "member"
+    if line.startswith("REMEMBER"):
+        return "status"
+    if line.startswith("Thrown: Hit"):
         return "impact"
     if line.startswith("HIT_UNACKED") or "unavailable" in line or "failed" in line.lower():
         return "warn"
-    if line.startswith(("HIT", "Classify")) and "miss" not in line:
+    if line.startswith(("HIT_ACK", "Classify: HIT", "Classify: thrower is the only pouch")):
         return "hit"
     return "other"
 
@@ -102,7 +130,11 @@ async def monitor(args):
                         category = classify(line)
                         writer.writerow([datetime.now(timezone.utc).isoformat(), category, line])
                         f.flush()
-                        if not (args.no_status and category == "status"):
+                        if args.only is not None:
+                            show = category in args.only
+                        else:
+                            show = not (args.no_status and category == "status")
+                        if show:
                             print(render(line, not args.no_color), flush=True)
 
                 async with BleakClient(device, timeout=remaining(20)) as client:
@@ -135,6 +167,10 @@ def main():
     parser.add_argument("--once", action="store_true", help="exit instead of reconnecting")
     parser.add_argument("--no-status", action="store_true",
                         help="do not print the 4-per-second STATUS lines (still saved to the CSV)")
+    parser.add_argument("--only", type=lambda v: set(v.split(",")), metavar="CATEGORIES",
+                        help="print only these categories, comma-separated (state,status,impact,hit,warn,"
+                             "member,accel,range,burst,raw,other); everything is still saved to the CSV. "
+                             "Example: --only status,state,hit")
     parser.add_argument("--no-color", action="store_true", help="plain text output")
     args = parser.parse_args()
     if args.duration is not None and args.duration <= 0:

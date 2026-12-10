@@ -1,0 +1,14 @@
+source_file=data/ball_20261202_164221.csv
+raw_capture=2
+capture_start_uptime_ms=168553
+section_start_s=0.000
+section_end_s=13.706
+section_start_uptime_ms=168553
+section_end_uptime_ms=182259
+peak_around_s=1.43
+peak_at_s=1.429
+peak_g=38.88
+window_before_s=0.32
+window_after_s=0.3
+fit_gap_before_s=0.02
+fit_gap_after_s=0.04
