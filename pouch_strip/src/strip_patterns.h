@@ -59,6 +59,7 @@ static inline void strip_render(struct strip_state *s, enum pouch_phase phase,
     const struct strip_color yellow = {STRIP_LEVEL, STRIP_LEVEL, 0};
     const struct strip_color red = {STRIP_LEVEL, 0, 0};
     const struct strip_color blue = {0, 0, STRIP_LEVEL};
+    const struct strip_color purple = {STRIP_LEVEL, 0, STRIP_LEVEL};
     const struct strip_color white = {STRIP_LEVEL, STRIP_LEVEL, STRIP_LEVEL};
     bool connected = (phase == POUCH_JOINED || phase == POUCH_ACTIVE) && slot >= 0;
     if (!connected || !s->connected || slot != s->slot || lives > s->lives || !lives) {
@@ -82,13 +83,13 @@ static inline void strip_render(struct strip_state *s, enum pouch_phase phase,
     if (!connected) {
         strip_chase(pixels, now - s->phase_start, yellow);
     } else if (phase == POUCH_ACTIVE && !lives) {
-        strip_chase(pixels, now - s->zero_start, red);
+        strip_fill(pixels, STRIP_PIXELS, white);
     } else if (s->hit_effect) {
         /* Timestamp-based: never sleep or delay the pouch's radio replies. */
         bool on = strip_hit_on(s, now);
         strip_fill(pixels, on ? STRIP_PIXELS : 0, white);
     } else if (phase == POUCH_JOINED || now < s->identity_until) {
-        strip_fill(pixels, (unsigned)slot + 1, blue);
+        strip_fill(pixels, (unsigned)slot + 1, purple);
     } else if (lives >= 3) {
         strip_fill(pixels, 8, green);
     } else if (lives == 2) {

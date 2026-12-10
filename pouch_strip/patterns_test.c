@@ -22,10 +22,10 @@ int main(void)
     expect(p, 0, 0, 0, 0);
     for (int slot=0; slot<8; ++slot) {
         strip_render(&s, POUCH_JOINED, 3, slot, 2000+slot*10, p);
-        expect(p, slot+1, 0, 0, STRIP_LEVEL);
+        expect(p, slot+1, STRIP_LEVEL, 0, STRIP_LEVEL);
     }
     strip_render(&s, POUCH_ACTIVE, 3, 7, 2200, p);
-    expect(p, 8, 0, 0, STRIP_LEVEL); /* identity remains briefly visible */
+    expect(p, 8, STRIP_LEVEL, 0, STRIP_LEVEL); /* identity remains briefly visible */
     strip_render(&s, POUCH_ACTIVE, 3, 7, 5000, p);
     expect(p, 8, 0, STRIP_LEVEL, 0);
     /* Exactly three white ON phases, separated by OFF, before the new color. */
@@ -50,17 +50,18 @@ int main(void)
     }
     strip_render(&s, POUCH_ACTIVE, 0, 7, 7430, p);
     assert(!strip_hit_on(&s, 7430));
-    expect(p, 1, STRIP_LEVEL, 0, 0); /* elimination goes directly to the red chase */
+    expect(p, 8, STRIP_LEVEL, STRIP_LEVEL, STRIP_LEVEL); /* elimination is steady white */
     strip_render(&s, POUCH_ACTIVE, 0, 7, 7430+7*STRIP_STEP_MS, p);
-    expect(p, 8, STRIP_LEVEL, 0, 0);
+    expect(p, 8, STRIP_LEVEL, STRIP_LEVEL, STRIP_LEVEL);
     strip_render(&s, POUCH_ACTIVE, 0, 7, 7430+9*STRIP_STEP_MS, p);
-    expect(p, 0, 0, 0, 0);
+    expect(p, 8, STRIP_LEVEL, STRIP_LEVEL, STRIP_LEVEL);
+    assert(!strip_hit_on(&s, 7430+9*STRIP_STEP_MS));
     strip_render(&s, POUCH_ACTIVE, 3, 7, 9000, p);
     expect(p, 8, 0, STRIP_LEVEL, 0);
     strip_render(&s, POUCH_JOINING, 3, -1, 9010, p);
     expect(p, 1, STRIP_LEVEL, STRIP_LEVEL, 0);
     strip_render(&s, POUCH_JOINED, 3, 0, 9020, p);
-    expect(p, 1, 0, 0, STRIP_LEVEL);
+    expect(p, 1, STRIP_LEVEL, 0, STRIP_LEVEL);
     strip_render(&s, POUCH_ACTIVE, 2, 0, 9030, p);
     expect(p, 8, STRIP_LEVEL, STRIP_LEVEL, STRIP_LEVEL); /* hit overrides identity */
     strip_render(&s, POUCH_ACTIVE, 3, 0, 9040, p);
@@ -72,6 +73,6 @@ int main(void)
     assert(!strip_hit_on(&s, 9060));
     expect(p, 1, STRIP_LEVEL, STRIP_LEVEL, 0); /* disconnect cancels the effect */
     strip_render(&s, POUCH_JOINED, 1, 1, 9070, p);
-    expect(p, 2, 0, 0, STRIP_LEVEL); /* rejoining with fewer lives is not a hit */
+    expect(p, 2, STRIP_LEVEL, 0, STRIP_LEVEL); /* rejoining with fewer lives is not a hit */
     puts("Strip patterns passed: rollcall, 8 player IDs, lives, 3 synchronized white flashes/beeps, elimination, reset, reconnect.");
 }
