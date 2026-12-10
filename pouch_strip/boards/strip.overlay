@@ -1,0 +1,65 @@
+#include <zephyr/dt-bindings/led/led.h>
+#include <zephyr/dt-bindings/pinctrl/nrf-pinctrl.h>
+#include <zephyr/dt-bindings/pwm/pwm.h>
+
+/ {
+    chosen { zephyr,led-strip = &player_strip; };
+    aliases { hit-buzzer = &hit_buzzer; };
+    hit_buzzer: hit-buzzer {
+        compatible = "pwm-buzzer";
+        pwms = <&pwm0 0 PWM_HZ(2500) PWM_POLARITY_NORMAL>;
+    };
+};
+
+&pinctrl {
+    hit_buzzer_default: hit_buzzer_default {
+        group1 { psels = <NRF_PSEL(PWM_OUT0, 0, 27)>; };
+    };
+    hit_buzzer_sleep: hit_buzzer_sleep {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 0, 27)>;
+            low-power-enable;
+        };
+    };
+    strip_spi_default: strip_spi_default {
+        group1 {
+            /* Physical J10 pin 15 = P0.28; P0.15 is UART RX. */
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 28)>, <NRF_PSEL(SPIM_SCK, 0, 31)>;
+        };
+    };
+    strip_spi_sleep: strip_spi_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 28)>, <NRF_PSEL(SPIM_SCK, 0, 31)>;
+            low-power-enable;
+        };
+    };
+};
+
+/* Physical J10 pin 19 = P0.27, free in this pouch build. Signal only, not 5 V power. */
+&pwm0 {
+    status = "okay";
+    pinctrl-0 = <&hit_buzzer_default>;
+    pinctrl-1 = <&hit_buzzer_sleep>;
+    pinctrl-names = "default", "sleep";
+};
+
+/* Separate from DW3110 on SPI3. P0.31 is an unused clock output: leave unwired. */
+&spi1 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+    pinctrl-0 = <&strip_spi_default>;
+    pinctrl-1 = <&strip_spi_sleep>;
+    pinctrl-names = "default", "sleep";
+
+    player_strip: ws2812@0 {
+        compatible = "worldsemi,ws2812-spi";
+        reg = <0>;
+        spi-max-frequency = <4000000>;
+        spi-one-frame = <0x70>;
+        spi-zero-frame = <0x40>;
+        chain-length = <8>;
+        color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
+        reset-delay = <80>;
+        status = "okay";
+    };
+};
